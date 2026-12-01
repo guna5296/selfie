@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Daily Selfie Studio v1.3 - 麗奈</title>
+<title>麗奈 Studio Lite v2.1</title>
 <style>
   :root {
     --bg: #f6f4f1;
@@ -15,7 +15,7 @@
     --border: #e6e0da;
     --priv: #8c2640;
     --priv-soft: #faeef1;
-    --ok: #3d7a5e;
+    --ok: #2e6b4e;
     --ok-soft: #eef6f1;
   }
   body.private-mode {
@@ -29,49 +29,36 @@
     background: var(--bg);
     color: var(--text);
     padding-bottom: 92px;
-    transition: background 0.2s;
   }
   .top-bar {
-    position: sticky; top: 0; z-index: 25;
+    position: sticky; top: 0; z-index: 20;
     background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border);
   }
   .header-row {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 8px 12px 5px; gap: 6px;
+    padding: 9px 12px 6px; gap: 6px;
   }
-  .brand { font-size: 0.9rem; font-weight: 800; letter-spacing: 0.01em; }
+  .brand { font-size: 0.92rem; font-weight: 800; }
   .brand small { font-size: 0.66rem; color: var(--sub); font-weight: 600; }
-  .header-controls { display: flex; gap: 5px; align-items: center; }
-  .seg-toggle {
-    display: flex; background: #eee9e4; border-radius: 99px; padding: 2px;
+  .header-controls { display: flex; gap: 5px; }
+  .seg { display: flex; background: #eee9e4; border-radius: 99px; padding: 2px; }
+  .seg button {
+    border: none; background: transparent; padding: 3px 9px;
+    font-size: 0.69rem; font-weight: 700; border-radius: 99px; color: var(--sub);
   }
-  .seg-toggle button {
-    border: none; background: transparent; padding: 3px 8px;
-    font-size: 0.68rem; font-weight: 700; border-radius: 99px; color: var(--sub);
-  }
-  .seg-toggle button.active { background: #fff; color: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-  .seg-toggle button.priv-on { background: var(--priv); color: #fff; }
+  .seg button.active { background: #fff; color: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .seg button.priv-on { background: var(--priv); color: #fff; }
 
-  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); padding: 0 4px; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 6px; }
   .tab-btn {
-    border: none; background: none; padding: 9px 2px;
-    font-size: 0.74rem; font-weight: 700; color: var(--sub);
-    border-bottom: 2.5px solid transparent; white-space: nowrap;
+    border: none; background: none; padding: 10px 4px;
+    font-size: 0.78rem; font-weight: 700; color: var(--sub);
+    border-bottom: 2.5px solid transparent;
   }
   .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
 
-  .extra-nav {
-    display: flex; gap: 5px; overflow-x: auto; padding: 6px 10px 7px;
-    background: #faf8f6; border-top: 1px solid var(--border);
-  }
-  .extra-btn {
-    border: 1px solid var(--border); background: #fff; border-radius: 99px;
-    padding: 4px 10px; font-size: 0.69rem; font-weight: 700; color: var(--sub); white-space: nowrap;
-  }
-  .extra-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-  .container { padding: 11px; max-width: 600px; margin: 0 auto; }
+  .container { padding: 12px; max-width: 580px; margin: 0 auto; }
   .panel { display: none; }
   .panel.active { display: block; }
 
@@ -83,26 +70,12 @@
     font-size: 0.84rem; font-weight: 700; margin-bottom: 9px;
     display: flex; justify-content: space-between; align-items: center; gap: 6px;
   }
-  .badge {
-    font-size: 0.66rem; font-weight: 700; padding: 2px 8px;
-    border-radius: 99px; background: var(--accent-soft); color: var(--accent);
-  }
-  .badge-ok { background: var(--ok-soft); color: var(--ok); }
-
   .priv-banner {
     display: none; background: var(--priv-soft); border: 1px solid #e4bcc7;
     color: var(--priv); border-radius: 10px; padding: 8px 10px;
     font-size: 0.74rem; font-weight: 700; margin-bottom: 10px;
   }
   body.private-mode .priv-banner { display: block; }
-
-  .continuity-bar {
-    background: #fdf8f2; border: 1px solid #ebd9c5; border-radius: 10px;
-    padding: 8px 10px; margin-bottom: 10px; font-size: 0.73rem; color: #6e4e2e;
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  }
-  .continuity-bar label { display: flex; align-items: center; gap: 6px; font-weight: 700; cursor: pointer; }
-  .continuity-bar input { width: 16px; height: 16px; accent-color: var(--accent); flex-shrink: 0; }
 
   .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .story-btn {
@@ -113,46 +86,42 @@
   .story-btn.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
   .story-btn.full-span { grid-column: 1 / -1; }
 
-  .pills { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 4px; }
-  .pill {
-    border: 1px solid var(--border); background: #fff; border-radius: 99px;
-    padding: 5px 10px; font-size: 0.7rem; font-weight: 700; color: var(--sub); white-space: nowrap;
+  .outfit-block {
+    background: #faf8f6; border: 1px solid var(--border); border-radius: 11px;
+    padding: 10px; margin-bottom: 8px;
   }
-  .pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .check-row {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.77rem; font-weight: 700; color: var(--text); cursor: pointer;
+    margin-bottom: 7px;
+  }
+  .check-row input { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
+
+  .attach-guide {
+    background: var(--ok-soft); border: 1.5px dashed #7fb096; border-radius: 10px;
+    padding: 10px 11px; font-size: 0.77rem; color: #1e4733; line-height: 1.55;
+  }
+  .attach-guide strong { display: block; font-size: 0.79rem; margin-bottom: 3px; }
 
   .field { margin-bottom: 9px; }
   .field label {
     display: flex; justify-content: space-between; align-items: center;
     font-size: 0.72rem; font-weight: 700; color: var(--sub); margin-bottom: 4px;
   }
-  select, input[type="text"], input[type="url"], input[type="date"], input[type="number"], textarea {
+  select, input[type="text"], textarea {
     width: 100%; font-size: 16px; padding: 8px 10px;
     border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--text);
   }
+  textarea { resize: vertical; }
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-  .check-chips { display: flex; flex-wrap: wrap; gap: 5px; }
-  .chip-label {
-    display: inline-flex; align-items: center; gap: 4px; font-size: 0.7rem;
-    background: #f5f2ee; border: 1px solid var(--border); padding: 4px 8px; border-radius: 99px;
-  }
-  .chip-label input { width: 14px; height: 14px; accent-color: var(--accent); }
 
   .mini-btn {
     border: none; background: var(--accent-soft); color: var(--accent);
-    font-size: 0.7rem; font-weight: 700; padding: 5px 9px; border-radius: 8px;
-  }
-  .btn-full {
-    width: 100%; border: none; border-radius: 10px; padding: 10px;
-    font-size: 0.82rem; font-weight: 700; background: var(--accent); color: #fff;
-  }
-  .btn-sub {
-    width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 9px;
-    font-size: 0.78rem; font-weight: 700; background: #f5f2ee; color: var(--text);
+    font-size: 0.71rem; font-weight: 700; padding: 5px 9px; border-radius: 8px;
   }
   .btn-outline {
     width: 100%; border: 1px dashed var(--accent); border-radius: 10px; padding: 9px;
-    font-size: 0.74rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); margin-bottom: 8px;
+    font-size: 0.74rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); margin-bottom: 9px;
   }
 
   .summary-box {
@@ -165,13 +134,9 @@
   }
   .summary-box p { font-size: 0.76rem; line-height: 1.45; }
 
-  .attach-guide {
-    background: var(--ok-soft); border: 1px dashed #8eb8a3; border-radius: 9px;
-    padding: 8px 10px; font-size: 0.73rem; color: #234937; line-height: 1.5; margin-top: 8px;
-  }
   .engine-tag {
-    display: inline-block; font-size: 0.66rem; font-weight: 700;
-    padding: 2px 7px; border-radius: 6px; background: #eee9e4; color: #544e49; margin-bottom: 6px;
+    display: inline-block; font-size: 0.67rem; font-weight: 700;
+    padding: 2px 8px; border-radius: 6px; background: #eee9e4; color: #544e49; margin-bottom: 7px;
   }
 
   .cap-item {
@@ -182,74 +147,25 @@
     display: flex; justify-content: space-between; align-items: center;
     font-size: 0.7rem; font-weight: 700; color: var(--accent); margin-bottom: 4px;
   }
-  .cap-body { font-size: 0.79rem; line-height: 1.48; white-space: pre-wrap; }
+  .cap-body { font-size: 0.8rem; line-height: 1.48; }
 
-  .item-row { display: flex; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
-  .item-row:last-child { border-bottom: none; }
-  .thumb {
-    width: 64px; height: 84px; border-radius: 8px; background: #efeae5;
-    flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center;
-    font-size: 1.2rem; position: relative;
-  }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .item-body { flex: 1; min-width: 0; }
-  .item-name { font-size: 0.79rem; font-weight: 700; margin-bottom: 2px; }
-  .item-desc { font-size: 0.71rem; color: var(--sub); line-height: 1.38; margin-bottom: 5px; }
-  .item-actions { display: flex; flex-wrap: wrap; gap: 5px; }
-  .item-actions button { border: none; border-radius: 7px; padding: 5px 8px; font-size: 0.69rem; font-weight: 700; background: #eee9e4; color: var(--text); }
-
-  .stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 8px; }
-  .stat-card {
-    background: #faf8f6; border: 1px solid var(--border); border-radius: 10px;
-    padding: 8px 10px;
-  }
-  .stat-card small { display: block; font-size: 0.66rem; color: var(--sub); }
-  .stat-card b { font-size: 0.95rem; color: var(--text); }
-  .stat-line {
-    display: flex; justify-content: space-between; font-size: 0.74rem;
-    padding: 5px 0; border-bottom: 1px dashed var(--border);
-  }
-  .stat-line:last-child { border-bottom: none; }
-
-  .proposal-card {
-    background: #faf8f6; border: 1px solid var(--border); border-radius: 11px;
-    padding: 10px; margin-bottom: 8px; font-size: 0.74rem; line-height: 1.5;
-  }
-  .proposal-card h4 { font-size: 0.79rem; color: var(--accent); margin-bottom: 4px; }
-
-  .room-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .room-card {
-    border: 1px solid var(--border); border-radius: 10px; padding: 8px; text-align: center;
-    background: #faf8f6;
-  }
-  .room-thumb {
-    width: 100%; height: 106px; border-radius: 7px; background: #ebe6e0;
-    margin-bottom: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center;
-    font-size: 0.7rem; color: var(--sub);
-  }
-  .room-thumb img { width: 100%; height: 100%; object-fit: cover; }
-
-  .output-pre {
-    background: #faf9f7; border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px; font-size: 0.74rem; white-space: pre-wrap; line-height: 1.45;
-    max-height: 360px; overflow-y: auto;
-  }
-
-  .sub-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-bottom: 10px; }
-  .sub-tabs.cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
   .sub-tab {
-    border: 1px solid var(--border); background: #fff; border-radius: 9px;
-    padding: 7px 3px; font-size: 0.71rem; font-weight: 700; color: var(--sub);
+    border: 1px solid var(--border); background: #fff; border-radius: 10px;
+    padding: 8px; font-size: 0.76rem; font-weight: 700; color: var(--sub);
   }
   .sub-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-  .modal-bg {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 100;
-    display: none; align-items: center; justify-content: center; padding: 14px;
+  .output-pre {
+    background: #faf9f7; border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px; font-size: 0.74rem; white-space: pre-wrap; line-height: 1.48;
+    max-height: 380px; overflow-y: auto;
   }
-  .modal-bg.open { display: flex; }
-  .modal-card { background: #fff; border-radius: 16px; width: 100%; max-width: 420px; max-height: 88vh; overflow-y: auto; padding: 14px; }
-  .modal-img { width: 100%; max-height: 48vh; object-fit: contain; border-radius: 10px; background: #1a1a1a; margin-bottom: 9px; }
+  .fav-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    font-size: 0.76rem; padding: 7px 0; border-bottom: 1px dashed var(--border);
+  }
+  .fav-row:last-child { border-bottom: none; }
 
   .bottom-bar {
     position: fixed; bottom: 0; left: 0; right: 0;
@@ -265,7 +181,7 @@
   .toast {
     position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
     background: rgba(42,40,38,0.94); color: #fff; padding: 8px 18px;
-    border-radius: 99px; font-size: 0.77rem; opacity: 0; pointer-events: none;
+    border-radius: 99px; font-size: 0.78rem; opacity: 0; pointer-events: none;
     transition: opacity 0.2s; z-index: 120; max-width: 92vw; text-align: center;
   }
   .toast.show { opacity: 1; }
@@ -275,308 +191,187 @@
 
 <div class="top-bar">
   <div class="header-row">
-    <div class="brand">🎀 麗奈 Studio <small>v1.3</small></div>
+    <div class="brand">🎀 麗奈 Studio <small>Lite v2.1</small></div>
     <div class="header-controls">
-      <div class="seg-toggle">
+      <div class="seg">
         <button id="visPub" class="active" onclick="setVisibility('public')">公開用</button>
         <button id="visPriv" onclick="setVisibility('private')">🔒個人</button>
       </div>
-      <div class="seg-toggle">
+      <div class="seg">
         <button id="btnAW" class="active" onclick="setSeason('aw')">秋冬</button>
         <button id="btnSS" onclick="setSeason('ss')">春夏</button>
       </div>
     </div>
   </div>
-
-  <!-- 5つの基本タブ -->
   <div class="tabs">
-    <button class="tab-btn active" data-tab="create" onclick="openView('create')">🎲 作成</button>
-    <button class="tab-btn" data-tab="closet" onclick="openView('closet')">👗 服</button>
-    <button class="tab-btn" data-tab="slot1" onclick="openView('slot1')">1枚目</button>
-    <button class="tab-btn" data-tab="slot2" onclick="openView('slot2')">2枚目</button>
-    <button class="tab-btn" data-tab="output" onclick="openView('output')">📋 出力</button>
-  </div>
-
-  <!-- 追加機能ナビ -->
-  <div class="extra-nav">
-    <button class="extra-btn" data-tab="daily" onclick="openView('daily')">🍳 麗奈の日常・料理</button>
-    <button class="extra-btn" data-tab="album" onclick="openView('album')">📸 思い出アルバム</button>
-    <button class="extra-btn" data-tab="threads" onclick="openView('threads')">📈 Threads戦略・分析</button>
-    <button class="extra-btn" data-tab="settings" onclick="openView('settings')">⚙️ 5部屋固定・設定</button>
+    <button class="tab-btn active" id="tab-create" onclick="openTab('create')">🎲 作成</button>
+    <button class="tab-btn" id="tab-edit" onclick="openTab('edit')">✏️ 1・2枚目調整</button>
+    <button class="tab-btn" id="tab-output" onclick="openTab('output')">📋 出力・設定</button>
   </div>
 </div>
 
 <div class="container">
   <div class="priv-banner">
-    🔒 プライベート用モード中：恋人演出が解放され、Threads公開実績や投稿候補には一切混ざりません。
+    🔒 個人用モード中：恋人演出・大人モードが解放されています（投稿文は非表示）。
   </div>
 
-  <!-- ================= 1. 作成タブ ================= -->
+  <!-- ================= タブ1：作成 ================= -->
   <div id="view-create" class="panel active">
-    <!-- 🔗 昨日の麗奈（自動引き継ぎバー） -->
-    <div class="continuity-bar" id="continuityBar" style="display:none;">
-      <label>
-        <input type="checkbox" id="useContinuityCheck" checked onchange="generateThreeCaptions()">
-        <span id="continuityText">🔗 昨日の記憶を投稿文に繋げる</span>
-      </label>
-    </div>
-
     <div class="card">
       <div class="card-title">
-        <span>🎬 ストーリーモードを選ぶ</span>
-        <span class="badge" id="weekdayHint">週間テーマ</span>
+        <span>👗 服装の指定（写真参照 ＆ 別AIコーデ貼り付け）</span>
       </div>
-      <div class="story-grid" id="storyGrid"></div>
-    </div>
+      <button class="btn-outline" onclick="copyText(EXTERNAL_OUTFIT_HELPER, '別AIに今日のコーデを考えてもらうプロンプトをコピーしました！')">
+        ✨ 別AIに麗奈の今日のコーデを提案してもらう指示文をコピー
+      </button>
 
-    <!-- 基本設定 -->
-    <div class="card">
-      <div class="card-title">
-        <span>📷 撮影設定（仕上がり連動・衝突防止）</span>
-        <span class="badge badge-ok" id="visPolicyTag">公開：相手空白POV</span>
-      </div>
-      <div class="row-2">
-        <div class="field">
+      <div class="row-2" style="margin-bottom:8px;">
+        <div class="field" style="margin-bottom:0;">
           <label>出力レイアウト</label>
           <select id="layoutMode" onchange="onLayoutChange()">
             <option value="pair">左右2枚組（9:8に9:16×2）</option>
             <option value="single">縦長単体（9:16 1枚）</option>
-            <option value="multi">複数画像用（2枚別々）</option>
           </select>
         </div>
-        <div class="field">
-          <label>2枚の関係性</label>
-          <select id="pairRelation" onchange="syncAll()"></select>
+        <div class="field" id="outfitModeWrap" style="margin-bottom:0;">
+          <label>1・2枚目の服装関係</label>
+          <select id="outfitMode" onchange="onOutfitModeChange()">
+            <option value="different">1枚目と2枚目は別の服</option>
+            <option value="strip_outer">2枚目はアウターを脱ぐ</option>
+            <option value="same">1枚目と2枚目は同じ服</option>
+          </select>
         </div>
       </div>
 
-      <div class="row-2">
-        <div class="field">
-          <label>撮影者（1枚目基準）</label>
-          <select id="shooterMain" onchange="applyMainShootSettings()"></select>
-        </div>
-        <div class="field">
-          <label>写真の仕上がり</label>
-          <select id="finishMain" onchange="applyMainShootSettings()"></select>
-        </div>
-      </div>
-
-      <div class="field">
-        <label>🎀 ファッション系統</label>
-        <div class="pills" id="stylePills"></div>
-      </div>
-
-      <details style="margin-top:6px;">
-        <summary style="font-size:0.75rem;font-weight:700;color:var(--sub);cursor:pointer;">⚙️ 詳細オプション（真冬羽織り・顔なし2枚目・投票企画反映）</summary>
-        <div style="margin-top:8px;display:grid;gap:6px;">
-          <label class="chip-label" style="border-radius:10px;padding:7px 9px;">
-            <input type="checkbox" id="winterRobeCheck" checked onchange="runStory()">
-            ❄️ 真冬仕様：部屋着に厚めの羽織りを重ねる
+      <div class="outfit-block">
+        <label class="check-row">
+          <input type="checkbox" id="useOutfitImg1" checked onchange="syncAll()">
+          <span>📷 1枚目の服装は「参考写真」を添付して再現する</span>
+        </label>
+        <div class="field" style="margin-bottom:0;">
+          <label>
+            <span>1枚目の服装メモ / 別AIのコーデ文（任意）</span>
+            <button type="button" class="mini-btn" onclick="clearCloth(1)">クリア</button>
           </label>
-          <label class="chip-label" style="border-radius:10px;padding:7px 9px;">
-            <input type="checkbox" id="partsOnlyCheck" onchange="togglePartsOnly()">
-            💅 2枚目を「顔なしパーツカット」にする（場所に完全連動）
-          </label>
-          <div class="field" style="margin:4px 0 0;">
-            <label>🗳️ 実施中のフォロワー参加企画を反映（任意）</label>
-            <select id="activePollRef" onchange="syncAll()"></select>
-          </div>
+          <textarea id="clothText1" rows="2" placeholder="写真のみなら空欄OK。補足や別AIで作ったコーデ文を貼り付け可" oninput="syncAll()"></textarea>
         </div>
-      </details>
+      </div>
+
+      <div class="outfit-block" id="outfit2Box">
+        <label class="check-row">
+          <input type="checkbox" id="useOutfitImg2" onchange="syncAll()">
+          <span>📷 2枚目の服装も「別の参考写真」を添付する</span>
+        </label>
+        <div class="field" style="margin-bottom:0;">
+          <label>
+            <span>2枚目の服装メモ / 別AIのコーデ文（任意）</span>
+            <button type="button" class="mini-btn" onclick="clearCloth(2)">クリア</button>
+          </label>
+          <textarea id="clothText2" rows="2" placeholder="例：ネイビーのサテンレースパジャマの上に厚手アイボリーもこもこガウン" oninput="syncAll()"></textarea>
+        </div>
+      </div>
 
       <div class="attach-guide" id="attachGuideHome"></div>
     </div>
 
-    <!-- 2枚構成プレビュー -->
     <div class="card">
       <div class="card-title">
-        <span>✨ 現在の構成プレビュー</span>
-        <div style="display:flex;gap:5px;">
-          <button class="mini-btn" onclick="saveFavorite()">★ 保存</button>
-          <button class="mini-btn" onclick="rerollOutfitOnly()">👗 服だけ変更</button>
-        </div>
+        <span>🎬 シチュエーションを選ぶ（背景は極力映さない設定）</span>
       </div>
-      <div class="engine-tag" id="cameraEngineBadge">📱 スマホ自然体エンジン</div>
-      <div style="font-size:0.71rem;color:var(--sub);margin-bottom:6px;" id="coordScoreLine"></div>
-      <div class="summary-box" onclick="openView('slot1')">
-        <h3><span>1枚目（タップで編集 ›）</span><span id="tag1"></span></h3>
-        <p id="sum1"></p>
-      </div>
-      <div class="summary-box" id="sumBox2" onclick="openView('slot2')">
-        <h3><span>2枚目（タップで編集 ›）</span><span id="tag2"></span></h3>
-        <p id="sum2"></p>
-      </div>
+      <div class="story-grid" id="storyGrid"></div>
 
-      <div class="row-3" style="margin-top:8px;">
-        <button class="btn-sub" style="padding:7px;font-size:0.71rem;" onclick="rateCoord('favorite')">⭐ お気に入り</button>
-        <button class="btn-sub" style="padding:7px;font-size:0.71rem;" onclick="rateCoord('good')">👍 良かった</button>
-        <button class="btn-sub" style="padding:7px;font-size:0.71rem;" onclick="rateCoord('bad')">👎 合わない</button>
+      <div style="margin-top:9px; display:grid; gap:6px;">
+        <label class="check-row" style="margin:0; font-size:0.74rem; color:#2e6b4e;">
+          <input type="checkbox" id="useRoomRefCheck" checked onchange="syncAll()">
+          <span>🏠 自宅シーン時は「単体の部屋背景写真」も添付して間取り固定</span>
+        </label>
+        <label class="check-row" id="partsWrap" style="margin:0; font-size:0.74rem; color:#7c4d3a;">
+          <input type="checkbox" id="partsOnlyCheck" onchange="togglePartsOnly()">
+          <span>💅 2枚目を「顔なしパーツカット」にする（場所に完全連動）</span>
+        </label>
       </div>
     </div>
 
-    <!-- キャプション3案（公開用のみ） -->
+    <div class="card">
+      <div class="card-title">
+        <span>✨ 現在の構成プレビュー</span>
+        <button class="mini-btn" onclick="saveFavorite()">★ お気に入り保存</button>
+      </div>
+      <div class="engine-tag" id="engineBadge">📱 スマホ自然体エンジン</div>
+      <div class="summary-box" onclick="openSlot(1)">
+        <h3><span>1枚目（タップで場所・背景変更 ›）</span><span id="tag1"></span></h3>
+        <p id="sum1"></p>
+      </div>
+      <div class="summary-box" id="sumBox2" onclick="openSlot(2)">
+        <h3><span>2枚目（タップで場所・背景変更 ›）</span><span id="tag2"></span></h3>
+        <p id="sum2"></p>
+      </div>
+    </div>
+
     <div class="card" id="captionSection">
       <div class="card-title">
-        <span>💬 Threads投稿文 3案（彼氏匂わせ自動禁止）</span>
-        <button class="mini-btn" onclick="generateThreeCaptions()">🎲 3案再生成</button>
+        <span>💬 Threads投稿文 3案（彼氏匂わせなし）</span>
+        <button class="mini-btn" onclick="renderCaptions()">🎲 文だけ変更</button>
       </div>
       <div id="captionList"></div>
     </div>
   </div>
 
-  <!-- ================= 2. 服（クローゼット＆トレンド） ================= -->
-  <div id="view-closet" class="panel">
+  <!-- ================= タブ2：1・2枚目調整 ================= -->
+  <div id="view-edit" class="panel">
     <div class="sub-tabs">
-      <button class="sub-tab active" id="ctab-list" onclick="switchClosetSub('list', this)">👗 クローゼット</button>
-      <button class="sub-tab" id="ctab-trend" onclick="switchClosetSub('trend', this)">✨ トレンド管理</button>
-      <button class="sub-tab" id="ctab-rut" onclick="switchClosetSub('rut', this)">📊 着用・偏り</button>
+      <button class="sub-tab active" id="etab-1" onclick="switchEditSlot(1)">1枚目（左 9:16）</button>
+      <button class="sub-tab" id="etab-2" onclick="switchEditSlot(2)">2枚目（右 9:16）</button>
     </div>
 
-    <div id="cpanel-list">
-      <div class="card">
-        <details id="addClothDetails">
-          <summary style="font-size:0.83rem;font-weight:700;color:var(--accent);cursor:pointer;">＋ 新しい服を登録（着画・通販スクショ対応）</summary>
-          <div style="margin-top:10px;">
-            <button class="btn-outline" onclick="copyText(EXTRACT_HELPER_PROMPT, '服の言語化プロンプトをコピーしました')">
-              ✨ 外部AIに服装を言語化させるプロンプトをコピー
-            </button>
-            <div style="display:flex;gap:10px;align-items:center;margin-bottom:9px;">
-              <div class="thumb" id="clothThumbPreview" style="font-size:0.65rem;color:var(--sub);text-align:center;">画像なし</div>
-              <label for="clothFile" class="btn-sub" style="text-align:center;flex:1;">📷 着画 / スクショ添付</label>
-              <input type="file" id="clothFile" accept="image/*" style="display:none;" onchange="handleClothFile(this)">
-            </div>
-            <div class="field"><label>服の名称（必須）</label><input type="text" id="ciName" placeholder="例：深みボルドーのVネックリブニット"></div>
-            <div class="row-3">
-              <div class="field"><label>カテゴリー</label><select id="ciCat"></select></div>
-              <div class="field"><label>分類</label><select id="ciGroup"><option value="定番服">定番服</option><option value="着回し服">着回し服</option><option value="トレンド服">トレンド服</option><option value="シーン専用服">シーン専用服</option></select></div>
-              <div class="field"><label>所有状態</label><select id="ciStatus"><option value="owned">所有中</option><option value="wishlist">購入候補</option><option value="graduated">卒業</option></select></div>
-            </div>
-            <div class="row-3">
-              <div class="field"><label>色</label><input type="text" id="ciColor" placeholder="白/黒/茶"></div>
-              <div class="field"><label>素材</label><input type="text" id="ciMat" placeholder="リブニット等"></div>
-              <div class="field"><label>季節</label><select id="ciSeason"><option value="aw">秋冬</option><option value="ss">春夏</option><option value="all">通年</option></select></div>
-            </div>
-            <div class="row-2">
-              <div class="field"><label>着こなし・特徴</label><input type="text" id="ciNote" placeholder="鎖骨見せ・肩落とし等"></div>
-              <div class="field"><label>お気に入り度</label><select id="ciFav"><option value="5">★★★★★</option><option value="4" selected>★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></div>
-            </div>
-            <div class="field"><label>着回し相性メモ</label><input type="text" id="ciCompat" placeholder="黒ミニ, 細身デニム等"></div>
-            <div class="field"><label>ファッション系統</label><div class="check-chips" id="ciStyleChecks"></div></div>
-            <div class="field"><label>着用シーン</label><div class="check-chips" id="ciSceneChecks"></div></div>
-            <button class="btn-full" onclick="addClosetItem()">＋ クローゼットに保存</button>
-          </div>
-        </details>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>所有ワードローブ（タップで拡大・状態変更）</span>
-          <span style="font-size:0.72rem;color:var(--sub);" id="closetCount"></span>
-        </div>
-        <div class="pills" style="margin-bottom:6px;">
-          <button class="pill active" onclick="setClosetStatusFilter('owned', this)">所有中</button>
-          <button class="pill" onclick="setClosetStatusFilter('wishlist', this)">購入候補</button>
-          <button class="pill" onclick="setClosetStatusFilter('graduated', this)">卒業</button>
-          <button class="pill" onclick="setClosetStatusFilter('all', this)">すべて</button>
-        </div>
-        <div class="pills" id="closetCatPills" style="margin-bottom:8px;"></div>
-        <div id="closetList"></div>
-      </div>
-    </div>
-
-    <div id="cpanel-trend" style="display:none;">
-      <div class="card">
-        <div class="card-title"><span>✨ トレンド情報管理（月1回・季節替わり更新）</span></div>
-        <button class="btn-outline" onclick="copyText(TREND_RESEARCH_PROMPT, 'トレンド調査用プロンプトをコピーしました')">
-          🔍 外部AIで最新トレンドを調査するプロンプトをコピー
-        </button>
-        <div class="row-2">
-          <div class="field"><label>対象シーズン</label><select id="trSeason" onchange="loadTrendUI()"><option value="aw">秋冬 (AW)</option><option value="ss">春夏 (SS)</option></select></div>
-          <div class="field"><label>確認日</label><input type="date" id="trDate"></div>
-        </div>
-        <div class="field"><label>トレンドカラー</label><input type="text" id="trColors"></div>
-        <div class="field"><label>素材</label><input type="text" id="trMats"></div>
-        <div class="field"><label>アイテム</label><input type="text" id="trItems"></div>
-        <div class="field"><label>シルエット</label><input type="text" id="trSil"></div>
-        <div class="field"><label>着こなしポイント</label><textarea id="trPoints" rows="2"></textarea></div>
-        <div class="field"><label>参考媒体</label><div class="check-chips" id="trMediaChecks"></div></div>
-        <div class="field"><label>参考URL</label><input type="url" id="trUrl" placeholder="https://..."></div>
-        <button class="btn-full" onclick="saveTrend()">💾 トレンド情報を保存</button>
-      </div>
-    </div>
-
-    <div id="cpanel-rut" style="display:none;">
-      <div class="card">
-        <div class="card-title">
-          <span>📊 7日 / 30日 着用偏り・未使用チェック</span>
-          <div class="seg-toggle">
-            <button id="rut7" class="active" onclick="renderRutPanel(7)">7日</button>
-            <button id="rut30" onclick="renderRutPanel(30)">30日</button>
-          </div>
-        </div>
-        <div id="rutSummaryBox"></div>
-      </div>
-      <div class="card">
-        <div class="card-title"><span>🧺 未使用アイテム（今季・所有中）</span></div>
-        <div id="unusedBox"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= 3. 1枚目タブ ================= -->
-  <div id="view-slot1" class="panel">
-    <div class="card">
+    <div id="epanel-1" class="card">
       <div class="card-title">
-        <span>1枚目（左側 9:16）詳細編集</span>
-        <button class="mini-btn" onclick="rerollSingle(1)">🎲 1枚目だけ変更</button>
+        <span>1枚目の背景・シチュエーション調整</span>
+        <button class="mini-btn" onclick="randomizeSlot(1)">🎲 1枚目だけ変更</button>
       </div>
       <div class="row-2">
         <div class="field"><label>時間帯</label><select id="time1" onchange="autoMakeup(1); syncAll();"></select></div>
-        <div class="field"><label>距離・画角</label><select id="angle1" onchange="syncAll()"></select></div>
+        <div class="field"><label>距離・画角（寄り推奨）</label><select id="angle1" onchange="syncAll()"></select></div>
       </div>
-      <div class="field"><label>場所（自宅5部屋は固定アンカー適用）</label><select id="place1" onchange="onPlaceChange(1)"></select></div>
+      <div class="field"><label>場所・背景（全19種・背景極力少なめ仕様）</label><select id="place1" onchange="onPlaceChange(1)"></select></div>
       <div class="row-2">
         <div class="field"><label>撮影スタイル</label><select id="shooter1" onchange="syncAll()"></select></div>
         <div class="field"><label>写真の仕上がり</label><select id="finish1" onchange="syncAll()"></select></div>
       </div>
-      <div class="field"><label>📷 カメラ位置変化（間取りを崩さない範囲）</label><select id="cam1" onchange="syncAll()"></select></div>
       <div class="row-2">
+        <div class="field"><label>背景の映り込み量</label><select id="bgLevel1" onchange="syncAll()"></select></div>
         <div class="field"><label>視線</label><select id="gaze1" onchange="syncAll()"></select></div>
+      </div>
+      <div class="field"><label>📷 カメラ位置・角度</label><select id="cam1" onchange="syncAll()"></select></div>
+      <div class="row-2">
         <div class="field"><label>メイク</label><select id="makeup1" onchange="syncAll()"></select></div>
+        <div class="field"><label>髪型</label><select id="hair1" onchange="syncAll()"></select></div>
       </div>
       <div class="row-2">
         <div class="field"><label>小物・生活感</label><select id="prop1" onchange="syncAll()"></select></div>
-        <div class="field"><label>背景の映り込み</label><select id="bg1" onchange="syncAll()"></select></div>
-      </div>
-      <div class="field">
-        <label><span>服装・アイテム</span><button type="button" class="mini-btn" onclick="addWinterRobeToSlot(1)">🧥 厚め羽織り追加</button></label>
-        <textarea id="cloth1" rows="2" oninput="syncAll()"></textarea>
-      </div>
-      <div class="row-2">
-        <div class="field"><label>髪型</label><select id="hair1" onchange="syncAll()"></select></div>
         <div class="field"><label>表情・仕草</label><input type="text" id="pose1" oninput="syncAll()"></div>
       </div>
     </div>
-  </div>
 
-  <!-- ================= 4. 2枚目タブ ================= -->
-  <div id="view-slot2" class="panel">
-    <div class="card">
+    <div id="epanel-2" class="card" style="display:none;">
       <div class="card-title">
-        <span>2枚目（右側 9:16）詳細編集</span>
-        <button class="mini-btn" onclick="rerollSingle(2)">🎲 2枚目だけ変更</button>
+        <span>2枚目の背景・シチュエーション調整</span>
+        <button class="mini-btn" onclick="randomizeSlot(2)">🎲 2枚目だけ変更</button>
       </div>
-      <div id="singleLayoutNotice" style="display:none;background:#f5f2ee;padding:9px;border-radius:9px;font-size:0.75rem;color:var(--sub);margin-bottom:9px;">
-        現在「縦長単体（1枚）」モードのため、2枚目はプロンプトに含まれません。
+      <div id="singleNotice2" style="display:none;background:#f5f2ee;padding:9px;border-radius:9px;font-size:0.75rem;color:var(--sub);margin-bottom:9px;">
+        現在「縦長単体（1枚）」モードのため、2枚目は出力に含まれません。
       </div>
       <div class="row-2">
         <div class="field"><label>時間帯</label><select id="time2" onchange="autoMakeup(2); if(isPartsOn()) buildPartsCut(false); syncAll();"></select></div>
-        <div class="field"><label>距離・画角</label><select id="angle2" onchange="syncAll()"></select></div>
+        <div class="field"><label>距離・画角（寄り推奨）</label><select id="angle2" onchange="syncAll()"></select></div>
       </div>
-      <div class="field"><label>場所（顔なしモードもこの場所に連動）</label><select id="place2" onchange="onPlaceChange(2)"></select></div>
+      <div class="field"><label>場所・背景（顔なしモードもこの場所に完全連動）</label><select id="place2" onchange="onPlaceChange(2)"></select></div>
 
-      <div id="partsBox" style="display:none;" class="field">
-        <label><span>💅 顔なしパーツカット（場所整合性ロック済）</span><button type="button" class="mini-btn" onclick="buildPartsCut(true)">🎲 別カット</button></label>
+      <div id="partsBox2" style="display:none;" class="field">
+        <label>
+          <span>💅 顔なしパーツカット（場所整合性ロック済）</span>
+          <button type="button" class="mini-btn" onclick="buildPartsCut(true)">🎲 別カット</button>
+        </label>
         <textarea id="partsText" rows="3" oninput="syncAll()"></textarea>
       </div>
 
@@ -585,308 +380,54 @@
           <div class="field"><label>撮影スタイル</label><select id="shooter2" onchange="syncAll()"></select></div>
           <div class="field"><label>写真の仕上がり</label><select id="finish2" onchange="syncAll()"></select></div>
         </div>
-        <div class="field"><label>📷 カメラ位置変化（間取りを崩さない範囲）</label><select id="cam2" onchange="syncAll()"></select></div>
         <div class="row-2">
+          <div class="field"><label>背景の映り込み量</label><select id="bgLevel2" onchange="syncAll()"></select></div>
           <div class="field"><label>視線</label><select id="gaze2" onchange="syncAll()"></select></div>
+        </div>
+        <div class="field"><label>📷 カメラ位置・角度</label><select id="cam2" onchange="syncAll()"></select></div>
+        <div class="row-2">
           <div class="field"><label>メイク</label><select id="makeup2" onchange="syncAll()"></select></div>
+          <div class="field"><label>髪型</label><select id="hair2" onchange="syncAll()"></select></div>
         </div>
         <div class="row-2">
           <div class="field"><label>小物・生活感</label><select id="prop2" onchange="syncAll()"></select></div>
-          <div class="field"><label>背景の映り込み</label><select id="bg2" onchange="syncAll()"></select></div>
-        </div>
-        <div class="field">
-          <label><span>服装・アイテム</span><button type="button" class="mini-btn" onclick="addWinterRobeToSlot(2)">🧥 厚め羽織り追加</button></label>
-          <textarea id="cloth2" rows="2" oninput="syncAll()"></textarea>
-        </div>
-        <div class="row-2">
-          <div class="field"><label>髪型</label><select id="hair2" onchange="syncAll()"></select></div>
           <div class="field"><label>表情・仕草</label><input type="text" id="pose2" oninput="syncAll()"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ================= 5. 出力タブ ================= -->
+  <!-- ================= タブ3：出力・設定 ================= -->
   <div id="view-output" class="panel">
     <div class="card">
       <div class="card-title">
         <span>📋 生成された完全プロンプト</span>
         <button class="mini-btn" onclick="saveFavorite()">★ お気に入り保存</button>
       </div>
-      <div class="attach-guide" id="attachGuideOut" style="margin-top:0;margin-bottom:9px;"></div>
+      <div class="attach-guide" id="attachGuideOut" style="margin-bottom:9px;"></div>
       <div class="output-pre" id="promptOutput"></div>
     </div>
 
     <div class="card">
       <div class="card-title">
-        <span>⭐ お気に入り構成</span>
+        <span>⭐ お気に入りプロンプト</span>
         <span style="font-size:0.72rem;color:var(--sub);" id="favCount">0件</span>
       </div>
       <div id="favList"></div>
     </div>
-  </div>
-
-  <!-- ================= 追加1. 麗奈の日常・料理・成長・参加企画 ================= -->
-  <div id="view-daily" class="panel">
-    <div class="sub-tabs cols-4">
-      <button class="sub-tab active" id="dtab-sched" onclick="switchDailySub('sched', this)">📅 今日の一日</button>
-      <button class="sub-tab" id="dtab-cook" onclick="switchDailySub('cook', this)">🍳 料理・家事</button>
-      <button class="sub-tab" id="dtab-grow" onclick="switchDailySub('grow', this)">🌱 麗奈の成長</button>
-      <button class="sub-tab" id="dtab-poll" onclick="switchDailySub('poll', this)">🗳️ 参加企画</button>
-    </div>
-
-    <div id="dpanel-sched" class="card">
-      <div class="card-title">
-        <span>📅 麗奈の1日スケジュール（翌日の投稿文に自動連動）</span>
-        <button class="mini-btn" onclick="autoBuildDaySchedule()">🎲 自動生成</button>
-      </div>
-      <div class="field"><label>今日の出来事・気分（翌日の連続性フックになります）</label><textarea id="dayNote" rows="2" placeholder="例：今日は少し残業で疲れたけど、帰り道に気になってたパン屋に寄れた"></textarea></div>
-      <div class="row-2">
-        <div class="field"><label>朝</label><input type="text" id="scMorning"></div>
-        <div class="field"><label>昼</label><input type="text" id="scNoon"></div>
-      </div>
-      <div class="row-2">
-        <div class="field"><label>夕方</label><input type="text" id="scEvening"></div>
-        <div class="field"><label>夜</label><input type="text" id="scNight"></div>
-      </div>
-      <button class="btn-full" onclick="saveDayLog()">💾 今日の日常ログを保存</button>
-      <div style="margin-top:10px;" id="recentDayLogs"></div>
-    </div>
-
-    <div id="dpanel-cook" class="card" style="display:none;">
-      <div class="card-title"><span>🍳 料理シーン作成＆レパートリー育成</span></div>
-      <div class="row-3">
-        <div class="field"><label>ジャンル</label><select id="ckGenre"><option>洋食</option><option>和食</option><option>中華</option><option>お菓子</option></select></div>
-        <div class="field"><label>シーン</label><select id="ckScene"><option>調理中</option><option>味見中</option><option>完成した料理</option><option>食事中</option><option>片付け中</option></select></div>
-        <div class="field"><label>服装</label><select id="ckWear"><option>部屋着＋エプロン</option><option>カジュアルウェア＋エプロン</option><option>部屋着</option></select></div>
-      </div>
-      <div class="row-2">
-        <div class="field"><label>料理名</label><input type="text" id="ckDish" placeholder="例：明太子クリームパスタ"></div>
-        <div class="field"><label>出来栄え</label><select id="ckResult"><option>大成功✨</option><option>まずまず🙂</option><option>ちょっと失敗💦(リベンジ案件)</option></select></div>
-      </div>
-      <div class="row-2">
-        <button class="btn-sub" onclick="addCookRepertoire()">＋ レパートリー記録</button>
-        <button class="btn-full" onclick="applyCookToCreate()">🎬 この料理を撮影反映</button>
-      </div>
-      <div style="margin-top:10px;font-size:0.75rem;font-weight:700;color:var(--sub);">麗奈の料理レパートリー（最新記録が翌日の投稿文に自動反映）</div>
-      <div id="cookList" style="margin-top:4px;"></div>
-    </div>
-
-    <div id="dpanel-grow" class="card" style="display:none;">
-      <div class="card-title"><span>🌱 麗奈のプロフィール＆成長カルテ</span></div>
-      <div style="font-size:0.72rem;color:var(--sub);background:#faf8f6;padding:8px;border-radius:8px;margin-bottom:9px;">
-        麗奈（26歳・日本人女性・架空のクリニック受付設定・一人暮らし・やや裕福・AIキャラクターであることを適切に明示）
-      </div>
-      <div class="field"><label>似合うと発見したファッション・髪型</label><input type="text" id="grFashion"></div>
-      <div class="field"><label>挑戦中の趣味・好きなこと</label><input type="text" id="grHobby"></div>
-      <div class="field"><label>行ったことのある場所リスト</label><input type="text" id="grPlaces"></div>
-      <div class="field"><label>好きなもの ／ 苦手なもの</label><input type="text" id="grLikes"></div>
-      <div class="field"><label>定着してきた口癖・個性</label><input type="text" id="grQuirk"></div>
-      <button class="btn-full" onclick="saveReinaGrowth()">💾 成長記録を保存</button>
-    </div>
-
-    <div id="dpanel-poll" class="card" style="display:none;">
-      <div class="card-title"><span>🗳️ フォロワー参加企画（実際の投票結果を反映）</span></div>
-      <div class="row-2">
-        <div class="field"><label>企画テーマ</label><select id="plCat"><option>次に着る服</option><option>次に作る料理</option><option>次の髪型</option><option>次に行く場所</option><option>休日の過ごし方</option></select></div>
-        <div class="field"><label>ステータス</label><select id="plStatus"><option value="open">投票募集中</option><option value="done">結果確定(次回反映)</option></select></div>
-      </div>
-      <div class="field"><label>企画内容・選択肢</label><input type="text" id="plTitle" placeholder="例：次の休日コーデ、黒オフショル vs 白ニットワンピ"></div>
-      <div class="field"><label>実際の投票結果（実数を記録）</label><input type="text" id="plResult" placeholder="例：黒オフショルが62%で決定！"></div>
-      <button class="btn-full" onclick="addPollItem()">＋ 企画を保存</button>
-      <div id="pollList" style="margin-top:10px;"></div>
-    </div>
-  </div>
-
-  <!-- ================= 追加2. 思い出アルバム ================= -->
-  <div id="view-album" class="panel">
-    <div class="card">
-      <div class="card-title"><span>📸 思い出アルバムに追加</span></div>
-      <div style="display:flex;gap:10px;align-items:center;margin-bottom:9px;">
-        <div class="thumb" id="memThumbPreview" style="font-size:0.65rem;color:var(--sub);text-align:center;">写真なし</div>
-        <label for="memFile" class="btn-sub" style="text-align:center;flex:1;">📷 思い出の写真を添付</label>
-        <input type="file" id="memFile" accept="image/*" style="display:none;" onchange="handleMemFile(this)">
-      </div>
-      <div class="row-2">
-        <div class="field"><label>日付</label><input type="date" id="memDate"></div>
-        <div class="field"><label>カテゴリー</label><select id="memCat"><option>初めて行ったカフェ</option><option>新しい服を購入</option><option>料理が成功した日</option><option>髪型を変えた日</option><option>休日のお出かけ</option><option>新しい趣味に挑戦</option><option>特別な夜(個人)</option></select></div>
-      </div>
-      <div class="field"><label>タイトル</label><input type="text" id="memTitle" placeholder="例：初めてオムライスをふわとろに作れた日"></div>
-      <div class="field"><label>メモ・感想</label><textarea id="memNote" rows="2"></textarea></div>
-      <button class="btn-full" onclick="addMemory()">💾 アルバムに保存</button>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span>📖 麗奈の思い出一覧</span><span class="badge" id="memCount">0件</span></div>
-      <div id="memoryList"></div>
-    </div>
-  </div>
-
-  <!-- ================= 追加3. Threads戦略・投稿分析 ================= -->
-  <div id="view-threads" class="panel">
-    <div class="sub-tabs cols-4">
-      <button class="sub-tab active" id="ttab-log" onclick="switchThreadsSub('log', this)">⚡ 簡易記録</button>
-      <button class="sub-tab" id="ttab-dash" onclick="switchThreadsSub('dash', this)">📊 分析</button>
-      <button class="sub-tab" id="ttab-next" onclick="switchThreadsSub('next', this)">💡 次回3案</button>
-      <button class="sub-tab" id="ttab-exp" onclick="switchThreadsSub('exp', this)">🧪 実験/バズ</button>
-    </div>
-
-    <!-- 超軽量・3項目サクッと実績記録 -->
-    <div id="tpanel-log">
-      <div class="card">
-        <div class="card-title">
-          <span>⚡ 3項目だけでサクッと実績記録（公開用）</span>
-          <button class="mini-btn" onclick="prefillPostFromCurrent()">現在設定を反映</button>
-        </div>
-        <div class="row-2">
-          <div class="field">
-            <label>投稿カテゴリー</label>
-            <select id="tpCat"><option value="clear">清楚・かわいい日常(40%)</option><option value="friendly">親近感・会話・共感(25%)</option><option value="fashion">ファッション・おしゃれ(20%)</option><option value="adult">大人っぽさ・色気(15%)</option></select>
-          </div>
-          <div class="field">
-            <label>画像形式</label>
-            <select id="tpFormat"><option>2枚組画像</option><option>単体写真</option><option>複数画像</option><option>短文のみ</option></select>
-          </div>
-        </div>
-        <div class="row-3">
-          <div class="field"><label>閲覧数</label><input type="number" id="tpViews" placeholder="例:1200"></div>
-          <div class="field"><label>いいね数</label><input type="number" id="tpLikes" placeholder="例:85"></div>
-          <div class="field"><label>フォロワー増減</label><input type="number" id="tpFollows" placeholder="例:5"></div>
-        </div>
-
-        <details style="margin-bottom:9px;">
-          <summary style="font-size:0.74rem;font-weight:700;color:var(--sub);cursor:pointer;">＋ 詳細項目を入力（返信・再投稿・検証項目・バズ保存）</summary>
-          <div style="margin-top:8px;">
-            <div class="row-3">
-              <div class="field"><label>返信数</label><input type="number" id="tpReplies" placeholder="0"></div>
-              <div class="field"><label>再投稿数</label><input type="number" id="tpReposts" placeholder="0"></div>
-              <div class="field"><label>計測時点</label><select id="tpSpan"><option>24時間</option><option>48時間</option><option>7日後</option></select></div>
-            </div>
-            <div class="row-2">
-              <div class="field"><label>主目的</label><select id="tpGoal"><option>認知(閲覧数)</option><option>好感(いいね)</option><option>会話(返信)</option><option>拡散(再投稿)</option><option>成長(フォロワー)</option></select></div>
-              <div class="field"><label>時間帯</label><select id="tpTime"><option>朝(6-10時)</option><option>昼(11-15時)</option><option>夕方(16-19時)</option><option>夜(20-24時)</option></select></div>
-            </div>
-            <div class="row-2">
-              <div class="field"><label>ファッション系統</label><select id="tpStyle"></select></div>
-              <div class="field"><label>検証した1要素</label><input type="text" id="tpExpVar" placeholder="例：視線外し vs 笑顔"></div>
-            </div>
-            <div class="field"><label>メモ・URL</label><textarea id="tpMemo" rows="2" placeholder="良かった構図・反応ポイント等"></textarea></div>
-            <label class="chip-label"><input type="checkbox" id="tpIsBuzz"> 🔥 バズ投稿研究リストに保存</label>
-          </div>
-        </details>
-
-        <button class="btn-full" onclick="addThreadsPost()">💾 サクッと記録して分析を更新</button>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>📋 記録済み投稿履歴</span></div>
-        <div id="threadsLogList"></div>
-      </div>
-    </div>
-
-    <!-- 分析ダッシュボード -->
-    <div id="tpanel-dash" style="display:none;">
-      <div class="card">
-        <div class="card-title">
-          <span>🎯 投稿バランス（目標：清楚40 / 親近感25 / 服20 / 大人15）</span>
-          <span class="badge" id="expProgressBadge">実験 0/30</span>
-        </div>
-        <div id="balanceBars"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>📈 自動計算KPI（実績ベース）</span></div>
-        <div class="stat-grid" id="kpiGrid"></div>
-        <div style="font-size:0.74rem;font-weight:700;color:var(--sub);margin:6px 0 4px;">画像形式別 平均閲覧数（単体 vs 2枚組）</div>
-        <div id="formatStats"></div>
-        <div style="font-size:0.74rem;font-weight:700;color:var(--sub);margin:8px 0 4px;">投稿タイプ別 平均閲覧数</div>
-        <div id="typeStats"></div>
-        <div style="font-size:0.74rem;font-weight:700;color:var(--sub);margin:8px 0 4px;">時間帯別・系統別 成績</div>
-        <div id="timeStyleStats"></div>
-      </div>
-    </div>
-
-    <!-- 次回3案 -->
-    <div id="tpanel-next" style="display:none;">
-      <div class="card">
-        <div class="card-title">
-          <span>💡 実績に基づく次回投稿の提案 3案</span>
-          <button class="mini-btn" onclick="renderNextProposals()">🔄 再計算</button>
-        </div>
-        <div id="nextProposalList"></div>
-      </div>
-    </div>
-
-    <!-- バズ研究・情報信頼性管理 -->
-    <div id="tpanel-exp" style="display:none;">
-      <div class="card">
-        <div class="card-title"><span>🔥 バズ投稿研究（再現性メモ）</span></div>
-        <div id="buzzList"></div>
-      </div>
-      <div class="card">
-        <div class="card-title"><span>📚 知見メモ（A:Meta公式 / B:第三者調査 / C:自アカウント）</span></div>
-        <div class="row-2">
-          <div class="field"><label>信頼区分</label><select id="knTier"><option value="A">A. Meta公式情報</option><option value="B">B. 第三者調査・分析</option><option value="C">C. 自アカウント実績</option></select></div>
-          <div class="field"><label>対象・期間・サンプル数</label><input type="text" id="knSample" placeholder="例：2026年11月/500投稿"></div>
-        </div>
-        <div class="field"><label>知見・メモ</label><textarea id="knBody" rows="2"></textarea></div>
-        <button class="btn-full" onclick="addKnowledge()">＋ 知見を保存</button>
-        <div id="knowledgeList" style="margin-top:9px;"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= 追加4. 5部屋固定・設定・バックアップ ================= -->
-  <div id="view-settings" class="panel">
-    <div class="card">
-      <div class="card-title"><span>🏠 自宅5部屋の背景参照画像（IndexedDB保管）</span></div>
-      <button class="btn-outline" onclick="copyText(EMPTY_KITCHEN_PROMPT, 'マンション統一テイストの無人キッチン生成プロンプトをコピーしました！')">
-        ✨ 4部屋と統一感のある「無人キッチン参照画像」生成プロンプトをコピー
-      </button>
-      <div class="field">
-        <label>プロンプトへの参照指定方法</label>
-        <select id="refModeSelect" onchange="setRefMode(this.value)">
-          <option value="single">単体部屋画像を添付（推奨・5部屋完全固定）</option>
-          <option value="grid">4分割シート画像を添付</option>
-          <option value="none">画像なし（固定アンカー文字のみ）</option>
-        </select>
-      </div>
-      <div class="room-grid" id="roomRefGrid"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span>💾 全データ バックアップ＆復元（JSON）</span></div>
-      <p style="font-size:0.72rem;color:var(--sub);margin-bottom:8px;">
-        クローゼット着画・5部屋参照画像・思い出アルバム・日常/料理・Threads分析・トレンド・お気に入りを1ファイルで保存＆復元します。
-      </p>
-      <div class="row-2">
-        <button class="btn-sub" onclick="exportFullBackup()">📤 JSON保存</button>
-        <label class="btn-sub" for="importBackupFile" style="text-align:center;display:block;">📥 JSON復元</label>
-        <input type="file" id="importBackupFile" accept=".json,application/json" style="display:none;" onchange="importFullBackup(this)">
-      </div>
-    </div>
 
     <div class="card">
       <details>
-        <summary style="font-size:0.82rem;font-weight:700;color:var(--sub);cursor:pointer;">⚙️ 固定ベースプロンプトを編集（自動保存）</summary>
+        <summary style="font-size:0.8rem;font-weight:700;color:var(--sub);cursor:pointer;">⚙️ 固定ベースプロンプトを編集（自動保存）</summary>
         <textarea id="basePrompt" rows="8" style="margin-top:8px;font-size:13px;" oninput="saveBase(); syncAll();"></textarea>
+        <button class="mini-btn" style="margin-top:6px;" onclick="resetBasePrompt()">初期値に戻す</button>
       </details>
     </div>
   </div>
 </div>
 
-<!-- 拡大・詳細モーダル -->
-<div class="modal-bg" id="detailModal" onclick="closeModal()">
-  <div class="modal-card" onclick="event.stopPropagation()">
-    <img id="modalImg" class="modal-img" src="" alt="">
-    <div id="modalContent"></div>
-    <button class="btn-sub" style="margin-top:8px;" onclick="closeModal()">閉じる</button>
-  </div>
-</div>
-
-<!-- 下部固定バー -->
 <div class="bottom-bar">
-  <button class="action-btn btn-roll" onclick="runStory()">🎲 再生成</button>
+  <button class="action-btn btn-roll" onclick="runStory()">🎲 シチュ再生成</button>
   <button class="action-btn btn-copy" onclick="copyAllPrompt()">📋 全文コピー</button>
 </div>
 
@@ -894,100 +435,159 @@
 
 <script>
 /* =========================================================
-   マスター定義（v1.3：POV分離・カメラ自動切替・5部屋固定・連続性）
+   安全なストレージ＆コピー
    ========================================================= */
-const FASHION_STYLES = ["上品フェミニン", "韓国系カジュアル", "大人きれいめ", "リラックス・ルーム", "甘め・ガーリー", "スポーティー"];
-const CLOSET_CATS = ["トップス", "ボトムス", "ワンピース", "アウター", "ルームウェア", "インナー", "靴", "バッグ", "アクセサリー", "小物"];
-const SCENE_TAGS = [
-  { id: "commute", label: "通勤" }, { id: "holiday", label: "休日お出かけ" },
-  { id: "room", label: "部屋着" }, { id: "cook", label: "料理・家事" },
-  { id: "gym", label: "ジム・プール" }, { id: "adult", label: "大人・親密" }
-];
-const TREND_MEDIA = ["CanCam", "Oggi", "sweet", "VOGUE JAPAN", "ELLE", "WWDJAPAN", "ブランド公式サイト"];
-const STATUS_LABELS = { owned: "所有中", wishlist: "購入候補", graduated: "卒業" };
+function lsGet(key, fallback) {
+  try { const v = localStorage.getItem(key); return v !== null ? v : fallback; }
+  catch (e) { return fallback; }
+}
+function lsSet(key, val) {
+  try { localStorage.setItem(key, val); } catch (e) {}
+}
+function copyText(text, msg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(msg || "コピーしました！")).catch(() => fallbackCopy(text, msg));
+  } else {
+    fallbackCopy(text, msg);
+  }
+}
+function fallbackCopy(text, msg) {
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { document.execCommand("copy"); showToast(msg || "コピーしました！"); }
+  catch (e) { showToast("コピーに失敗しました。出力タブから手動コピーしてください"); }
+  document.body.removeChild(ta);
+}
+function showToast(m) {
+  const t = document.getElementById("toast");
+  t.textContent = m;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+}
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 
-const FINISHES = [
-  { id: "raw_phone", label: "スマホで撮った自然体（手ブレ・生活感）", mode: "phone" },
-  { id: "sns_clean", label: "SNS向けのおしゃれな写真（自然光・抜け感）", mode: "phone" },
-  { id: "friend_snap", label: "友達が撮ったような自然なスナップ", mode: "phone" },
-  { id: "magazine", label: "雑誌モデル風（CanCam・sweet系）", mode: "pro" },
-  { id: "portrait", label: "プロポートレート風（サロン・一眼レフ）", mode: "pro" }
-];
+/* =========================================================
+   マスターデータ（背景極力映さない方針 ＋ 全19背景収録）
+   ========================================================= */
+const EXTERNAL_OUTFIT_HELPER = `26歳・色白・スレンダーな日本人女性（クリニック受付・一人暮らし・やや裕福）に似合う今日のコーディネート案を、以下の条件で3パターン考えてください。
+・マンネリ防止のため、上品フェミニン／韓国系カジュアル／大人きれいめ／リラックス部屋着を混ぜる
+・それぞれの案を画像生成AIにそのまま貼れる日本語1行（アイテム名・色・素材・シルエット・着こなし）で出力してください`;
 
-const PAIR_RELATIONS = [
-  "出勤前と帰宅後（オン・オフのギャップ）",
-  "外出中と帰宅後",
-  "同じ服・異なる表情",
-  "同じ場所・異なるポーズ",
-  "自撮りとあなた目線（POV）",
-  "料理中と完成した料理",
-  "通常時と少し大人っぽい表情",
-  "試着室での色違い・コーデ比較"
-];
+const DEFAULT_BASE_PROMPT = `被写体は添付画像①の26歳のモデル級にかわいい成人日本人女性「麗奈」。色白で自然なツヤのある透明肌、すっきりとした小顔の卵型。くっきり二重の大きな瞳と自然な涙袋、口角の上がった上品で親しみやすい微笑み。控えめなピンクベージュのネイル。落ち着いたブラウンの髪色で、透け感のあるシースルーバングと顔周りの後れ毛が特徴のストレートセミロング。肩や腕が華奢なスレンダー体型で、デコルテがきれいに見えつつ自然なメリハリのある女性らしいスタイル。
 
-const STORIES = [
-  { id: "clinic_onoff", icon: "🏥", name: "平日：出勤＆帰宅", sub: "通勤私服 ➔ 帰宅オフ・部屋着", priv: false, cat: "clear" },
-  { id: "clinic_break", icon: "☕", name: "平日：中休み＆買出し", sub: "壁際カフェ ➔ 少量食材帰り", priv: false, cat: "friendly" },
-  { id: "night_elegant", icon: "🌙", name: "夜：エレガント部屋着", sub: "暖色照明・サテン/レース", priv: false, cat: "adult" },
-  { id: "gym_swim", icon: "🏊‍♀️", name: "ジム・プール＆帰宅", sub: "更衣室鏡越し ➔ 自宅ケア", priv: false, cat: "clear" },
-  { id: "holiday_out", icon: "🛍️", name: "休日のお出かけ", sub: "壁/ディスプレイ背・店内脱衣", priv: false, cat: "fashion" },
-  { id: "holiday_home", icon: "🛏️", name: "休日のおうち時間", sub: "朝ベッド ➔ 宅トレ・脱衣所", priv: false, cat: "friendly" },
-  { id: "cooking", icon: "🍳", name: "料理・家事（育成）", sub: "調理中・味見 ➔ 完成料理", priv: false, cat: "friendly" },
-  { id: "salon_friend", icon: "💇‍♀️", name: "美容室 / 友達・試着室", sub: "サロン帰り・モデルごっこ・試着", priv: false, cat: "fashion" },
-  { id: "adult_intimate", icon: "🍷", name: "大人の時間・親密な恋人時間", sub: "彼氏が来た夜・余韻・暖色照明・翌朝（個人用限定）", priv: true, cat: "adult", full: true }
-];
+【背景最小限・構図・照明・撮影心理ルール】
+・基本方針：全写真とも被写体（麗奈）を大きく写す寄り構図を基本とし、背景の面積は極力少なく抑えること。背景の細部を描き込みすぎず、強い自然なボケで光・色味・場所の気配だけがわずかに伝わる程度に留める（全身鏡・試着室のみシルエットが映る最小限の引き）。
+・通常の自撮りではスマホは画角外。鏡越し自撮りなどスマホが映る場合は必ず「白〜クリーム色（スターライト系）の対角線2眼レンズiPhone＋透明クリアケース」を持たせる。
+・屋外や店舗での自撮りは、後ろから見られたくない心理を反映し、開けた通りではなく必ず建物の壁・柱・店舗ディスプレイ・壁際席をすぐ背にして撮影する。
+・夜のリビングは天井シーリングライト消灯・左奥の暖色フロアランプ1灯のみ、夜寝室は右奥ベッドサイドランプ1灯のみの薄暗く落ち着いた明るさにする。
+・カフェ、レストラン、百貨店、試着室など「お店の中（屋内）」では、コートやダウンなどのアウターは絶対に着用せず脱いでいること。
+・食材買い出しは女性一人暮らしのため少量（小さなエコバッグ1つに2〜3点）。
+・背景に個人情報、看板、店名、名札、病院名、住所、電話番号、他人の顔を入れない。過剰なAI美化・CG感・イラスト感を避け、添付画像①の麗奈の顔立ちを一貫させる。`;
 
-const WEEKDAY_GUIDE = [
-  { day: "日", mode: "cooking", label: "日曜：おうち時間・料理" },
-  { day: "月", mode: "clinic_onoff", label: "月曜：出勤前の清楚な写真" },
-  { day: "火", mode: "holiday_out", label: "火曜：カフェ・ファッション" },
-  { day: "水", mode: "clinic_onoff", label: "水曜：仕事終わりのギャップ" },
-  { day: "木", mode: "clinic_break", label: "木曜：日常の質問・共感" },
-  { day: "金", mode: "night_elegant", label: "金曜：大人っぽい夜" },
-  { day: "土", mode: "holiday_out", label: "土曜：休日のお出かけ" }
-];
+const EXPR_PHONE = `【写真表現：生っぽいスマホスナップ】
+生っぽく、加工なし、ごく軽い手ブレ。iPhoneで実際に撮影されたような超高精細でリアルな日常スナップ。広告写真やスタジオ写真のように完成されすぎない自然な露出、現実的なHDR、細かなセンサー由来のノイズ、スマホらしい自然な背景ボケ。`;
 
-// 5部屋固定アンカー（玄関・リビング・寝室・脱衣所 ＋ キッチン）
+const EXPR_PRO = `【写真表現：自然なプロ撮影・ポートレート】
+手ブレなし・クリアなピントの一眼レフ風ポートレート（サロン帰り・雑誌風）。柔らかな自然光またはサロンライティングで髪のツヤと透明肌を美しく引き出し、背景は大きく滑らかにボカす。CG感や過度なレタッチは避け、添付画像①の麗奈の顔立ち・肌質をそのまま維持する。`;
+
+const EXPR_MIXED = `【写真表現：コマ別カメラ自動切替】
+各コマの「写真の仕上がり」に従う。「スマホ自然体・スナップ」はiPhone特有のリアルなHDR・微細ノイズで描写し、「雑誌モデル風・プロポートレート風」は手ブレなし・柔らかな光と大きな光学ボケで描写する。いずれも添付画像①の麗奈の顔立ちを一貫させること。`;
+
 const HOME_ANCHORS = {
-  "玄関": { grid: "右上（玄関）", anchor: "正面〜右のダークブラウン横木目玄関ドア（中央ドアスコープ・下部濃茶ドアポスト・右端シルバーレバーハンドル＆U字ドアガード・上部ドアクローザー）、左の白壁と斜め天板の白シューズボックス下段収納、明るいライトグレー長方形タイル床を左右反転せず完全固定" },
-  "リビング": { grid: "右下（リビング）", anchor: "手前のライトグレー2分割ファブリックソファ、左奥の濃色カーテン・黒い小型家具・細身ポール暖色フロアランプ（壁に広がる電球色光と天井左の白い梁）、正面右寄り白壁の4連パネル（インターホン・リモコン・スイッチ）、右端のダークブラウン縦長室内ドアを完全固定" },
-  "寝室": { grid: "左下（寝室）", anchor: "左〜正面奥のダークブラウン木目ヘッドボード、シワ感のある白シーツと白枕2つ、ヘッドボード右端の白コンセント＆充電コード、右奥のダークブラウン2段ナイトテーブルと四角い白シェード暖色ランプを完全固定" },
-  "脱衣所": { grid: "左上（脱衣所）", anchor: "鏡越し手前下の白鏡枠、左壁の白枠すりガラス浴室ドアとシルバーのタオル掛けバー、奥左壁の縦2段スイッチ＆給湯リモコン、正面奥の白ドア枠と内側開きダークブラウン室内ドア（奥に暗い部屋と濃いグレーカーテン）、右端の白い多段オープン棚を完全固定" },
-  "キッチン": { grid: null, anchor: "白クロス壁と白い人造大理石カウンタートップ、下段がダークブラウン木目のシステムキッチン収納、シルバー水栓のコンパクトシンク、2口IHコンロ、上部に白い吊戸棚とシンプルなレンジフード、清潔感のある一人暮らしキッチン配置を左右反転せず完全固定" }
+  "玄関": "正面〜右のダークブラウン横木目玄関ドア（下部濃茶ドアポスト・右端シルバーレバーハンドル）、左の白壁と白シューズボックスの一部だけが背後でボケて映る配置を左右反転せず維持",
+  "リビング": "手前のライトグレーのファブリックソファと、左奥の暖色フロアランプの光・白壁の一部だけが背後で大きくボケて映る配置を左右反転せず維持",
+  "寝室": "ダークブラウン木目ヘッドボードと白シーツ・白枕、右奥の四角い白シェード暖色ランプの柔らかな光だけが背後でボケて映る配置を維持",
+  "脱衣所": "左の白枠すりガラス浴室ドアと奥ダークブラウン扉、右白棚の気配だけが鏡越し背後で自然にボケて映る配置を維持",
+  "キッチン": "白クロス壁・白天板・ダークブラウン木目収納のシステムキッチンの一部だけが背後でボケて映る配置を維持"
 };
 
-const EMPTY_KITCHEN_PROMPT = `人物は一切入れない無人のマンション室内写真。縦長9:16。iPhoneで撮影した自然なリアル写真。
-26歳のやや裕福な一人暮らし女性が住む築浅賃貸マンションのシステムキッチン。
-玄関ドアやリビング建具と統一されたテイスト：白い壁紙、白い人造大理石の天板、下段キャビネットはダークブラウンの木目調。左側にコンパクトなステンレスシンクとシルバー水栓、右側にすっきりした2口IHコンロと白いキッチンパネル、上部に白い吊戸棚とスリムなレンジフード。カウンター端に小さな北欧風マグカップやシンプルな調味料ボトルが少しだけ置かれた清潔な生活感。天井の控えめな暖色寄りダウンライト。加工なし、リアルなスマホ撮影表現。`;
+const BG_LEVELS = [
+  "背景は極力映さない（被写体を大きく寄り、背景は壁や光の色味だけが強くボケる）",
+  "背景は最小限（場所の雰囲気がわずかにわかる程度だけ大きくボカして映す）",
+  "場所の雰囲気を少し映す（鏡越し・試着室など最低限の空間）"
+];
 
+// 全19背景（自宅5部屋 ＋ 姿見 ＋ 外出/店舗13種・ドライブ昼夜含む・すべて背景極力少なめ記述）
 const PLACES = [
-  { label: "玄関（固定単体・ダークブラウン横木目ドア＆ポスト）", short: "玄関", home: true, indoor: false, hasRef: true, grp: "home_entrance" },
-  { label: "リビング（固定単体・ライトグレーソファ＆暖色ランプ）", short: "リビング", home: true, indoor: true, hasRef: true, grp: "home_living" },
-  { label: "寝室（固定単体・ダークブラウンヘッドボード＆白枕2つ）", short: "寝室", home: true, indoor: true, hasRef: true, grp: "home_bed" },
-  { label: "脱衣所（固定単体・鏡越し・左すりガラス扉＆右白棚）", short: "脱衣所", home: true, indoor: true, mirror: true, hasRef: true, grp: "home_bath" },
-  { label: "キッチン（固定単体・白天板＆ダークブラウン収納の自宅キッチン）", short: "キッチン", home: true, indoor: true, hasRef: true, grp: "home_kitchen" },
-  { label: "姿見越し（白フレーム全身鏡・明るい木目床・白クローゼット）", short: "姿見越し", home: true, indoor: true, mirror: true, hasRef: false, grp: "home_mirror" },
-  { label: "カフェ店内・壁際の角席（壁面を背に・アウター脱ぎ）", short: "カフェ", home: false, indoor: true, hasRef: false, grp: "out_cafe" },
-  { label: "通勤路・ビルの壁面や柱を背にした歩道脇", short: "通勤路", home: false, indoor: false, hasRef: false, grp: "out_street" },
-  { label: "美容室サロン内・仕上げ後（柔らかなサロン照明）", short: "美容室", home: false, indoor: true, hasRef: false, grp: "out_salon" },
-  { label: "アパレル店の試着室（全身鏡・カーテン・アウターなし）", short: "試着室", home: false, indoor: true, mirror: true, hasRef: false, grp: "out_fitting" },
-  { label: "百貨店・商業施設のディスプレイ前（店内アウターなし）", short: "百貨店", home: false, indoor: true, hasRef: false, grp: "out_shop" },
-  { label: "ビストロ・イタリアンの壁際テーブル席（店内アウターなし）", short: "ディナー", home: false, indoor: true, hasRef: false, grp: "out_cafe" },
-  { label: "フィットネス・プール更衣室（木目ロッカー・鏡越し）", short: "プール更衣室", home: false, indoor: true, mirror: true, hasRef: false, grp: "gym" },
-  { label: "仕事帰りのスーパー・デパ地下帰り（壁背に・少量エコバッグ）", short: "食材買出し", home: false, indoor: false, grocery: true, hasRef: false, grp: "out_street" }
+  // 自宅（固定背景5部屋＋姿見）
+  { label: "【自宅】玄関（固定・ダークブラウン木目ドア）", short: "玄関", home: true, indoor: false, hasRef: true, grp: "home_entrance",
+    bgPrompt: "自宅玄関のダークブラウン横木目ドアと白壁をすぐ背にした寄り構図（背景は極力映さず大きくボカす）" },
+  { label: "【自宅】リビング（固定・グレーソファ＆暖色ランプ）", short: "リビング", home: true, indoor: true, hasRef: true, grp: "home_living",
+    bgPrompt: "自宅リビングのライトグレーソファ付近の寄り構図（背景は極力映さず、暖色光と白壁・ソファの質感だけがボケる）" },
+  { label: "【自宅】寝室（固定・白シーツ＆暖色ランプ）", short: "寝室", home: true, indoor: true, hasRef: true, grp: "home_bed",
+    bgPrompt: "自宅寝室の白シーツ・ダークブラウンヘッドボード付近の寄り構図（背景は極力映さず、暖色光の陰影だけが柔らかく広がる）" },
+  { label: "【自宅】脱衣所（固定・鏡越し）", short: "脱衣所", home: true, indoor: true, mirror: true, hasRef: true, grp: "home_bath",
+    bgPrompt: "自宅脱衣所の鏡越し寄り構図（背景のすりガラス扉や白棚は最小限に抑えて自然にボカす）" },
+  { label: "【自宅】キッチン（固定・白天板＆濃茶収納）", short: "キッチン", home: true, indoor: true, hasRef: true, grp: "home_kitchen",
+    bgPrompt: "自宅キッチンの白壁・白い天板前での寄り構図（背景の設備は極力映さず手元と表情中心）" },
+  { label: "【自宅】姿見越し（白フレーム全身鏡）", short: "姿見越し", home: true, indoor: true, mirror: true, hasRef: false, grp: "home_mirror",
+    bgPrompt: "白フレーム全身鏡越し（白い壁とクローゼットを背に、部屋の余計な生活感は極力映さない）" },
+
+  // ドライブ車内（昼・夜）
+  { label: "【車内】ドライブ車内・昼（窓からの自然光）", short: "ドライブ昼", home: false, indoor: true, hasRef: false, grp: "out_car",
+    bgPrompt: "ドライブ中の車内シートに座った寄り構図。背景は極力映さず、シート背もたれ・肩にかかるシートベルト・すぐ横のサイドウィンドウから差し込む明るい自然光と強くボケた外の景色だけ。他の乗員・ハンドル・メーター文字・ナビ画面は一切映さない" },
+  { label: "【車内】ドライブ車内・夜（街明かりの玉ボケ）", short: "ドライブ夜", home: false, indoor: true, hasRef: false, grp: "out_car",
+    bgPrompt: "夜のドライブ車内シートに座った寄り構図。背景は極力映さず、暗い車内シートと窓外の街灯の柔らかな玉ボケ、ほのかな光が顔に落ちる程度。他の乗員・ハンドル・ナビ画面は一切映さない" },
+
+  // カフェ・飲食（屋内・アウターなし）
+  { label: "【カフェ】淡色おしゃれカフェの壁際角席（昼）", short: "淡色カフェ", home: false, indoor: true, hasRef: false, grp: "out_cafe",
+    bgPrompt: "淡いベージュの塗り壁をすぐ背にしたカフェ角席の寄り構図。背景は極力映さず壁面と横からの柔らかな自然光、手前のカフェラテの縁が少し映る程度（店名・他客なし・アウター脱ぎ）" },
+  { label: "【飲食】大人ビストロ・イタリアンの壁際席（夜）", short: "夜ビストロ", home: false, indoor: true, hasRef: false, grp: "out_cafe",
+    bgPrompt: "暗めの木目壁をすぐ背にしたビストロ席の寄り構図。背景は極力映さず控えめな暖色間接照明と強くボケた店の明かりだけ（アウター脱ぎ・他客なし）" },
+  { label: "【カフェ】百貨店・ホテル系ラウンジの壁際（昼）", short: "ラウンジ", home: false, indoor: true, hasRef: false, grp: "out_cafe",
+    bgPrompt: "上品なグレージュの化粧壁をすぐ背にした静かなカフェラウンジの寄り構図。背景は極力映さず品のある柔らかい室内光とボケた壁面のみ（アウター脱ぎ）" },
+
+  // 買い物・商業施設（屋内・アウターなし）
+  { label: "【買物】百貨店コスメフロアの柱脇（壁背負い）", short: "百貨店コスメ", home: false, indoor: true, hasRef: false, grp: "out_shop",
+    bgPrompt: "百貨店コスメフロアの白い大理石調の太い柱をすぐ背にした寄り構図。背景は極力映さず柱の面と端にほんのり光る大きくボケた照明だけ（ロゴ文字・他客なし・アウター脱ぎ）" },
+  { label: "【買物】アパレル店の試着室（全身鏡）", short: "試着室", home: false, indoor: true, mirror: true, hasRef: false, grp: "out_fitting",
+    bgPrompt: "清潔感のある試着室の鏡越し。背後は無地のベージュ遮光カーテンと白壁のみで余計な背景を映さない（アウター脱ぎ）" },
+  { label: "【買物】商業施設のガラスディスプレイ前", short: "ディスプレイ前", home: false, indoor: true, hasRef: false, grp: "out_shop",
+    bgPrompt: "商業施設内でガラスディスプレイをすぐ背にした寄り構図。背景は極力映さずガラスのわずかな反射と明るい館内光が大きくボケる程度（通行人・文字なし・アウター脱ぎ）" },
+
+  // 通勤・外撮り・移動
+  { label: "【外】通勤路・ビルのタイル外壁脇（朝/夕方）", short: "通勤路", home: false, indoor: false, hasRef: false, grp: "out_street",
+    bgPrompt: "落ち着いたグレー〜ベージュのビル外壁をすぐ背にした歩道脇の寄り構図。背景は極力映さず壁面と端のわずかな自然光ボケのみ（看板・通行人なし）" },
+  { label: "【外】スーパー・デパ地下帰りの柱脇（夕方）", short: "食材買出し", home: false, indoor: false, grocery: true, hasRef: false, grp: "out_street",
+    bgPrompt: "商業ビルの石目調の柱をすぐ背にした夕暮れの寄り構図。背景は極力映さず柱と夕方の柔らかな光だけ（手元に少量入り小さなエコバッグ）" },
+  { label: "【外・冬】イルミネーション遠景・壁背負い（夜）", short: "冬イルミ", home: false, indoor: false, hasRef: false, grp: "out_street",
+    bgPrompt: "夜の街中で建物の暗い壁面をすぐ背にした寄り構図。背景は極力映さず、端の方に暖色シャンパンゴールドのイルミネーションが丸い玉ボケでわずかに滲む程度" },
+  { label: "【移動】マンション／綺麗めエレベーター内（鏡越し）", short: "エレベーター", home: false, indoor: true, mirror: true, hasRef: false, grp: "home_mirror",
+    bgPrompt: "他に誰もいない綺麗なエレベーター内の鏡越し寄り構図。シンプルな木目とシルバーの壁面だけで情報量を最小限に抑える（階数文字・防犯表示はボカす）" },
+
+  // 美容・運動
+  { label: "【美容】美容室サロンの仕上げ直後（白壁）", short: "美容室", home: false, indoor: true, hasRef: false, grp: "out_salon",
+    bgPrompt: "ヘアサロンの白い塗り壁を背にした寄り構図。背景は極力映さず柔らかなサロン光で髪のツヤを主役にする" },
+  { label: "【運動】フィットネス・プール更衣室（鏡越し）", short: "プール更衣室", home: false, indoor: true, mirror: true, hasRef: false, grp: "gym",
+    bgPrompt: "他利用者のいない更衣室の鏡越し寄り構図。落ち着いた木目ロッカーの一部だけが背後で大きくボケる" }
 ];
 
+const FINISHES = [
+  { id: "raw_phone", label: "スマホ自然体（手ブレ・生活感）", mode: "phone" },
+  { id: "sns_clean", label: "SNS向けおしゃれ（自然光・抜け感）", mode: "phone" },
+  { id: "friend_snap", label: "友達スナップ風（自然な崩れ）", mode: "phone" },
+  { id: "magazine", label: "雑誌モデル風（CanCam・sweet系）", mode: "pro" },
+  { id: "portrait", label: "プロポートレート風（サロン・一眼）", mode: "pro" }
+];
+
+// 寄りメインのカメラ位置（背景が広がりすぎない）
 const CAMERAS = [
-  "参照画像と同じ正面寄りのカメラ位置（間取りアンカー維持）",
-  "カメラを少し左（約20度）へ振った斜めアングル（配置維持）",
-  "カメラを少し右（約20度）へ振った斜めアングル（配置維持）",
-  "やや高めからの見下ろしアングル（上目遣い・デコルテ強調）",
-  "やや低めからの見上げアングル（天井や照明の広がり）",
-  "被写体へ寄ったクローズアップ（背景は同じ色味で大きくボケる）",
-  "少し引いたワイド寄りアングル（部屋や空間の広がりを見せる）"
+  "被写体へ寄った近距離正面アングル（背景の面積を最小限にして強くボカす）",
+  "少し斜め左（約15〜20度）からの寄りアングル（背景は壁と光のみ最小限）",
+  "少し斜め右（約15〜20度）からの寄りアングル（背景は大きくボカす）",
+  "やや高めからの見下ろし寄りアングル（上目遣い・デコルテ中心で背景最小限）",
+  "少し低めからの自然な手持ち寄りアングル（背景は色味と光だけ）",
+  "鏡越しの自然な距離感（余計な背景を省いたシンプル構図）"
 ];
 
-const ANGLES = ["顔ドアップ", "顔アップ", "バストアップ", "ウエストアップ", "全身（鏡越し）", "口元〜デコルテ超アップ"];
+const ANGLES = ["顔ドアップ", "顔アップ", "バストアップ", "ウエストアップ", "口元〜デコルテ超アップ", "全身（鏡越しのみ）"];
 const GAZES = ["自然なカメラ目線", "少し上目遣いの親密なカメラ目線", "スマホ画面を見る伏し目（視線外し）", "鏡の中の自分を見る視線外し", "手元や飲み物に目を落とす視線外し", "横を向いた自然な視線外し"];
 const MAKEUPS = [
   "清潔感のあるツヤ肌ナチュラルメイク（ピンクベージュリップ）",
@@ -1009,116 +609,55 @@ const PROPS = [
 ];
 const HAIRS = [
   "ストレートセミロング（下ろし）", "毛先ゆる巻きセミロング", "上品なハーフアップ（受付ヘア）",
-  "バンスクリップまとめ髪", "後れ毛を残したゆるお団子", "少し乱れた柔らかいセミロング（余韻）",
+  "バンスクリップまとめ髪", "後れ毛を残したゆるお団子", "少し乱れた柔らかいセミロング",
   "美容室帰りのツヤ髪レイヤーストレート", "少し濡れた湯上がり無造作セミロング"
 ];
 
-// 衝突解消済みベースプロンプト（カメラ・仕上がり表現は下段で動的に差し込む）
-const DEFAULT_BASE_PROMPT = `被写体は添付画像①の26歳のモデル級にかわいい成人日本人女性「麗奈」。色白で自然なツヤのある透明肌、すっきりとした小顔の卵型。くっきり二重の大きな瞳と自然な涙袋、口角の上がった上品で親しみやすい微笑み。控えめなピンクベージュのネイル。落ち着いたブラウンの髪色で、透け感のあるシースルーバングと顔周りの後れ毛が特徴のストレートセミロング。肩や腕が華奢なスレンダー体型で、デコルテがきれいに見えつつ自然なメリハリのある女性らしいスタイル。
-
-【服装・照明・撮影心理・共通ルール】
-・通常の自撮りではスマホは画角外。鏡越し自撮りなどスマホが映る場合は必ず「白〜クリーム色（スターライト系）の対角線2眼レンズiPhone＋透明クリアケース」を持たせる。
-・屋外や店舗での自撮りは、後ろから見られたくない心理を反映し、開けた通りではなく必ず建物の壁・柱・店舗ディスプレイ・壁際席をすぐ背にして撮影する。
-・夜のリビングは天井シーリングライト消灯・左奥の暖色フロアランプ1灯のみ、夜寝室は右奥ベッドサイドランプ1灯のみの薄暗く落ち着いた明るさにする。
-・カフェ、レストラン、百貨店、試着室など「お店の中（屋内）」では、コートやダウンなどのアウターは絶対に着用せず脱いでいること。
-・食材買い出しは女性一人暮らしのため少量（小さなエコバッグ1つに2〜3点）。
-・背景に個人情報、看板、名札、病院名、住所、電話番号を入れない。過剰なAI美化・CG感・イラスト感を避け、同一人物の顔立ちを一貫させる。`;
-
-const PHOTO_EXPR_PHONE = `【写真表現：生っぽいスマホスナップ】
-生っぽく、加工なし、ごく軽い手ブレ。iPhoneで実際に撮影されたような超高精細でリアルな日常スナップ。広告写真やスタジオ写真のように完成されすぎない自然な露出、現実的なHDR、細かなセンサー由来のノイズ、スマホらしい自然なボケ。顔だけ過剰にシャープにせず、髪・肌・服・背景まで一貫した生活感で描写する。`;
-
-const PHOTO_EXPR_PRO = `【写真表現：自然なプロ撮影・雑誌ポートレート】
-手ブレなし・クリアなピントで撮影された一眼レフ風の自然なポートレート（CanCam・sweet・サロン仕上げ風）。柔らかな自然光またはサロンライティングで髪のツヤと透明肌を美しく引き出し、自然な光学ボケを作る。ただしCG感や過剰なAIレタッチは避け、添付画像①の麗奈の自然な顔立ち・肌質・表情の個体差はそのまま忠実に維持する。`;
-
-const PHOTO_EXPR_MIXED = `【写真表現：コマ別カメラ切替】
-左右（または各枚）の「写真の仕上がり」指定に厳密に従うこと。「スマホ自然体・スナップ」指定のコマはiPhone特有のリアルなHDR・微細ノイズ・生活感で描写し、「雑誌モデル風・プロポートレート風」指定のコマは手ブレなし・柔らかな光と自然な一眼ボケで美しく描写する。いずれも添付画像①の麗奈の顔立ちを一貫させること。`;
-
-const EXTRACT_HELPER_PROMPT = `この画像の服装（アイテム名・カテゴリー・色・素材・シルエット・着こなしポイント・合う系統）を日本語で簡潔に整理してください。`;
-const TREND_RESEARCH_PROMPT = `26歳日本人女性向けに、CanCam/Oggi/sweet/VOGUE JAPAN/ELLE/WWDJAPAN/ブランド公式の最新シーズン情報から、トレンドカラー・素材・アイテム・シルエット・着こなしポイントを箇条書きでまとめてください。`;
-
-const STARTER_CLOSET = [
-  { id: 101, name: "ブラウンのリブニット", category: "トップス", group: "定番服", status: "owned", color: "ブラウン", material: "リブニット", season: "aw", note: "体のラインを上品に拾う", compat: "白ダウン,黒ミニ", styles: ["上品フェミニン","大人きれいめ"], scenes: ["commute","holiday"], fav: 5, wearCount: 0, lastWorn: null, img: "" },
-  { id: 102, name: "黒ベロア×繊細レースのオフショル", category: "トップス", group: "トレンド服", status: "owned", color: "黒", material: "ベロア・レース", season: "aw", note: "鎖骨と華奢な肩見せ", compat: "黒ミニ,細身デニム", styles: ["大人きれいめ","韓国系カジュアル"], scenes: ["holiday"], fav: 5, wearCount: 0, lastWorn: null, img: "" },
-  { id: 103, name: "深みボルドーのVネックカシュクールニット", category: "トップス", group: "トレンド服", status: "owned", color: "ボルドー", material: "リブニット", season: "aw", note: "色白肌に映える大人色気", compat: "マーメイドスカート,細身デニム", styles: ["大人きれいめ","上品フェミニン"], scenes: ["holiday","commute"], fav: 5, wearCount: 0, lastWorn: null, img: "" },
-  { id: 104, name: "白のVネックリブキャミソール", category: "トップス", group: "定番服", status: "owned", color: "白", material: "リブニット", season: "ss", note: "細ベルトデニムにイン", compat: "細身デニム,シアーシャツ", styles: ["韓国系カジュアル","上品フェミニン"], scenes: ["holiday"], fav: 5, wearCount: 0, lastWorn: null, img: "" },
-  { id: 105, name: "淡いピンクの深V長袖ヨガトップス", category: "トップス", group: "シーン専用服", status: "owned", color: "ピンク", material: "ストレッチ", season: "all", note: "宅トレ・ピラティス用", compat: "アイボリーショートパンツ", styles: ["スポーティー","リラックス・ルーム"], scenes: ["gym","room"], fav: 5, wearCount: 0, lastWorn: null, img: "" },
-  { id: 201, name: "黒タイトミニスカート＋透け黒タイツ", category: "ボトムス", group: "定番服", status: "owned", color: "黒", material: "ウール混", season: "aw", note: "脚ライン強調の定番", compat: "白ダウン,ブラウンリブニット", styles: ["上品フェミニン","甘め・ガーリー"], scenes: ["commute","holiday"], fav: 5, wearCount: 0, lastWorn: null, img: "" },
-  { id: 202, name: "ハイウエスト細身ライトブルーデニム", category: "ボトムス", group: "着回し服", status: "owned", color: "ブルー", material: "デニム", season: "all", note: "ピンクベージュ細ベルト付き", compat: "オフショル,白キャミ", styles: ["韓国系カジュアル","大人きれいめ"], scenes: ["holiday","commute"], fav: 5, wearCount: 0, lastWorn: null, img: "" },
-  { id: 203, name: "ベージュのスリット入りマーメイドスカート", category: "ボトムス", group: "着回し服", status: "owned", color: "ベージュ", material: "ツイル", season: "all", note: "揺れる大人シルエット", compat: "ボルドーニット,ブラウンニット", styles: ["上品フェミニン","大人きれいめ"], scenes: ["commute","holiday"], fav: 4, wearCount: 0, lastWorn: null, img: "" },
-  { id: 301, name: "ベージュのオフショルニットミニワンピ", category: "ワンピース", group: "トレンド服", status: "owned", color: "ベージュ", material: "リブニット", season: "aw", note: "1枚で着替えやすい", compat: "黒タイツ,ロングコート", styles: ["上品フェミニン","甘め・ガーリー"], scenes: ["holiday","commute"], fav: 5, wearCount: 0, lastWorn: null, img: "" },
-  { id: 302, name: "ネイビーのフロントジップワンピース水着", category: "ワンピース", group: "シーン専用服", status: "owned", color: "ネイビー", material: "スイム生地", season: "all", note: "首にベージュタオル掛け", compat: "プール更衣室", styles: ["スポーティー"], scenes: ["gym"], fav: 5, wearCount: 0, lastWorn: null, img: "" },
-  { id: 401, name: "白のファー付きブランドショートダウン", category: "アウター", group: "定番服", status: "owned", color: "白", material: "ダウン・ファー", season: "aw", note: "冬通勤の定番・小顔効果", compat: "ブラウンリブニット,黒ミニ", styles: ["上品フェミニン","甘め・ガーリー"], scenes: ["commute","holiday"], fav: 5, wearCount: 0, lastWorn: null, img: "" },
-  { id: 402, name: "ベージュのベルト付きロングコート", category: "アウター", group: "定番服", status: "owned", color: "ベージュ", material: "ウール", season: "aw", note: "高見え大人シルエット", compat: "マーメイドスカート,デニム", styles: ["大人きれいめ","上品フェミニン"], scenes: ["commute","holiday"], fav: 5, wearCount: 0, lastWorn: null, img: "" },
-  { id: 501, name: "深いネイビーの艶サテン＆レースキャミ＆ローブ", category: "ルームウェア", group: "定番服", status: "owned", color: "ネイビー", material: "サテン・レース", season: "all", note: "暖色照明に映える艶感", compat: "厚手ボアガウン", styles: ["リラックス・ルーム","上品フェミニン"], scenes: ["room","adult"], fav: 5, wearCount: 0, lastWorn: null, img: "" },
-  { id: 502, name: "純白サテンキャミ＋薄手白カーデ", category: "ルームウェア", group: "定番服", status: "owned", color: "白", material: "サテン・レース", season: "all", note: "清楚リラックス部屋着", compat: "白シーツ", styles: ["リラックス・ルーム","甘め・ガーリー"], scenes: ["room","adult"], fav: 5, wearCount: 0, lastWorn: null, img: "" },
-  { id: 503, name: "白の総花柄レース長袖ネグリジェ", category: "ルームウェア", group: "シーン専用服", status: "owned", color: "白", material: "レース", season: "all", note: "上品な透け感ルームワンピ", compat: "厚手ガウン", styles: ["リラックス・ルーム","上品フェミニン"], scenes: ["room","adult"], fav: 5, wearCount: 0, lastWorn: null, img: "" },
-  { id: 504, name: "白リブタンク＋ベージュざっくりカーデ肩落とし", category: "ルームウェア", group: "着回し服", status: "owned", color: "ベージュ", material: "ざっくりニット", season: "aw", note: "リビングでくつろぐ定番", compat: "エプロン", styles: ["リラックス・ルーム","上品フェミニン"], scenes: ["room","cook"], fav: 5, wearCount: 0, lastWorn: null, img: "" },
-  { id: 505, name: "【真冬羽織り】厚手アイボリー・もこもこボアガウン", category: "ルームウェア", group: "定番服", status: "owned", color: "アイボリー", material: "ボア", season: "aw", note: "前開き・片肩落としで中を覗かせる", compat: "サテンキャミ", styles: ["リラックス・ルーム","甘め・ガーリー"], scenes: ["room","adult"], fav: 5, wearCount: 0, lastWorn: null, img: "", isWinterRobe: true },
-  { id: 801, name: "黒のブランドレザーショルダーバッグ", category: "バッグ", group: "定番服", status: "owned", color: "黒", material: "レザー", season: "all", note: "上品な金具の定番バッグ", compat: "全般", styles: ["上品フェミニン","大人きれいめ"], scenes: ["commute","holiday"], fav: 5, wearCount: 0, lastWorn: null, img: "" },
-  { id: 901, name: "華奢なゴールドの一粒ネックレス", category: "アクセサリー", group: "定番服", status: "owned", color: "ゴールド", material: "ゴールド", season: "all", note: "鎖骨沿いにさりげなく光る", compat: "Vネック,オフショル", styles: ["上品フェミニン","大人きれいめ","韓国系カジュアル"], scenes: ["commute","holiday","room"], fav: 5, wearCount: 0, lastWorn: null, img: "" },
-  { id: 1001, name: "淡いベージュのリネン風エプロン", category: "小物", group: "シーン専用服", status: "owned", color: "ベージュ", material: "リネン混", season: "all", note: "料理・お菓子作り用", compat: "部屋着,リブニット", styles: ["リラックス・ルーム","上品フェミニン"], scenes: ["cook"], fav: 4, wearCount: 0, lastWorn: null, img: "" },
-  { id: 1101, name: "【購入候補】ダスティピンクのファー付きベロアガウン", category: "ルームウェア", group: "トレンド服", status: "wishlist", color: "ピンク", material: "ベロア・ファー", season: "aw", note: "所有中に変更するまで生成対象外", compat: "白サテン", styles: ["リラックス・ルーム","甘め・ガーリー"], scenes: ["room","adult"], fav: 5, wearCount: 0, lastWorn: null, img: "", isWinterRobe: true }
+const STORIES = [
+  { id: "clinic_onoff", icon: "🏥", name: "平日：出勤＆帰宅", sub: "玄関/EV ➔ リビング/寝室", defOutfitMode: "different", priv: false },
+  { id: "clinic_break", icon: "☕", name: "平日：昼カフェ＆買出し", sub: "壁際カフェ ➔ 少量帰り", defOutfitMode: "strip_outer", priv: false },
+  { id: "night_home", icon: "🌙", name: "夜：おうちリラックス", sub: "暖色リビング ➔ 寝室", defOutfitMode: "same", priv: false },
+  { id: "holiday_out", icon: "🛍️", name: "休日：お出かけ", sub: "カフェ/百貨店/冬イルミ", defOutfitMode: "strip_outer", priv: false },
+  { id: "drive_day", icon: "🚗", name: "休日：ドライブ＆カフェ", sub: "車内寄り ➔ カフェ/夜車内", defOutfitMode: "same", priv: false },
+  { id: "gym_swim", icon: "🏊‍♀️", name: "ジム・プール＆帰宅", sub: "更衣室鏡越し ➔ 自宅ケア", defOutfitMode: "different", priv: false },
+  { id: "cooking", icon: "🍳", name: "料理・おうち時間", sub: "キッチン ➔ リビング", defOutfitMode: "same", priv: false },
+  { id: "salon_friend", icon: "💇‍♀️", name: "美容室 / 友達・試着室", sub: "サロン・モデルごっこ・試着", defOutfitMode: "same", priv: false },
+  { id: "adult_priv", icon: "🍷", name: "大人の時間・親密な恋人時間", sub: "暖色照明・余韻・翌朝（🔒個人用限定）", defOutfitMode: "same", priv: true, full: true }
 ];
 
-const DEFAULT_TRENDS = {
-  aw: { colors: "深みブラウン, ボルドー, チャコールグレー, アイボリー", mats: "ベロア, 繊細レース, シャギー, ボア, サテン", items: "オフショルニット, 金ボタンカーデ, サテンレースパジャマ", sil: "コンパクト×ハイウエスト, ゆる羽織り肩落とし", points: "色白肌に映える深みカラーと異素材ミックス。", media: ["CanCam","Oggi","sweet","ブランド公式サイト"], url: "", date: "2026-11-27" },
-  ss: { colors: "アイボリー, ペールブルー, ラベンダー, 白, 黒", mats: "シアー, リネン混, サテン, 細リブ", items: "シアーシャツ羽織り, ボウタイブラウス, リブキャミ", sil: "スクエアネック, ハイウエスト細身デニム", points: "シアー素材の抜け感と華奢ベルトでメリハリ。", media: ["CanCam","Oggi","sweet"], url: "", date: "2026-11-27" }
-};
-
 /* =========================================================
-   状態管理 & IndexedDB
+   状態管理
    ========================================================= */
-let idb = null;
-let visibilityMode = "public"; // public | private
+let visibilityMode = "public";
 let currentSeason = "aw";
 let currentStory = "clinic_onoff";
-let styleFilter = "auto";
-let refMode = "single";
-let closetStatusFilter = "owned";
-let closetCatFilter = "all";
-let pendingClothImg = "";
-let pendingMemImg = "";
+let currentCaptions = [];
 
-let closetItems = [];
-let memories = [];
-let roomImages = {};
-let trends = {};
-let slotItems = { 1: [], 2: [] };
-let lastCoordScore = { total: 0, style: "上品フェミニン" };
-let activeCookData = null;
-
-const pick = a => a[Math.floor(Math.random() * a.length)];
 const placeBy = s => PLACES.find(p => p.short === s) || PLACES[0];
 const placeByLbl = l => PLACES.find(p => p.label === l) || PLACES[0];
 const finishById = id => FINISHES.find(f => f.id === id) || FINISHES[0];
-const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-const splitTags = s => String(s || "").split(/[、,・\/\s]+/).map(x => x.trim()).filter(Boolean);
 
-// 公開用とプライベート用で撮影者定義を切り替え（公開用は彼氏匂わせ禁止・あなた目線POV）
 function getShooters() {
   const isPriv = visibilityMode === "private";
   return [
-    { id: "selfie", label: "麗奈の自撮り（メイン70%）", weight: 70, prompt: "麗奈本人がスマホで撮った自然な自撮り（通常はスマホ画角外、鏡越し時のみ白クリアケースiPhone持ち）" },
+    { id: "selfie", label: "麗奈の自撮り", prompt: "麗奈本人がスマホで撮った自然な寄り自撮り（通常はスマホ画角外、鏡越し時のみ白クリアケースiPhone持ち）" },
     {
       id: "pov",
-      label: isPriv ? "彼氏目線（恋人・個人用）" : "あなた目線・POV（相手空白15%）",
-      weight: 15,
+      label: isPriv ? "彼氏目線（個人用）" : "あなた目線・POV（相手空白）",
       prompt: isPriv
         ? "彼氏がすぐ隣や向かいから撮影した親密な彼氏目線ショット（ふとした自然な表情と近い距離感）"
-        : "見る人（あなた）のすぐ隣や向かいからカメラを向けられた親密なPOVショット（相手は一切映さず空白にし、特定の交際相手を匂わせない自然で近い距離感）"
+        : "見る人（あなた）のすぐ隣や向かいからカメラを向けられた親密なPOVショット（相手は一切映さず空白にし、交際相手を匂わせない）"
     },
-    { id: "salon", label: "美容師撮影（特別5%）", weight: 5, prompt: "美容師がサロン帰りに撮影したヘアスタイル主役のポートレート（ツヤのある髪と柔らかなサロン光）" },
-    { id: "friend", label: "友達撮影（サブ5%）", weight: 5, prompt: "女友達がカメラマン役で撮ってくれた自然なスナップ・雑誌モデルごっこ（端にほんのりテーブルや飲み物）" },
-    { id: "fitting", label: "試着室自撮り（サブ5%）", weight: 5, prompt: "アパレル店の試着室で全身鏡越しに白クリアケースiPhoneで撮影した試着相談自撮り" }
+    { id: "salon", label: "美容師撮影", prompt: "美容師がサロン帰りに撮影したヘアスタイル主役の寄りポートレート（ツヤのある髪と柔らかなサロン光）" },
+    { id: "friend", label: "友達撮影", prompt: "女友達がカメラマン役で撮ってくれた自然な寄りスナップ（背景は大きくボカす）" },
+    { id: "fitting", label: "試着室自撮り", prompt: "アパレル店の試着室で鏡越しに白クリアケースiPhoneで撮影した試着相談自撮り" }
   ];
 }
-function shooterById(id) {
-  const list = getShooters();
-  return list.find(s => s.id === id) || list[0];
-}
+const shooterById = id => getShooters().find(s => s.id === id) || getShooters()[0];
+
 function refreshShooterSelects() {
   const list = getShooters();
-  ["shooterMain", "shooter1", "shooter2"].forEach(id => {
+  ["shooter1", "shooter2"].forEach(id => {
     const el = document.getElementById(id);
     const prev = el.value || "selfie";
     el.innerHTML = list.map(o => `<option value="${o.id}">${o.label}</option>`).join("");
@@ -1126,328 +665,147 @@ function refreshShooterSelects() {
   });
 }
 
-function openDB() {
-  return new Promise((res, rej) => {
-    const req = indexedDB.open("ReinaStudioV12DB", 1);
-    req.onupgradeneeded = e => {
-      const db = e.target.result;
-      ["closet", "memories", "rooms"].forEach(st => {
-        if (!db.objectStoreNames.contains(st)) db.createObjectStore(st, { keyPath: "id" });
-      });
-    };
-    req.onsuccess = e => res(e.target.result);
-    req.onerror = e => rej(e.target.error);
+/* =========================================================
+   UI切り替え
+   ========================================================= */
+function openTab(name) {
+  ["create", "edit", "output"].forEach(t => {
+    document.getElementById(`view-${t}`).classList.toggle("active", t === name);
+    document.getElementById(`tab-${t}`).classList.toggle("active", t === name);
   });
-}
-const dbAll = st => new Promise((res, rej) => { const r = idb.transaction(st,"readonly").objectStore(st).getAll(); r.onsuccess = () => res(r.result); r.onerror = e => rej(e); });
-const dbPut = (st, v) => new Promise((res, rej) => { const tx = idb.transaction(st,"readwrite"); tx.objectStore(st).put(v); tx.oncomplete = () => res(); tx.onerror = e => rej(e); });
-const dbDel = (st, id) => new Promise((res, rej) => { const tx = idb.transaction(st,"readwrite"); tx.objectStore(st).delete(id); tx.oncomplete = () => res(); tx.onerror = e => rej(e); });
-
-function compressImg(file, cb) {
-  const r = new FileReader();
-  r.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      const scale = Math.min(1, 480 / img.width);
-      const c = document.createElement("canvas");
-      c.width = img.width * scale; c.height = img.height * scale;
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      cb(c.toDataURL("image/jpeg", 0.8));
-    };
-    img.src = e.target.result;
-  };
-  r.readAsDataURL(file);
-}
-
-/* =========================================================
-   「昨日の麗奈」自動引き継ぎフック（仕様：連続性の自動化）
-   ========================================================= */
-function getContinuityHook() {
-  const cooks = JSON.parse(localStorage.getItem("reina_cook_list") || "[]");
-  const days = JSON.parse(localStorage.getItem("reina_day_logs") || "[]");
-  const pubMems = memories.filter(m => !String(m.cat || "").includes("個人"));
-
-  const items = [];
-  if (cooks[0] && cooks[0].id > 10) {
-    const c = cooks[0];
-    const line = String(c.result).includes("失敗")
-      ? `この前の${c.dish}ちょっと失敗しちゃったから近々リベンジしたい🍳 `
-      : `この前作った${c.dish}が思いのほか上手にできて気分上がってる🍳 `;
-    items.push({ ts: c.id, label: `料理「${c.dish}(${c.result})」`, line });
-  }
-  if (days[0] && days[0].note) {
-    items.push({ ts: days[0].id, label: `日常「${days[0].note.slice(0, 18)}…」`, line: `${days[0].date}の「${days[0].note.slice(0, 24)}」の余韻を引きずりつつ、` });
-  }
-  if (pubMems[0]) {
-    items.push({ ts: pubMems[0].id, label: `思い出「${pubMems[0].title.slice(0, 18)}」`, line: `こないだの「${pubMems[0].title}」が楽しすぎたな〜✨ ` });
-  }
-  items.sort((a, b) => b.ts - a.ts);
-  return items[0] || null;
-}
-
-function renderContinuityBar() {
-  const hook = getContinuityHook();
-  const bar = document.getElementById("continuityBar");
-  if (hook && visibilityMode === "public") {
-    bar.style.display = "flex";
-    document.getElementById("continuityText").textContent = `🔗 昨日の記憶を自動連動：${hook.label}`;
-  } else {
-    bar.style.display = "none";
-  }
-}
-
-/* =========================================================
-   ナビゲーション＆公開/プライベート分離
-   ========================================================= */
-function openView(name) {
-  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-  document.getElementById(`view-${name}`).classList.add("active");
-  document.querySelectorAll(".tab-btn, .extra-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
-  if (name === "threads") { prefillPostFromCurrent(true); renderThreadsAnalytics(); renderNextProposals(); renderBuzzAndKnowledge(); }
-  if (name === "closet") renderRutPanel(7);
-  if (name === "create") renderContinuityBar();
   window.scrollTo(0, 0);
 }
-
+function switchEditSlot(n) {
+  document.getElementById("etab-1").classList.toggle("active", n === 1);
+  document.getElementById("etab-2").classList.toggle("active", n === 2);
+  document.getElementById("epanel-1").style.display = n === 1 ? "block" : "none";
+  document.getElementById("epanel-2").style.display = n === 2 ? "block" : "none";
+}
+function openSlot(n) {
+  switchEditSlot(n);
+  openTab("edit");
+}
 function setVisibility(mode) {
   visibilityMode = mode;
   document.body.classList.toggle("private-mode", mode === "private");
   document.getElementById("visPub").classList.toggle("active", mode === "public");
   document.getElementById("visPriv").classList.toggle("priv-on", mode === "private");
   document.getElementById("captionSection").style.display = mode === "private" ? "none" : "block";
-  document.getElementById("visPolicyTag").textContent = mode === "private" ? "🔒個人：恋人演出ON" : "公開：相手空白POV";
   refreshShooterSelects();
-  renderContinuityBar();
-  if (mode === "public" && currentStory === "adult_intimate") currentStory = "night_elegant";
-  if (mode === "private") currentStory = "adult_intimate";
-  renderStoryGrid();
+  if (mode === "public" && currentStory === "adult_priv") currentStory = "night_home";
+  if (mode === "private") currentStory = "adult_priv";
+  renderStories();
   runStory();
 }
-
 function setSeason(s) {
   currentSeason = s;
   document.getElementById("btnAW").classList.toggle("active", s === "aw");
   document.getElementById("btnSS").classList.toggle("active", s === "ss");
   runStory();
 }
+function onLayoutChange() {
+  const isSingle = document.getElementById("layoutMode").value === "single";
+  document.getElementById("outfitModeWrap").style.display = isSingle ? "none" : "block";
+  document.getElementById("sumBox2").style.display = isSingle ? "none" : "block";
+  document.getElementById("singleNotice2").style.display = isSingle ? "block" : "none";
+  document.getElementById("partsWrap").style.display = isSingle ? "none" : "flex";
+  onOutfitModeChange();
+}
+function onOutfitModeChange() {
+  const isSingle = document.getElementById("layoutMode").value === "single";
+  const isDiff = document.getElementById("outfitMode").value === "different";
+  document.getElementById("outfit2Box").style.display = (!isSingle && isDiff) ? "block" : "none";
+  syncAll();
+}
+function clearCloth(n) {
+  document.getElementById(`clothText${n}`).value = "";
+  syncAll();
+}
 
-function renderStoryGrid() {
-  const list = STORIES.filter(st => visibilityMode === "private" ? true : !st.priv);
-  document.getElementById("storyGrid").innerHTML = list.map(st => `
-    <button class="story-btn ${st.full ? "full-span" : ""} ${st.id === currentStory ? "selected" : ""}" onclick="selectStory('${st.id}')">
-      ${st.icon} ${st.name}<span>${st.sub}</span>
+function renderStories() {
+  const list = STORIES.filter(s => visibilityMode === "private" ? true : !s.priv);
+  document.getElementById("storyGrid").innerHTML = list.map(s => `
+    <button class="story-btn ${s.full ? "full-span" : ""} ${s.id === currentStory ? "selected" : ""}" onclick="selectStory('${s.id}')">
+      ${s.icon} ${s.name}<span>${s.sub}</span>
     </button>
   `).join("");
 }
 function selectStory(id) {
   currentStory = id;
-  renderStoryGrid();
+  const st = STORIES.find(s => s.id === id);
+  if (st) {
+    document.getElementById("outfitMode").value = st.defOutfitMode;
+    onOutfitModeChange();
+  }
+  renderStories();
   runStory();
 }
 
 /* =========================================================
-   着回しエンジン
+   シチュエーション生成（基本すべて寄り・背景最小限）
    ========================================================= */
-function getWearLogs() { return JSON.parse(localStorage.getItem("reina_wear_logs") || "[]"); }
-function saveWearLogs(l) { localStorage.setItem("reina_wear_logs", JSON.stringify(l.slice(0, 120))); }
-function getShootLogs() { return JSON.parse(localStorage.getItem("reina_shoot_logs") || "[]"); }
-
-function pickWeightedShooter(preferredId = null) {
-  if (preferredId) return preferredId;
-  const list = getShooters();
-  const last = (getShootLogs()[0] || {}).shooter;
-  const pool = list.filter(s => s.id !== last || s.id === "selfie");
-  const total = pool.reduce((a, b) => a + b.weight, 0);
-  let r = Math.random() * total;
-  for (const s of pool) { r -= s.weight; if (r <= 0) return s.id; }
-  return "selfie";
+function pickGaze(isMirror) {
+  if (Math.random() < 0.35) return isMirror ? GAZES[3] : pick([GAZES[2], GAZES[4], GAZES[5]]);
+  return pick([GAZES[0], GAZES[1]]);
 }
 
-function eligibleItems(sceneId, cat = null) {
-  return closetItems.filter(i => {
-    if (i.status !== "owned") return false;
-    if (i.season !== "all" && i.season !== currentSeason) return false;
-    if (sceneId && !(i.scenes || []).includes(sceneId)) return false;
-    if (cat && i.category !== cat) return false;
-    return true;
-  });
-}
-
-function selectOutfit(sceneId, indoor) {
-  const winterRobeOn = currentSeason === "aw" && document.getElementById("winterRobeCheck").checked;
-  const logs7 = getWearLogs().filter(l => l.ts >= Date.now() - 7 * 86400000);
-  const tr = trends[currentSeason] || DEFAULT_TRENDS[currentSeason];
-  const trWords = [...splitTags(tr.colors), ...splitTags(tr.mats), ...splitTags(tr.items)];
-
-  const cands = [];
-  if (sceneId === "room" || sceneId === "adult") {
-    const mains = eligibleItems(sceneId, "ルームウェア").filter(i => !i.isWinterRobe);
-    const robes = eligibleItems("room", "ルームウェア").filter(i => i.isWinterRobe);
-    mains.forEach(m => {
-      if (!winterRobeOn || m.name.includes("カーデ")) cands.push({ items: [m], style: (m.styles||["リラックス・ルーム"])[0] });
-      else if (robes.length) robes.forEach(rb => cands.push({ items: [m, rb], style: (m.styles||["リラックス・ルーム"])[0] }));
-      else cands.push({ items: [m], style: (m.styles||["リラックス・ルーム"])[0] });
-    });
-  } else if (sceneId === "gym") {
-    eligibleItems("gym", "ワンピース").forEach(x => cands.push({ items: [x], style: "スポーティー" }));
-    eligibleItems("gym", "トップス").forEach(x => cands.push({ items: [x], style: "スポーティー" }));
-  } else if (sceneId === "cook") {
-    const mains = eligibleItems("room", "ルームウェア").filter(i => !i.isWinterRobe);
-    const apr = eligibleItems("cook", "小物");
-    mains.forEach(m => cands.push({ items: apr.length ? [m, apr[0]] : [m], style: "リラックス・ルーム" }));
-  } else {
-    const tops = eligibleItems(sceneId, "トップス");
-    const bots = eligibleItems(sceneId, "ボトムス");
-    const ops = eligibleItems(sceneId, "ワンピース");
-    const outers = indoor ? [] : eligibleItems(sceneId, "アウター");
-    const bags = eligibleItems(sceneId, "バッグ");
-    const accs = eligibleItems(sceneId, "アクセサリー");
-    const cores = [];
-    ops.forEach(o => cores.push({ list: [o], style: (o.styles||["上品フェミニン"])[0] }));
-    tops.forEach(t => bots.forEach(b => cores.push({ list: [t, b], style: (t.styles||["上品フェミニン"])[0] })));
-    cores.forEach(core => {
-      const oList = outers.length ? outers : [null];
-      oList.forEach(o => {
-        const list = [...(o ? [o] : []), ...core.list, ...(bags.length ? [pick(bags)] : []), ...(accs.length ? [pick(accs)] : [])];
-        cands.push({ items: list, style: core.style });
-      });
-    });
-  }
-
-  if (!cands.length) return { items: [], text: indoor ? "アウターを脱いだ清潔感のある私服" : "季節に合った上品な私服", score: 80, style: "上品フェミニン" };
-
-  const scored = cands.map(c => {
-    let sc = 60;
-    const allTxt = c.items.map(i => `${i.name} ${i.color} ${i.material} ${i.note}`).join(" ");
-    const allSt = c.items.flatMap(i => i.styles || []);
-    if (styleFilter !== "auto") sc += allSt.includes(styleFilter) ? 15 : -12;
-    const avgFav = c.items.reduce((a, b) => a + (b.fav || 3), 0) / c.items.length;
-    sc += Math.round(avgFav * 2);
-    if (trWords.some(w => allTxt.includes(w))) sc += 8;
-    const ids = c.items.map(i => i.id);
-    const usedCnt = logs7.filter(l => (l.itemIds || []).some(id => ids.includes(id))).length;
-    if (sceneId === "room" || sceneId === "adult") sc += usedCnt <= 3 ? 4 : -6;
-    else sc += usedCnt === 0 ? 7 : -usedCnt * 4;
-    getWearLogs().forEach(l => {
-      if ((l.itemIds || []).some(id => ids.includes(id))) {
-        if (l.eval === "favorite") sc += 2;
-        if (l.eval === "bad") sc -= 5;
-      }
-    });
-    return { c, sc: Math.max(40, Math.min(100, sc)) };
-  }).sort((a, b) => b.sc - a.sc);
-
-  const w = pick(scored.filter(x => x.sc >= scored[0].sc - 3).slice(0, 5));
-  return { items: w.c.items, text: formatItems(w.c.items, indoor), score: w.sc, style: w.c.style };
-}
-
-function formatItems(items, indoor) {
-  if (!items || !items.length) return "";
-  const noOuter = indoor ? items.filter(i => i.category !== "アウター") : items;
-  const txt = noOuter.map(i => `${i.name}[${i.color}・${i.material}]${i.note ? `（${i.note}）` : ""}`).join(" ＋ ");
-  const hasRoom = noOuter.some(i => i.category === "ルームウェア");
-  return (indoor && !hasRoom) ? `アウターは脱いで、${txt}` : txt;
-}
-
-/* =========================================================
-   ストーリー自動生成
-   ========================================================= */
 function runStory() {
-  let rel = PAIR_RELATIONS[0];
-  let sh1 = "selfie", fin1 = "raw_phone";
-
   if (currentStory === "clinic_onoff") {
-    rel = "出勤前と帰宅後（オン・オフのギャップ）";
-    const o1 = selectOutfit("commute", false), o2 = selectOutfit("room", true);
-    slotItems[1] = o1.items; slotItems[2] = o2.items;
-    lastCoordScore = { total: Math.round((o1.score + o2.score) / 2), style: o1.style };
-    const p1 = placeBy("玄関"), p2 = placeBy(pick(["リビング", "寝室"]));
-    setSlot(1, { time: "朝", place: p1.label, shooter: "selfie", finish: "raw_phone", angle: "顔アップ", gaze: pick(GAZES), makeup: MAKEUPS[0], prop: currentSeason==="aw"?PROPS[2]:PROPS[0], cloth: o1.text, hair: HAIRS[2], pose: "出勤前の爽やかで少し眠そうな微笑み" });
-    setSlot(2, { time: "夜", place: p2.label, shooter: "selfie", finish: "raw_phone", angle: "バストアップ", gaze: pick(GAZES), makeup: MAKEUPS[2], prop: pick([PROPS[3],PROPS[4],PROPS[0]]), cloth: o2.text, hair: HAIRS[4], pose: "帰宅後ほっと一息ついた柔らかい微笑み" });
+    const p1 = placeBy(pick(["玄関", "エレベーター"]));
+    const p2 = placeBy(pick(["リビング", "寝室"]));
+    setSlot(1, { time: "朝", place: p1.label, shooter: "selfie", finish: "raw_phone", angle: p1.mirror ? "バストアップ" : "顔アップ", bgLevel: BG_LEVELS[0], cam: p1.mirror ? CAMERAS[5] : pick(CAMERAS.slice(0,4)), gaze: pickGaze(p1.mirror), makeup: MAKEUPS[0], hair: HAIRS[2], prop: currentSeason==="aw"?pick([PROPS[0],PROPS[2]]):PROPS[0], pose: "出勤前の爽やかで少し眠そうな微笑み" });
+    setSlot(2, { time: "夜", place: p2.label, shooter: "selfie", finish: "raw_phone", angle: pick(["顔ドアップ","顔アップ","バストアップ"]), bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,4)), gaze: pickGaze(false), makeup: MAKEUPS[2], hair: pick([HAIRS[4],HAIRS[0]]), prop: pick([PROPS[0],PROPS[3],PROPS[4]]), pose: "帰宅後ほっと一息ついた柔らかい微笑み" });
   } else if (currentStory === "clinic_break") {
-    rel = "外出中と帰宅後";
-    const o = selectOutfit("commute", false);
-    slotItems[1] = o.items.filter(i=>i.category!=="アウター"); slotItems[2] = o.items;
-    lastCoordScore = { total: o.score, style: o.style };
-    const p1 = placeBy("カフェ"), p2 = placeBy(pick(["食材買出し","通勤路"]));
-    setSlot(1, { time: "昼", place: p1.label, shooter: "selfie", finish: "sns_clean", angle: "バストアップ", gaze: pick(GAZES), makeup: MAKEUPS[0], prop: PROPS[7], cloth: formatItems(o.items, true), hair: HAIRS[2], pose: "カフェラテを飲みながらの自然体" });
-    setSlot(2, { time: "夕方", place: p2.label, shooter: "selfie", finish: "raw_phone", angle: "顔アップ", gaze: pick(GAZES), makeup: MAKEUPS[1], prop: p2.grocery?PROPS[8]:PROPS[1], cloth: formatItems(o.items, false), hair: HAIRS[0], pose: "仕事終わりのほっとした笑顔" });
-  } else if (currentStory === "night_elegant") {
-    rel = "通常時と少し大人っぽい表情";
-    const o = selectOutfit("room", true);
-    slotItems[1] = o.items; slotItems[2] = o.items;
-    lastCoordScore = { total: o.score, style: o.style };
-    setSlot(1, { time: "夜", place: placeBy("リビング").label, shooter: "selfie", finish: "raw_phone", angle: "ウエストアップ", gaze: GAZES[0], makeup: MAKEUPS[2], prop: PROPS[0], cloth: o.text, hair: HAIRS[0], pose: "ソファ前で少し前かがみの落ち着いた微笑み" });
-    setSlot(2, { time: "夜", place: placeBy("寝室").label, shooter: "selfie", finish: "raw_phone", angle: "バストアップ", gaze: GAZES[1], makeup: MAKEUPS[2], prop: PROPS[0], cloth: o.text, hair: HAIRS[5], pose: "ベッドにうつ伏せになり頬杖をついた甘い表情" });
-  } else if (currentStory === "gym_swim") {
-    rel = "外出中と帰宅後";
-    const o1 = selectOutfit("gym", true), o2 = selectOutfit("room", true);
-    slotItems[1] = o1.items; slotItems[2] = o2.items;
-    lastCoordScore = { total: o1.score, style: "スポーティー" };
-    setSlot(1, { time: "夕方", place: placeBy("プール更衣室").label, shooter: "selfie", finish: "raw_phone", angle: "ウエストアップ", gaze: GAZES[3], makeup: MAKEUPS[2], prop: PROPS[0], cloth: o1.text, hair: HAIRS[7], pose: "鏡越しに少し照れ笑いする運動後の爽やか表情" });
-    setSlot(2, { time: "夜", place: placeBy("リビング").label, shooter: "selfie", finish: "raw_phone", angle: "バストアップ", gaze: GAZES[0], makeup: MAKEUPS[2], prop: PROPS[4], cloth: o2.text, hair: HAIRS[4], pose: "帰宅後しっかり保湿してくつろぐ表情" });
+    const p1 = placeBy(pick(["淡色カフェ", "ラウンジ"]));
+    const p2 = placeBy(pick(["食材買出し", "通勤路"]));
+    setSlot(1, { time: "昼", place: p1.label, shooter: "selfie", finish: "sns_clean", angle: "顔アップ", bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,3)), gaze: pickGaze(false), makeup: MAKEUPS[0], hair: HAIRS[2], prop: PROPS[7], pose: "温かいラテを口元に近づけた自然体な表情" });
+    setSlot(2, { time: "夕方", place: p2.label, shooter: "selfie", finish: "raw_phone", angle: "顔アップ", bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,3)), gaze: pickGaze(false), makeup: MAKEUPS[1], hair: HAIRS[0], prop: p2.grocery?PROPS[8]:PROPS[1], pose: "仕事終わりで少しほっとした笑顔" });
+  } else if (currentStory === "night_home") {
+    setSlot(1, { time: "夜", place: placeBy("リビング").label, shooter: "selfie", finish: "raw_phone", angle: "バストアップ", bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,4)), gaze: pickGaze(false), makeup: MAKEUPS[2], hair: HAIRS[0], prop: pick([PROPS[0],PROPS[4]]), pose: "ソファ前で少し前かがみの落ち着いた微笑み" });
+    setSlot(2, { time: "夜", place: placeBy("寝室").label, shooter: "selfie", finish: "raw_phone", angle: pick(["顔アップ","口元〜デコルテ超アップ"]), bgLevel: BG_LEVELS[0], cam: CAMERAS[3], gaze: GAZES[1], makeup: MAKEUPS[2], hair: HAIRS[5], prop: PROPS[0], pose: "ベッドにうつ伏せになり頬杖をついた甘い表情" });
   } else if (currentStory === "holiday_out") {
-    const sh2 = pickWeightedShooter(Math.random() < 0.35 ? pick(["pov","friend"]) : "selfie");
-    const fin2 = sh2 === "friend" ? "friend_snap" : "sns_clean";
-    rel = sh2 === "pov" ? "自撮りとあなた目線（POV）" : "外出中と帰宅後";
-    const o = selectOutfit("holiday", false);
-    const outP = placeBy(pick(["カフェ","百貨店","ディナー"]));
-    slotItems[1] = o.items; slotItems[2] = o.items.filter(i=>i.category!=="アウター");
-    lastCoordScore = { total: o.score, style: o.style };
-    setSlot(1, { time: "朝", place: placeBy("玄関").label, shooter: "selfie", finish: "raw_phone", angle: "バストアップ", gaze: GAZES[0], makeup: MAKEUPS[3], prop: PROPS[0], cloth: formatItems(o.items, false), hair: HAIRS[1], pose: "お出かけ前のわくわくした微笑み" });
-    setSlot(2, { time: outP.short==="ディナー"?"夜":"昼", place: outP.label, shooter: sh2, finish: fin2, angle: "バストアップ", gaze: pick(GAZES), makeup: MAKEUPS[3], prop: PROPS[7], cloth: formatItems(o.items, true), hair: HAIRS[1], pose: sh2==="pov"?"向かいから見つめられて少し照れた自然な笑顔（相手は映さず空白）":"休日のカフェ・お買い物を楽しむ自然な笑顔" });
-  } else if (currentStory === "holiday_home") {
-    rel = "同じ場所・異なるポーズ";
-    const o = selectOutfit("room", true);
-    slotItems[1] = o.items; slotItems[2] = o.items;
-    lastCoordScore = { total: o.score, style: o.style };
-    setSlot(1, { time: "朝", place: placeBy("寝室").label, shooter: "selfie", finish: "raw_phone", angle: "顔アップ", gaze: GAZES[0], makeup: MAKEUPS[4], prop: PROPS[0], cloth: o.text, hair: HAIRS[0], pose: "休日の朝、ベッドから出たくない眠そうな笑顔" });
-    setSlot(2, { time: "夜", place: placeBy("脱衣所").label, shooter: "selfie", finish: "raw_phone", angle: "バストアップ", gaze: GAZES[3], makeup: MAKEUPS[2], prop: PROPS[5], cloth: o.text, hair: HAIRS[4], pose: "スキンケア前の素肌感あるリラックス微笑み" });
+    const startP = placeBy(pick(["玄関", "エレベーター", "姿見越し"]));
+    const outPool = currentSeason === "aw"
+      ? ["淡色カフェ", "ラウンジ", "百貨店コスメ", "ディスプレイ前", "夜ビストロ", "冬イルミ"]
+      : ["淡色カフェ", "ラウンジ", "百貨店コスメ", "ディスプレイ前", "夜ビストロ"];
+    const outP = placeBy(pick(outPool));
+    const sh2 = pick(["selfie", "pov", "friend"]);
+    setSlot(1, { time: "朝", place: startP.label, shooter: "selfie", finish: "raw_phone", angle: startP.short==="姿見越し"?"全身（鏡越しのみ）":"バストアップ", bgLevel: startP.mirror?BG_LEVELS[1]:BG_LEVELS[0], cam: startP.mirror?CAMERAS[5]:pick(CAMERAS.slice(0,3)), gaze: pickGaze(startP.mirror), makeup: MAKEUPS[3], hair: HAIRS[1], prop: PROPS[0], pose: "お出かけ前のわくわくした微笑み" });
+    setSlot(2, { time: (outP.short==="夜ビストロ"||outP.short==="冬イルミ")?"夜":"昼", place: outP.label, shooter: sh2, finish: sh2==="friend"?"friend_snap":"sns_clean", angle: pick(["顔アップ","バストアップ"]), bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,4)), gaze: pickGaze(false), makeup: MAKEUPS[3], hair: HAIRS[1], prop: outP.short==="淡色カフェ"?PROPS[7]:PROPS[0], pose: sh2==="pov"?"向かいから見つめられて少し照れた自然な笑顔":"休日を楽しむ自然な笑顔" });
+  } else if (currentStory === "drive_day") {
+    const isNightReturn = Math.random() < 0.5;
+    const p1 = placeBy("ドライブ昼");
+    const p2 = placeBy(isNightReturn ? "ドライブ夜" : pick(["淡色カフェ", "冬イルミ"]));
+    const sh1 = pick(["selfie", "pov"]);
+    const sh2 = pick(["selfie", "pov"]);
+    setSlot(1, { time: "昼", place: p1.label, shooter: sh1, finish: "raw_phone", angle: pick(["顔アップ","バストアップ"]), bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,3)), gaze: pickGaze(false), makeup: MAKEUPS[3], hair: HAIRS[1], prop: pick([PROPS[0], PROPS[7]]), pose: sh1==="pov"?"助手席からふと隣を向いて微笑む自然な表情":"ドライブ中の車内で自然光を浴びた爽やかな笑顔" });
+    setSlot(2, { time: (p2.short==="ドライブ夜"||p2.short==="冬イルミ")?"夜":"昼", place: p2.label, shooter: sh2, finish: "sns_clean", angle: "顔アップ", bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,4)), gaze: pickGaze(false), makeup: MAKEUPS[3], hair: HAIRS[1], prop: p2.short==="淡色カフェ"?PROPS[7]:PROPS[0], pose: p2.short==="ドライブ夜"?"帰り道の夜車内で少し眠そうに柔らかく微笑む":"ドライブ途中のひと息ついた自然な笑顔" });
+  } else if (currentStory === "gym_swim") {
+    setSlot(1, { time: "夕方", place: placeBy("プール更衣室").label, shooter: "selfie", finish: "raw_phone", angle: "バストアップ", bgLevel: BG_LEVELS[1], cam: CAMERAS[5], gaze: GAZES[3], makeup: MAKEUPS[2], hair: HAIRS[7], prop: PROPS[0], pose: "鏡越しに少し照れ笑いする運動後の爽やか表情" });
+    setSlot(2, { time: "夜", place: placeBy(pick(["リビング","脱衣所"])).label, shooter: "selfie", finish: "raw_phone", angle: "顔アップ", bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,3)), gaze: GAZES[0], makeup: MAKEUPS[2], hair: HAIRS[4], prop: PROPS[4], pose: "帰宅後しっかり保湿してくつろぐ表情" });
   } else if (currentStory === "cooking") {
-    rel = "料理中と完成した料理";
-    const o = selectOutfit("cook", true);
-    slotItems[1] = o.items; slotItems[2] = o.items;
-    lastCoordScore = { total: o.score, style: "リラックス・ルーム" };
-    const dish = activeCookData ? `${activeCookData.dish}（${activeCookData.genre}・${activeCookData.result}）` : "手作りパスタ・オムライス";
-    const sh = Math.random() < 0.35 ? "pov" : "selfie";
-    sh1 = sh;
-    setSlot(1, { time: "夜", place: placeBy("キッチン").label, shooter: sh, finish: "raw_phone", angle: "ウエストアップ", gaze: GAZES[4], makeup: MAKEUPS[2], prop: PROPS[0], cloth: o.text, hair: HAIRS[4], pose: `${dish}を調理中・味見している真剣で可愛い横顔` });
-    setSlot(2, { time: "夜", place: placeBy("リビング").label, shooter: sh, finish: "sns_clean", angle: "バストアップ", gaze: GAZES[0], makeup: MAKEUPS[2], prop: PROPS[0], cloth: o.text, hair: HAIRS[4], pose: `完成した${dish}をテーブルに並べて嬉しそうに微笑む` });
+    const sh = pick(["selfie", "pov"]);
+    setSlot(1, { time: "夜", place: placeBy("キッチン").label, shooter: sh, finish: "raw_phone", angle: "バストアップ", bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,3)), gaze: GAZES[4], makeup: MAKEUPS[2], hair: HAIRS[4], prop: PROPS[0], pose: "エプロン姿で料理中・味見している真剣で可愛い横顔" });
+    setSlot(2, { time: "夜", place: placeBy("リビング").label, shooter: sh, finish: "sns_clean", angle: "顔アップ", bgLevel: BG_LEVELS[0], cam: CAMERAS[0], gaze: GAZES[0], makeup: MAKEUPS[2], hair: HAIRS[4], prop: PROPS[0], pose: "完成した手料理を前に嬉しそうに微笑む" });
   } else if (currentStory === "salon_friend") {
     const kind = pick(["salon", "fitting", "friend"]);
-    const o = selectOutfit("holiday", true);
-    slotItems[1] = o.items; slotItems[2] = o.items;
-    lastCoordScore = { total: o.score, style: o.style };
     if (kind === "salon") {
-      rel = "同じ服・異なる表情"; sh1 = "salon"; fin1 = "portrait";
-      setSlot(1, { time: "昼", place: placeBy("美容室").label, shooter: "salon", finish: "portrait", angle: "バストアップ", gaze: GAZES[5], makeup: MAKEUPS[3], prop: PROPS[0], cloth: o.text, hair: HAIRS[6], pose: "美容師に撮ってもらったツヤ髪主役のポートレート" });
-      setSlot(2, { time: "夕方", place: placeBy("通勤路").label, shooter: "selfie", finish: "sns_clean", angle: "顔アップ", gaze: GAZES[0], makeup: MAKEUPS[3], prop: PROPS[0], cloth: formatItems(o.items, false), hair: HAIRS[6], pose: "サロン帰りに新しい髪型を嬉しそうに報告する自撮り" });
+      setSlot(1, { time: "昼", place: placeBy("美容室").label, shooter: "salon", finish: "portrait", angle: "バストアップ", bgLevel: BG_LEVELS[0], cam: CAMERAS[0], gaze: GAZES[5], makeup: MAKEUPS[3], hair: HAIRS[6], prop: PROPS[0], pose: "美容師に撮ってもらったツヤ髪主役の寄りポートレート" });
+      setSlot(2, { time: "夕方", place: placeBy("通勤路").label, shooter: "selfie", finish: "sns_clean", angle: "顔アップ", bgLevel: BG_LEVELS[0], cam: CAMERAS[1], gaze: GAZES[0], makeup: MAKEUPS[3], hair: HAIRS[6], prop: PROPS[0], pose: "サロン帰りに新しい髪型を報告する自然な笑顔" });
     } else if (kind === "fitting") {
-      rel = "試着室での色違い・コーデ比較"; sh1 = "fitting"; fin1 = "raw_phone";
-      setSlot(1, { time: "昼", place: placeBy("試着室").label, shooter: "fitting", finish: "raw_phone", angle: "全身（鏡越し）", gaze: GAZES[3], makeup: MAKEUPS[3], prop: PROPS[0], cloth: o.text, hair: HAIRS[1], pose: "試着室の全身鏡で1着目をチェックしながら迷う表情" });
-      setSlot(2, { time: "昼", place: placeBy("試着室").label, shooter: "fitting", finish: "raw_phone", angle: "全身（鏡越し）", gaze: GAZES[0], makeup: MAKEUPS[3], prop: PROPS[0], cloth: "色違いの同デザインコーデ（アウターなし）", hair: HAIRS[1], pose: "どっちの色が似合うか相談するような少し首を傾げた表情" });
+      setSlot(1, { time: "昼", place: placeBy("試着室").label, shooter: "fitting", finish: "raw_phone", angle: "全身（鏡越しのみ）", bgLevel: BG_LEVELS[2], cam: CAMERAS[5], gaze: GAZES[3], makeup: MAKEUPS[3], hair: HAIRS[1], prop: PROPS[0], pose: "試着室の鏡でシルエットを確認する自然な表情" });
+      setSlot(2, { time: "昼", place: placeBy("試着室").label, shooter: "fitting", finish: "raw_phone", angle: "バストアップ", bgLevel: BG_LEVELS[1], cam: CAMERAS[5], gaze: GAZES[0], makeup: MAKEUPS[3], hair: HAIRS[1], prop: PROPS[0], pose: "これ似合うかな？と相談するように少し首を傾げる" });
     } else {
-      rel = "同じ場所・異なるポーズ"; sh1 = "friend"; fin1 = "magazine";
-      setSlot(1, { time: "昼", place: placeBy("カフェ").label, shooter: "friend", finish: "magazine", angle: "ウエストアップ", gaze: GAZES[5], makeup: MAKEUPS[3], prop: PROPS[7], cloth: o.text, hair: HAIRS[1], pose: "友達と雑誌モデルごっこで少しキメたおしゃれカット" });
-      setSlot(2, { time: "昼", place: placeBy("カフェ").label, shooter: "friend", finish: "friend_snap", angle: "バストアップ", gaze: GAZES[0], makeup: MAKEUPS[3], prop: PROPS[7], cloth: o.text, hair: HAIRS[1], pose: "直後に照れて吹き出して笑っている自然なスナップ" });
+      setSlot(1, { time: "昼", place: placeBy("淡色カフェ").label, shooter: "friend", finish: "magazine", angle: "バストアップ", bgLevel: BG_LEVELS[0], cam: CAMERAS[1], gaze: GAZES[5], makeup: MAKEUPS[3], hair: HAIRS[1], prop: PROPS[7], pose: "友達と雑誌モデルごっこで少しキメたおしゃれカット" });
+      setSlot(2, { time: "昼", place: placeBy("淡色カフェ").label, shooter: "friend", finish: "friend_snap", angle: "顔アップ", bgLevel: BG_LEVELS[0], cam: CAMERAS[0], gaze: GAZES[0], makeup: MAKEUPS[3], hair: HAIRS[1], prop: PROPS[7], pose: "直後に照れて吹き出して笑っている自然なスナップ" });
     }
   } else {
-    // 個人用限定：大人の時間・親密な恋人時間
-    rel = "通常時と少し大人っぽい表情"; sh1 = "pov"; fin1 = "raw_phone";
-    const o = selectOutfit("adult", true);
-    slotItems[1] = o.items; slotItems[2] = o.items;
-    lastCoordScore = { total: o.score, style: "リラックス・ルーム" };
-    setSlot(1, { time: "夜", place: placeBy("リビング").label, shooter: "pov", finish: "raw_phone", angle: "ウエストアップ", gaze: GAZES[1], makeup: MAKEUPS[2], prop: PROPS[0], cloth: o.text, hair: HAIRS[5], pose: "彼氏が家に来た夜、暖色間接照明の下で寄り添う穏やかで甘い表情" });
-    setSlot(2, { time: "朝", place: placeBy("寝室").label, shooter: "pov", finish: "raw_phone", angle: "顔アップ", gaze: GAZES[1], makeup: MAKEUPS[4], prop: PROPS[0], cloth: o.text, hair: HAIRS[5], pose: "愛情を確かめ合った翌朝の寝起き、少し乱れた髪とほのかな頬の赤み・見送る前の甘い余韻" });
+    setSlot(1, { time: "夜", place: placeBy("リビング").label, shooter: "pov", finish: "raw_phone", angle: "バストアップ", bgLevel: BG_LEVELS[0], cam: CAMERAS[3], gaze: GAZES[1], makeup: MAKEUPS[2], hair: HAIRS[5], prop: PROPS[0], pose: "暖色間接照明の下で寄り添う、少し頬の赤い穏やかで甘い表情" });
+    setSlot(2, { time: "朝", place: placeBy("寝室").label, shooter: "pov", finish: "raw_phone", angle: "顔ドアップ", bgLevel: BG_LEVELS[0], cam: CAMERAS[0], gaze: GAZES[1], makeup: MAKEUPS[4], hair: HAIRS[5], prop: PROPS[0], pose: "翌朝の寝起き、少し乱れた髪と見送る前の甘い余韻" });
   }
 
-  document.getElementById("pairRelation").value = rel;
-  document.getElementById("shooterMain").value = sh1;
-  document.getElementById("finishMain").value = fin1;
-  document.getElementById("coordScoreLine").textContent = `🎀 選定系統：${lastCoordScore.style} ／ 着回し適合スコア：${lastCoordScore.total}点`;
-
   if (isPartsOn()) buildPartsCut(false);
-  generateThreeCaptions();
+  renderCaptions();
   syncAll();
 }
 
@@ -1456,56 +814,28 @@ function setSlot(n, d) {
   document.getElementById(`place${n}`).value = d.place;
   document.getElementById(`shooter${n}`).value = d.shooter;
   document.getElementById(`finish${n}`).value = d.finish;
-  document.getElementById(`cam${n}`).value = d.cam || pick(CAMERAS);
+  document.getElementById(`bgLevel${n}`).value = d.bgLevel || BG_LEVELS[0];
+  document.getElementById(`cam${n}`).value = d.cam || pick(CAMERAS.slice(0, 4));
   document.getElementById(`angle${n}`).value = d.angle;
   document.getElementById(`gaze${n}`).value = d.gaze;
   document.getElementById(`makeup${n}`).value = d.makeup;
-  document.getElementById(`prop${n}`).value = d.prop;
-  document.getElementById(`bg${n}`).value = "背後の固定空間や雰囲気が自然にわかる程度";
-  document.getElementById(`cloth${n}`).value = d.cloth;
   document.getElementById(`hair${n}`).value = d.hair;
+  document.getElementById(`prop${n}`).value = d.prop;
   document.getElementById(`pose${n}`).value = d.pose;
 }
 
-function applyMainShootSettings() {
-  document.getElementById("shooter1").value = document.getElementById("shooterMain").value;
-  document.getElementById("finish1").value = document.getElementById("finishMain").value;
-  syncAll();
-}
-
-function onLayoutChange() {
-  const isSingle = document.getElementById("layoutMode").value === "single";
-  document.getElementById("sumBox2").style.display = isSingle ? "none" : "block";
-  document.getElementById("singleLayoutNotice").style.display = isSingle ? "block" : "none";
-  syncAll();
-}
-
-function rerollOutfitOnly() {
-  [1, 2].forEach(n => {
-    const p = placeByLbl(document.getElementById(`place${n}`).value);
-    const sc = currentStory === "adult_intimate" ? "adult" : (p.short === "キッチン" ? "cook" : (p.short === "プール更衣室" ? "gym" : (p.home && p.short !== "玄関" ? "room" : "holiday")));
-    const res = selectOutfit(sc, p.indoor);
-    slotItems[n] = res.items;
-    document.getElementById(`cloth${n}`).value = res.text;
-    if (n === 1) lastCoordScore = { total: res.score, style: res.style };
-  });
-  document.getElementById("coordScoreLine").textContent = `🎀 選定系統：${lastCoordScore.style} ／ 着回し適合スコア：${lastCoordScore.total}点`;
-  if (isPartsOn()) buildPartsCut(false);
-  syncAll();
-  showToast("所有ワードローブから別コーデを再選定しました");
-}
-
-function rerollSingle(n) {
+function randomizeSlot(n) {
   if (n === 2 && isPartsOn()) { buildPartsCut(true); return; }
-  const p = pick(PLACES), t = pick(["朝","昼","夕方","夜"]);
-  const sc = p.home && p.short !== "玄関" ? "room" : "holiday";
-  const res = selectOutfit(sc, p.indoor);
-  slotItems[n] = res.items;
+  const p = pick(PLACES), t = (p.short === "ドライブ夜" || p.short === "夜ビストロ" || p.short === "冬イルミ") ? "夜" : pick(["朝","昼","夕方","夜"]);
   setSlot(n, {
-    time: t, place: p.label, shooter: pickWeightedShooter(), finish: pick(FINISHES).id,
-    angle: p.mirror ? "全身（鏡越し）" : pick(["顔アップ","バストアップ","ウエストアップ"]),
-    gaze: pick(GAZES), makeup: t === "夜" ? MAKEUPS[2] : MAKEUPS[0],
-    prop: PROPS[0], cloth: res.text, hair: pick(HAIRS), pose: "自然体な柔らかい微笑み"
+    time: t, place: p.label,
+    shooter: p.mirror ? "selfie" : pick(["selfie","pov","friend"]),
+    finish: pick(["raw_phone","sns_clean","friend_snap"]),
+    bgLevel: p.mirror ? BG_LEVELS[1] : BG_LEVELS[0],
+    cam: p.mirror ? CAMERAS[5] : pick(CAMERAS.slice(0, 4)),
+    angle: p.short==="姿見越し"||p.short==="試着室" ? "全身（鏡越しのみ）" : pick(["顔ドアップ","顔アップ","バストアップ"]),
+    gaze: pickGaze(p.mirror), makeup: t === "夜" ? MAKEUPS[2] : MAKEUPS[0],
+    hair: pick(HAIRS), prop: PROPS[0], pose: "自然体な柔らかい微笑み"
   });
   syncAll();
 }
@@ -1516,876 +846,341 @@ function autoMakeup(n) {
   document.getElementById(`makeup${n}`).value = (p.includes("脱衣所") || (p.includes("寝室") && t === "夜")) ? MAKEUPS[2] : (t === "夕方" ? MAKEUPS[1] : MAKEUPS[0]);
 }
 function onPlaceChange(n) {
+  const p = placeByLbl(document.getElementById(`place${n}`).value);
+  if (p.short === "ドライブ夜" || p.short === "夜ビストロ" || p.short === "冬イルミ") document.getElementById(`time${n}`).value = "夜";
+  if (p.short === "ドライブ昼") document.getElementById(`time${n}`).value = "昼";
   autoMakeup(n);
   if (n === 2 && isPartsOn()) buildPartsCut(true);
   else syncAll();
 }
 
+/* =========================================================
+   顔なしパーツカット（ドライブ車内含む・場所完全連動）
+   ========================================================= */
 function isPartsOn() { return document.getElementById("partsOnlyCheck").checked; }
 function togglePartsOnly() {
   const on = isPartsOn();
-  document.getElementById("partsBox").style.display = on ? "block" : "none";
+  document.getElementById("partsBox2").style.display = on ? "block" : "none";
   document.getElementById("slot2Normal").style.display = on ? "none" : "block";
-  if (on) buildPartsCut(false); else syncAll();
+  if (on) buildPartsCut(false);
+  else syncAll();
 }
 function buildPartsCut(toastFlag) {
   const p = placeByLbl(document.getElementById("place2").value);
   const t = document.getElementById("time2").value;
-  const w = document.getElementById("cloth2").value.slice(0, 38);
   const map = {
-    home_living: [`顔は映さない自宅リビングのパーツカット。${t==="夜"?"暖色フロアランプ1灯のみの薄暗い部屋で":""}ライトグレーソファに座り、ピンクベージュネイルの両手で温かいマグカップを包む手元と${w}の袖口（外出小物は一切なし）`, `顔は映さない自宅リビングの鎖骨・デコルテと華奢なゴールドネックレス、${w}の襟元スナップ`],
-    home_bed: [`顔は映さない寝室カット。暖色ランプの白シーツの上で、もこもこルームソックスの足元と${w}の裾が覗くリラックス構図`, `目元より上を画角外にした口元〜鎖骨の超アップ。白い枕と${w}の胸元ライン（SNS投稿可能な上品ライン）`],
-    home_bath: [`顔は映さない脱衣所カット。白い収納棚と鏡の空間で、デパコス美容液を持つネイルの手元と湯上がりの鎖骨`],
-    home_kitchen: [`顔は映さない自宅キッチン手元カット。白い天板とダークブラウン収納のキッチンで、エプロン姿で出来立ての料理を盛り付けるピンクベージュネイルの手元スナップ`],
-    home_mirror: [`顔をスマホで隠した姿見越し全身コーデカット。白クリアケースiPhoneと${w}の全身シルエット`],
-    home_entrance: [`顔は映さない玄関カット。ダークブラウン横木目ドアと明るいグレータイル床で、少量エコバッグとブランドバッグを持つ手元・足元`],
-    out_cafe: [`顔は映さないカフェ店内カット。壁際テーブルでピンクベージュネイルの両手で温かいラテを包む手元（店内アウターなし）`],
-    out_shop: [`顔は映さないお買い物カット。ディスプレイ前で小さなショッパーとブランドバッグを持つ手元（店内アウターなし）`],
-    out_street: [currentSeason==="aw"?`目元より上を切った屋外冬スナップ。ビルの壁を背に、カシミヤ風マフラーに顎までうずめた口元〜コート襟元`:`顔は映さない屋外スナップ。壁際で少量エコバッグとブランドバッグを持つ手元`],
-    out_salon: [`顔は映さないサロン帰り後ろ姿・毛先アップ。ツヤツヤに仕上がったブラウンセミロングの髪質メインカット`],
-    out_fitting: [`顔をスマホで隠した試着室の全身鏡カット。白クリアケースiPhoneと試着コーデのシルエット`],
-    gym: [`顔は映さない更衣室鏡越しカット。首に掛けたベージュタオルと濡れた毛先、白クリアケースiPhoneの手元`]
+    home_living: [`顔は映さない自宅リビングの超寄りパーツカット。${t==="夜"?"暖色フロアランプ1灯のみの薄暗い空間で":""}温かいマグカップを両手で包むピンクベージュネイルの手元と袖口（背景はほぼボケ・外出小物なし）`, `顔は映さない自宅リビングの鎖骨・デコルテと華奢なゴールドネックレス、服装の襟元超アップ`],
+    home_bed: [`顔は映さない寝室の寄りパーツカット。暖色ランプの白シーツの上で、もこもこルームソックスの足元と部屋着の裾`, `目元より上を画角外にした口元〜鎖骨の超アップ（白い枕と服装の胸元ライン）`],
+    home_bath: [`顔は映さない脱衣所の超寄りカット。美容液を持つピンクベージュネイルの手元と湯上がりの鎖骨`],
+    home_kitchen: [`顔は映さない自宅キッチンの手元アップ。出来立ての料理を盛り付けるピンクベージュネイルの手元`],
+    home_mirror: [`顔をスマホで隠した鏡越しパーツカット。白クリアケースiPhoneと服装のウエストライン（背景は最小限）`],
+    home_entrance: [`顔は映さない玄関の手元アップ。小さなエコバッグとブランドバッグを持つ手元（背景は極力ボカす）`],
+    out_car: [`顔は映さないドライブ車内の寄りパーツカット。肩にかかるシートベルトと服装の襟元、手元のカフェカップを持つピンクベージュネイルの手元（窓の外は強くボケ・他の人やナビ画面なし）`],
+    out_cafe: [`顔は映さないカフェの手元アップ。ピンクベージュネイルの両手で温かいラテを包む手元と袖口（店内アウターなし・背景は強くボカす）`],
+    out_shop: [`顔は映さないお買い物手元アップ。小さなショッパーとバッグを持つ手元（店内アウターなし・背景は強くボカす）`],
+    out_street: [currentSeason==="aw"?`目元より上を切った屋外冬の超アップ。マフラーに顎までうずめた口元〜襟元（背景は壁と玉ボケのみ）`:`顔は映さない屋外手元アップ。少量エコバッグとバッグを持つ手元（背景は強くボカす）`],
+    out_salon: [`顔は映さないサロン帰り毛先・後ろ姿アップ。ツヤツヤに仕上がったブラウンセミロングの髪質カット`],
+    out_fitting: [`顔をスマホで隠した試着室の鏡越しカット。白クリアケースiPhoneと試着コーデのシルエット`],
+    gym: [`顔は映さない更衣室鏡越しパーツカット。首に掛けたベージュタオルと濡れた毛先、白クリアケースiPhoneの手元`]
   };
   document.getElementById("partsText").value = pick(map[p.grp] || map.home_living);
   syncAll();
-  if (toastFlag) showToast(`「${p.short}」に合うパーツカットへ変更しました`);
-}
-
-function addWinterRobeToSlot(n) {
-  const robes = closetItems.filter(i => i.status === "owned" && i.isWinterRobe);
-  const rb = robes.length ? pick(robes) : { name: "厚手アイボリー・もこもこボアロングガウン", color: "アイボリー", material: "ボア", note: "前開き・片肩落とし" };
-  const el = document.getElementById(`cloth${n}`);
-  el.value = (el.value ? el.value + " ＋ " : "") + `${rb.name}[${rb.color}・${rb.material}]（${rb.note}）`;
-  syncAll();
-  showToast(`${n}枚目に厚め羽織りを追加しました`);
+  if (toastFlag) showToast(`「${p.short}」に合うパーツカットに変更しました`);
 }
 
 /* =========================================================
-   キャプション3案生成（彼氏匂わせ禁止 ＋ 昨日の記憶自動引き継ぎ）
+   添付画像の自動番号付け＆プロンプト生成
    ========================================================= */
-function generateThreeCaptions() {
-  const p1 = placeByLbl(document.getElementById("place1").value).short;
-  const p2 = placeByLbl(document.getElementById("place2").value).short;
-  const cloth = (slotItems[1][0] || {}).name || "今日のコーデ";
-  const dish = activeCookData ? activeCookData.dish : "手料理";
-  const pollVal = document.getElementById("activePollRef").value;
-  const pollTxt = pollVal ? `（みんなの投票ありがとう！${pollVal}）` : "";
-
-  const hook = (document.getElementById("useContinuityCheck")?.checked) ? getContinuityHook() : null;
-  const contPrefix = hook ? hook.line : "";
-
-  const bank = {
-    clinic_onoff: [
-      { type: hook ? "🔗 昨日の続き・日常" : "自然体・日常", text: `${contPrefix}朝の${p1}と帰宅後の${p2}。今日も受付おつかれさまでした☕️${pollTxt}` },
-      { type: "ちょっと甘えた雰囲気", text: `やっと帰宅して部屋着に着替えた〜！今日も患者さん多くて足パンパン🥺 誰かお疲れさまって言って？🌙` },
-      { type: "二択・質問", text: `出勤前の${cloth}モードと、帰宅後のゆる部屋着モード。1枚目と2枚目どっちの雰囲気が好き？` }
-    ],
-    clinic_break: [
-      { type: hook ? "🔗 昨日の続き・日常" : "自然体・日常", text: `${contPrefix}午前診おわって近所のカフェでひと息☕️ 帰りに一人分のサラダとフルーツだけ買って帰ります。` },
-      { type: "共感・本音", text: `一人暮らしの食材買い出しって毎回「これで足りるかな…」って少量になっちゃうの私だけ？🧺` },
-      { type: "二択・質問", text: `寒い日の昼休みカフェ、ホットラテ派？それともあえてアイス派？私は圧倒的ホットです✨` }
-    ],
-    night_elegant: [
-      { type: hook ? "🔗 昨日の続き・余韻" : "大人っぽい余韻", text: `${contPrefix}夜は大きい電気を消して、暖色の間接照明だけで過ごすのがいちばん落ち着く🌙` },
-      { type: "ちょっと甘えた雰囲気", text: `お風呂上がり、サテンの上からもこもこ羽織ってまったり中🍷 まだちょっと眠れない夜。` },
-      { type: "二択・質問", text: `部屋着って、もこもこ可愛い系と少し大人っぽいサテンレース系、どっちが好み？🫧` }
-    ],
-    cooking: [
-      { type: hook ? "🔗 昨日の続き・料理" : "自然体・日常", text: `${contPrefix}今日は${dish}に挑戦してみました🍳 少しずつ料理のレパートリー増えてきて嬉しい！${pollTxt}` },
-      { type: "ちょっと甘えた雰囲気（相手空白）", text: `エプロンつけて真剣に味見してるところ。上手に作れたから、いつか誰かに手料理ふるまうのが憧れ✨` },
-      { type: "共感・本音", text: `自炊するとキッチン片付けまで含めて達成感すごいよね。次は何作ったら喜んでくれそう？` }
-    ],
-    salon_friend: [
-      { type: hook ? "🔗 昨日の続き・イメチェン" : "自然体・日常", text: `${contPrefix}美容室＆お出かけデー✨ 新しい雰囲気どうかな？少しだけイメチェン気分です。${pollTxt}` },
-      { type: "二択・質問", text: `試着室で色違い見比べて本気で迷ってる…！みんななら1枚目と2枚目どっち選ぶ？👗` },
-      { type: "共感・本音", text: `友達とモデルごっこしてたら途中で照れて笑っちゃった😂 自然な写真がいちばん好きかも。` }
-    ],
-    holiday_out: [
-      { type: hook ? "🔗 昨日の続き・休日" : "自然体・日常", text: `${contPrefix}休診日のお出かけ☀️ 今日は${cloth}で気分転換。お店の中あったかくてアウターすぐ脱いじゃった！${pollTxt}` },
-      { type: "ちょっと甘えた雰囲気（相手空白POV）", text: `休日のカフェ時間いちばん好き☕️ もし一緒にカフェ行ったらこんな感じで向かいに座るのかな…なんて🤭` },
-      { type: "共感・本音", text: `26歳の一人暮らし休日、のんびりお買い物して美味しいもの食べるだけで最高に満たされる✨` }
-    ],
-    holiday_home: [
-      { type: hook ? "🔗 昨日の続き・おうち" : "自然体・日常", text: `${contPrefix}休診日は一歩も外に出ずおうち時間🛏️ しっかりスキンケアして明日からも頑張ろ〜。` },
-      { type: "共感・本音", text: `休日のすっぴん風＆家メガネモードってなんでこんなに楽なんだろ👓 もうベッドから出たくない…。` },
-      { type: "二択・質問", text: `お休みの日は予定ぎっしり派？それともおうちでゴロゴロ派？私は今日完全に後者です🌙` }
-    ],
-    gym_swim: [
-      { type: hook ? "🔗 昨日の続き・運動" : "自然体・日常", text: `${contPrefix}仕事終わりにプールでひと泳ぎ🏊‍♀️ 運動したあとの爽快感クセになる！` },
-      { type: "ちょっと甘えた雰囲気", text: `ちゃんとジム通い続いてるの偉くない？✨ 帰宅したらしっかり保湿して休みます。` },
-      { type: "共感・本音", text: `冬に泳ぐの行く前は寒いけど、終わったあとのポカポカ感がたまらないよね。` }
-    ]
-  };
-
-  const list = bank[currentStory] || bank.clinic_onoff;
-  document.getElementById("captionList").innerHTML = list.map((c, idx) => `
-    <div class="cap-item">
-      <div class="cap-head">
-        <span>案${idx + 1}：${c.type}</span>
-        <button class="mini-btn" onclick="copyText(${JSON.stringify(c.text)}, '案${idx+1}をコピーしました')">コピー</button>
-      </div>
-      <div class="cap-body">${esc(c.text)}</div>
-    </div>
-  `).join("");
-}
-
-/* =========================================================
-   プロンプト構築（仕上がり衝突解消 ＋ 5部屋固定 ＋ 着画連携）
-   ========================================================= */
-function resolveCameraExpressionBlock() {
+function buildAttachmentAndOutfitPlan() {
   const isSingle = document.getElementById("layoutMode").value === "single";
-  const f1 = finishById(document.getElementById("finish1").value).mode;
-  const sh1 = document.getElementById("shooter1").value;
-  const isPro1 = f1 === "pro" || sh1 === "salon";
+  const outfitMode = document.getElementById("outfitMode").value;
+  const useImg1 = document.getElementById("useOutfitImg1").checked;
+  const useImg2 = !isSingle && outfitMode === "different" && document.getElementById("useOutfitImg2").checked;
+  const useRoomRef = document.getElementById("useRoomRefCheck").checked;
 
-  if (isSingle) {
-    document.getElementById("cameraEngineBadge").textContent = isPro1 ? "📸 一眼レフ・プロ撮影エンジン（手ブレ解除）" : "📱 スマホ自然体エンジン（生っぽさ重視）";
-    return isPro1 ? PHOTO_EXPR_PRO : PHOTO_EXPR_PHONE;
-  }
+  const txt1 = document.getElementById("clothText1").value.trim();
+  const txt2 = document.getElementById("clothText2").value.trim();
 
-  const f2 = finishById(document.getElementById("finish2").value).mode;
-  const sh2 = document.getElementById("shooter2").value;
-  const isPro2 = !isPartsOn() && (f2 === "pro" || sh2 === "salon");
-
-  if (isPro1 && isPro2) {
-    document.getElementById("cameraEngineBadge").textContent = "📸 一眼レフ・プロ撮影エンジン（手ブレ解除）";
-    return PHOTO_EXPR_PRO;
-  }
-  if (!isPro1 && !isPro2) {
-    document.getElementById("cameraEngineBadge").textContent = "📱 スマホ自然体エンジン（生っぽさ重視）";
-    return PHOTO_EXPR_PHONE;
-  }
-  document.getElementById("cameraEngineBadge").textContent = "⚡ 混合エンジン（1枚目・2枚目でカメラ表現を自動分離）";
-  return PHOTO_EXPR_MIXED;
-}
-
-function buildAttachmentPlan() {
-  const isSingle = document.getElementById("layoutMode").value === "single";
   const p1 = placeByLbl(document.getElementById("place1").value);
   const p2 = placeByLbl(document.getElementById("place2").value);
-  const r1 = p1.hasRef ? p1.short : null;
-  const r2 = (!isSingle && p2.hasRef) ? p2.short : null;
-
-  const wornWithImg = [];
-  [...slotItems[1], ...(isSingle || isPartsOn() ? [] : slotItems[2])].forEach(it => {
-    const f = closetItems.find(x => x.id === it.id);
-    if (f && f.img && !wornWithImg.some(w => w.id === f.id)) wornWithImg.push(f);
-  });
+  const r1 = (useRoomRef && p1.hasRef) ? p1.short : null;
+  const r2 = (!isSingle && useRoomRef && p2.hasRef) ? p2.short : null;
 
   const nums = ["①","②","③","④","⑤","⑥"];
-  const files = [{ n: "①", label: "麗奈の参照画像" }];
-  const roomNum = {};
-  const rules = [];
-  let s1Ref = "", s2Ref = "";
+  const files = [{ num: "①", label: "麗奈の顔・体型の参照画像" }];
+  const rules = ["・添付画像①：主人公「麗奈」の顔・髪質・体型の基準画像（全コマでこの人物を一貫させる）"];
 
-  if (refMode === "grid" && (r1 || r2)) {
-    const usesGrid = (r1 && HOME_ANCHORS[r1].grid) || (r2 && HOME_ANCHORS[r2].grid);
-    if (usesGrid) files.push({ n: "②", label: "4分割自宅背景シート" });
-    [r1, r2].forEach(rm => {
-      if (rm && !HOME_ANCHORS[rm].grid && !roomNum[rm]) {
-        const n = nums[files.length];
-        roomNum[rm] = n;
-        files.push({ n, label: `自宅【${rm}】単体画像` });
-      }
-    });
-    rules.push(`【自宅背景固定ルール】指定区画または単体背景の間取り・家具・照明・スイッチの左右配置を厳密再現し、左右反転や他区画の混入を禁止。`);
-    s1Ref = r1 ? (HOME_ANCHORS[r1].grid ? `背景参照：添付②【${HOME_ANCHORS[r1].grid}】固定（${HOME_ANCHORS[r1].anchor}）` : `背景参照：添付${roomNum[r1]}（${r1}単体）固定（${HOME_ANCHORS[r1].anchor}）`) : `背景注意：自宅5部屋以外のため自宅背景画像は混ぜない`;
-    s2Ref = r2 ? (HOME_ANCHORS[r2].grid ? `背景参照：添付②【${HOME_ANCHORS[r2].grid}】固定（${HOME_ANCHORS[r2].anchor}）` : `背景参照：添付${roomNum[r2]}（${r2}単体）固定（${HOME_ANCHORS[r2].anchor}）`) : `背景注意：自宅5部屋以外のため自宅背景画像は混ぜない`;
-  } else if (refMode === "single" && (r1 || r2)) {
-    [r1, r2].forEach(rm => {
-      if (rm && !roomNum[rm]) {
-        const n = nums[files.length];
-        roomNum[rm] = n;
-        files.push({ n, label: `自宅【${rm}】単体画像` });
-      }
-    });
-    rules.push(`【自宅背景厳密固定（5部屋対応・間取り100%ロック）】\n` + files.map(f => `・添付画像${f.n}：${f.label}`).join("\n") + `\n各部屋のドア・家具・キッチン・照明・スイッチの左右配置を一切変更・左右反転せず3D空間として固定し、カメラ位置（±20度・上下・寄り引き）だけを変えること。`);
-    s1Ref = r1 ? `背景参照：添付画像${roomNum[r1]}（${r1}単体）厳密固定（${HOME_ANCHORS[r1].anchor}）` : `背景注意：自宅5部屋以外のため自宅背景画像は混ぜない`;
-    s2Ref = r2 ? `背景参照：添付画像${roomNum[r2]}（${r2}単体）厳密固定（${HOME_ANCHORS[r2].anchor}）` : `背景注意：自宅5部屋以外のため自宅背景画像は混ぜない`;
-  } else {
-    if (r1) s1Ref = `固定空間アンカー：${HOME_ANCHORS[r1].anchor}`;
-    if (r2) s2Ref = `固定空間アンカー：${HOME_ANCHORS[r2].anchor}`;
+  let outfit1Num = null, outfit2Num = null;
+  if (useImg1) {
+    outfit1Num = nums[files.length];
+    const lbl = (!isSingle && outfitMode !== "different") ? "1・2枚目共通の服装参考画像" : "1枚目の服装参考画像";
+    files.push({ num: outfit1Num, label: lbl });
+    rules.push(`・添付画像${outfit1Num}：${lbl}（この画像からは服装のデザイン・色・素材・シルエット・小物のみを抽出し、元画像のモデルの顔・髪型・体型・背景は絶対に引き継がないこと）`);
+  }
+  if (useImg2) {
+    outfit2Num = nums[files.length];
+    files.push({ num: outfit2Num, label: "2枚目の服装参考画像" });
+    rules.push(`・添付画像${outfit2Num}：2枚目の服装参考画像（この画像からは服装のデザイン・色・素材・シルエット・小物のみを抽出し、元画像のモデルの顔・髪型・体型・背景は絶対に引き継がないこと）`);
   }
 
-  if (wornWithImg.length) {
-    const cLines = wornWithImg.slice(0, 2).map(ci => {
+  const roomToNum = {};
+  [r1, r2].forEach(rm => {
+    if (rm && !roomToNum[rm]) {
       const n = nums[files.length];
-      files.push({ n, label: `所有服着画【${ci.name.slice(0,12)}】` });
-      return `・添付画像${n}：所有アイテム「${ci.name}」の参考着画（デザイン・色・素材を忠実再現）`;
-    });
-    rules.push(`【所有服リファレンス】\n${cLines.join("\n")}`);
+      roomToNum[rm] = n;
+      files.push({ num: n, label: `自宅【${rm}】単体背景画像` });
+      rules.push(`・添付画像${n}：自宅【${rm}】の固定背景画像（間取り・色味・照明の左右配置を左右反転せず維持しつつ、被写体寄りのため背景の映り込みは最小限に抑えて大きくボカすこと）`);
+    }
+  });
+
+  let clothPrompt1 = "";
+  if (outfit1Num) {
+    clothPrompt1 = `添付画像${outfit1Num}の服装をそのまま麗奈（添付画像①）に着用させる` + (txt1 ? `（補足：${txt1}）` : "");
+    if (p1.indoor && !p1.home && p1.grp !== "out_car") clothPrompt1 += " ※店舗内のためコート・ダウン等のアウターは脱ぐ";
+  } else {
+    clothPrompt1 = txt1 || (p1.indoor && !p1.home && p1.grp !== "out_car" ? "アウターを脱いだ清潔感のある上品な私服" : "シーンと季節に合った上品な私服");
   }
+
+  let clothPrompt2 = "";
+  if (!isSingle) {
+    if (outfitMode === "same") {
+      clothPrompt2 = outfit1Num
+        ? `1枚目と同じ添付画像${outfit1Num}の服装を継続着用` + (txt1 ? `（${txt1}）` : "")
+        : `1枚目と同じ服装（${clothPrompt1}）`;
+    } else if (outfitMode === "strip_outer") {
+      clothPrompt2 = outfit1Num
+        ? `添付画像${outfit1Num}の服装からコート・ダウン等のアウターだけを脱ぎ、中のトップス・ボトムス・インナーのまま着用` + (txt1 ? `（補足：${txt1}）` : "")
+        : `1枚目の服装からコート・ダウン等のアウターを脱いだインナー姿（${txt1 || "リラックス感あり"}）`;
+    } else {
+      if (outfit2Num) {
+        clothPrompt2 = `添付画像${outfit2Num}の服装をそのまま麗奈（添付画像①）に着用させる` + (txt2 ? `（補足：${txt2}）` : "");
+      } else {
+        clothPrompt2 = txt2 || (p2.home ? "リラックス感のある上品な部屋着・パジャマ" : "シーンに合った上品な私服");
+      }
+    }
+    if (p2.indoor && !p2.home && p2.grp !== "out_car" && !clothPrompt2.includes("アウター")) {
+      clothPrompt2 += " ※店舗内のためアウターは脱ぐ";
+    }
+  }
+
+  const anyRoomAttached = Object.keys(roomToNum).length > 0;
+  const bgRef1 = r1
+    ? `背景参照固定：添付画像${roomToNum[r1]}（${r1}単体）の空間を使用（${HOME_ANCHORS[r1]}）`
+    : (p1.hasRef ? `固定空間アンカー：${HOME_ANCHORS[p1.short]}` : (anyRoomAttached ? `背景注意：自宅以外のため添付の自宅背景画像は一切混ぜない` : ""));
+
+  const bgRef2 = r2
+    ? `背景参照固定：添付画像${roomToNum[r2]}（${r2}単体）の空間を使用（${HOME_ANCHORS[r2]}）`
+    : (p2.hasRef ? `固定空間アンカー：${HOME_ANCHORS[p2.short]}` : (anyRoomAttached ? `背景注意：自宅以外のため添付の自宅背景画像は一切混ぜない` : ""));
 
   return {
-    guideHtml: `<strong>📎 AIに添付する順番（${files.length}枚）</strong><br>` + files.map(f => `${f.n}${f.label}`).join(" ➔ "),
-    headerRule: rules.join("\n\n"),
-    s1Ref, s2Ref
+    guideHtml: `<strong>📎 AIに添付する画像の順番（計${files.length}枚）</strong>` + files.map(f => `${f.num}${f.label}`).join(" ➔ "),
+    headerRule: `【添付画像の役割と厳密分離ルール】\n${rules.join("\n")}`,
+    clothPrompt1, clothPrompt2, bgRef1, bgRef2
   };
 }
 
-function getSlotPrompt(n, plan) {
+function resolveCameraExpr() {
+  const isSingle = document.getElementById("layoutMode").value === "single";
+  const isPro1 = finishById(document.getElementById("finish1").value).mode === "pro" || document.getElementById("shooter1").value === "salon";
+  if (isSingle) {
+    document.getElementById("engineBadge").textContent = isPro1 ? "📸 プロ撮影・雑誌風エンジン（手ブレ解除）" : "📱 スマホ自然体エンジン（背景最小限・寄り重視）";
+    return isPro1 ? EXPR_PRO : EXPR_PHONE;
+  }
+  const isPro2 = !isPartsOn() && (finishById(document.getElementById("finish2").value).mode === "pro" || document.getElementById("shooter2").value === "salon");
+  if (isPro1 && isPro2) { document.getElementById("engineBadge").textContent = "📸 プロ撮影・雑誌風エンジン（手ブレ解除）"; return EXPR_PRO; }
+  if (!isPro1 && !isPro2) { document.getElementById("engineBadge").textContent = "📱 スマホ自然体エンジン（背景最小限・寄り重視）"; return EXPR_PHONE; }
+  document.getElementById("engineBadge").textContent = "⚡ 混合エンジン（1・2枚目でカメラ表現を自動分離）";
+  return EXPR_MIXED;
+}
+
+function buildSlotBlock(n, plan) {
   const time = document.getElementById(`time${n}`).value;
-  const place = document.getElementById(`place${n}`).value;
-  const pObj = placeByLbl(place);
-  const ref = n === 1 ? plan.s1Ref : plan.s2Ref;
-  const light = (place.includes("リビング") && time === "夜") ? "照明：天井灯消灯、左奥の暖色フロアランプ1灯のみの薄暗く落ち着いた明るさ"
-    : (place.includes("寝室") && time === "夜" ? "照明：天井灯消灯、右奥ベッドサイド暖色ランプ1灯のみ" : "");
+  const pObj = placeByLbl(document.getElementById(`place${n}`).value);
+  const bgRef = n === 1 ? plan.bgRef1 : plan.bgRef2;
+  const cloth = n === 1 ? plan.clothPrompt1 : plan.clothPrompt2;
+  const light = (pObj.short === "リビング" && time === "夜") ? "照明：天井灯消灯、左奥の暖色フロアランプ1灯のみの薄暗く落ち着いた明るさ"
+    : (pObj.short === "寝室" && time === "夜" ? "照明：天井灯消灯、右奥ベッドサイド暖色ランプ1灯のみ" : "");
 
   if (n === 2 && isPartsOn()) {
-    return [`2枚目`, time, place, ...(ref?[ref]:[]), ...(light?[light]:[]), document.getElementById("partsText").value.trim()].join("\n");
+    return ["2枚目", time, `場所：${pObj.short}（${pObj.bgPrompt}）`, ...(bgRef ? [bgRef] : []), ...(light ? [light] : []), `着用参考：${cloth}`, document.getElementById("partsText").value.trim()].join("\n");
   }
-  const shObj = shooterById(document.getElementById(`shooter${n}`).value);
-  const finObj = finishById(document.getElementById(`finish${n}`).value);
+  const sh = shooterById(document.getElementById(`shooter${n}`).value);
+  const fin = finishById(document.getElementById(`finish${n}`).value);
   const prop = document.getElementById(`prop${n}`).value;
-  const outWall = (!pObj.home && shObj.id === "selfie") ? "構図心理：後ろから見られないよう壁・柱・店舗ディスプレイ（または壁際席）をすぐ背にして撮影" : "";
+  const wallRule = (!pObj.home && pObj.grp !== "out_car" && sh.id === "selfie") ? "構図心理：後ろから見られないよう壁・柱・店舗ディスプレイ（または壁際席）をすぐ背にして撮影" : "";
 
   return [
     `${n}枚目`,
     time,
-    place,
-    ...(ref ? [ref] : []),
-    `撮影スタイル：${shObj.prompt}`,
-    `写真の仕上がり：${finObj.label}`,
+    `場所・背景：${pObj.short}（${pObj.bgPrompt}）`,
+    ...(bgRef ? [bgRef] : []),
+    `背景量：${document.getElementById(`bgLevel${n}`).value}`,
+    `撮影スタイル：${sh.prompt}`,
+    `写真の仕上がり：${fin.label}`,
     `カメラ位置：${document.getElementById(`cam${n}`).value}`,
     ...(light ? [light] : []),
-    ...(outWall ? [outWall] : []),
-    document.getElementById(`angle${n}`).value,
+    ...(wallRule ? [wallRule] : []),
+    `画角：${document.getElementById(`angle${n}`).value}`,
     `視線：${document.getElementById(`gaze${n}`).value}`,
     `メイク：${document.getElementById(`makeup${n}`).value}`,
     ...(prop !== "特になし" ? [`小物：${prop}`] : []),
-    `服装：${document.getElementById(`cloth${n}`).value}`,
+    `服装：${cloth}`,
     `髪型：${document.getElementById(`hair${n}`).value}`,
     `表情・仕草：${document.getElementById(`pose${n}`).value}`
   ].join("\n");
 }
 
 function syncAll() {
-  const layout = document.getElementById("layoutMode").value;
-  const plan = buildAttachmentPlan();
-  const exprBlock = resolveCameraExpressionBlock();
+  const isSingle = document.getElementById("layoutMode").value === "single";
+  const plan = buildAttachmentAndOutfitPlan();
+  const expr = resolveCameraExpr();
+
   document.getElementById("attachGuideHome").innerHTML = plan.guideHtml;
   document.getElementById("attachGuideOut").innerHTML = plan.guideHtml;
 
-  [1, 2].forEach(n => {
-    const t = document.getElementById(`time${n}`).value;
-    const p = document.getElementById(`place${n}`).value.split("（")[0];
-    if (n === 2 && isPartsOn()) {
-      document.getElementById("tag2").textContent = `💅パーツ(${p})`;
-      document.getElementById("sum2").textContent = `【${t}・${p}】${document.getElementById("partsText").value}`;
-      return;
+  const t1 = document.getElementById("time1").value, p1 = placeByLbl(document.getElementById("place1").value).short;
+  document.getElementById("tag1").textContent = shooterById(document.getElementById("shooter1").value).label;
+  document.getElementById("sum1").textContent = `【${t1}・${p1}】${plan.clothPrompt1}`;
+
+  if (!isSingle) {
+    const t2 = document.getElementById("time2").value, p2 = placeByLbl(document.getElementById("place2").value).short;
+    if (isPartsOn()) {
+      document.getElementById("tag2").textContent = `💅パーツ(${p2})`;
+      document.getElementById("sum2").textContent = `【${t2}・${p2}】${document.getElementById("partsText").value}`;
+    } else {
+      document.getElementById("tag2").textContent = shooterById(document.getElementById("shooter2").value).label;
+      document.getElementById("sum2").textContent = `【${t2}・${p2}】${plan.clothPrompt2}`;
     }
-    const sh = shooterById(document.getElementById(`shooter${n}`).value).label.split("（")[0];
-    document.getElementById(`tag${n}`).textContent = sh;
-    document.getElementById(`sum${n}`).textContent = `【${t}・${p}】${document.getElementById(`cloth${n}`).value}`;
-  });
+  }
 
-  const layoutLine = layout === "pair"
-    ? `【レイアウト】1枚の横長画像（9:8）の中に、9:16構図の写真を左右2枚並べる。2枚の関係性：${document.getElementById("pairRelation").value}。`
-    : (layout === "single" ? `【レイアウト】縦長9:16の単体写真1枚として生成する。` : `【レイアウト】9:16の独立した2枚組写真として構成する。関係性：${document.getElementById("pairRelation").value}。`);
+  const layoutLine = isSingle
+    ? "【レイアウト】縦長9:16の単体写真1枚として生成する。"
+    : "【レイアウト】1枚の横長画像（9:8）の中に、9:16構図の写真を左右2枚並べる。左右は独立した写真として成立させ、各半分を切り抜くと9:16になるよう配置。";
 
-  const privRule = visibilityMode === "private" || currentStory === "adult_intimate"
-    ? `\n\n【大人の時間・親密演出ルール（個人用）】成人同士の合意ある恋愛関係の親密さ・距離感・余韻を表現。露骨な性描写や性器描写は行わず、表情・少し乱れた髪・頬の赤み・暖色照明・雰囲気を重視すること。`
+  const privRule = visibilityMode === "private"
+    ? "\n\n【大人の時間・親密演出（個人用）】成人同士の合意ある恋愛関係の距離感・余韻を表現。露骨な性描写は行わず、表情・少し乱れた髪・頬の赤み・暖色照明・雰囲気を重視すること。"
     : "";
 
-  const pollVal = document.getElementById("activePollRef").value;
-  const pollRule = pollVal ? `\n【フォロワー投票企画反映】${pollVal}` : "";
-
   const base = document.getElementById("basePrompt").value.trim();
-  const s1 = getSlotPrompt(1, plan);
-  const s2 = layout === "single" ? "" : `\n\n${getSlotPrompt(2, plan)}`;
-  document.getElementById("promptOutput").textContent = `${exprBlock}\n\n${base}\n\n${layoutLine}${pollRule}${plan.headerRule ? "\n\n" + plan.headerRule : ""}${privRule}\n\n${s1}${s2}`;
+  const s1 = buildSlotBlock(1, plan);
+  const s2 = isSingle ? "" : `\n\n${buildSlotBlock(2, plan)}`;
+  document.getElementById("promptOutput").textContent = `${expr}\n\n${base}\n\n${layoutLine}\n\n${plan.headerRule}${privRule}\n\n${s1}${s2}`;
 }
 
 function copyAllPrompt() {
-  const txt = document.getElementById("promptOutput").textContent;
-  navigator.clipboard.writeText(txt).then(() => {
-    const sLogs = getShootLogs();
-    sLogs.unshift({ ts: Date.now(), shooter: document.getElementById("shooter1").value, finish: document.getElementById("finish1").value });
-    localStorage.setItem("reina_shoot_logs", JSON.stringify(sLogs.slice(0, 20)));
-    showToast("プロンプト全文をコピーしました！");
-  });
-}
-
-async function rateCoord(val) {
-  const ids = [...new Set([...slotItems[1], ...slotItems[2]].map(i => i.id))];
-  const now = Date.now();
-  for (const id of ids) {
-    const it = closetItems.find(x => x.id === id);
-    if (it) { it.wearCount = (it.wearCount || 0) + 1; it.lastWorn = now; await dbPut("closet", it); }
-  }
-  const logs = getWearLogs();
-  logs.unshift({ ts: now, story: currentStory, style: lastCoordScore.style, itemIds: ids, eval: val, private: visibilityMode === "private" });
-  saveWearLogs(logs);
-  renderCloset();
-  showToast(`評価（${val==="favorite"?"⭐お気に入り":val==="good"?"👍良かった":"👎合わない"}）と着用履歴を記録しました！`);
+  copyText(document.getElementById("promptOutput").textContent, "プロンプト全文をコピーしました！");
 }
 
 /* =========================================================
-   クローゼット・トレンド・偏りUI
+   Threads投稿文 3案
    ========================================================= */
-function switchClosetSub(sub, btn) {
-  ["list","trend","rut"].forEach(s => {
-    document.getElementById(`cpanel-${s}`).style.display = s === sub ? "block" : "none";
-    document.getElementById(`ctab-${s}`).classList.toggle("active", s === sub);
-  });
-  if (sub === "rut") renderRutPanel(7);
-}
-function handleClothFile(inp) {
-  if (inp.files && inp.files[0]) compressImg(inp.files[0], d => { pendingClothImg = d; document.getElementById("clothThumbPreview").innerHTML = `<img src="${d}">`; });
-}
-async function addClosetItem() {
-  const name = document.getElementById("ciName").value.trim();
-  if (!name) return showToast("服の名称を入力してください");
-  const styles = [...document.querySelectorAll("#ciStyleChecks input:checked")].map(i => i.value);
-  const scenes = [...document.querySelectorAll("#ciSceneChecks input:checked")].map(i => i.value);
-  const item = {
-    id: Date.now(), name, category: document.getElementById("ciCat").value,
-    group: document.getElementById("ciGroup").value, status: document.getElementById("ciStatus").value,
-    color: document.getElementById("ciColor").value.trim() || "白", material: document.getElementById("ciMat").value.trim() || "ニット",
-    season: document.getElementById("ciSeason").value, note: document.getElementById("ciNote").value.trim(),
-    compat: document.getElementById("ciCompat").value.trim(), fav: Number(document.getElementById("ciFav").value),
-    styles: styles.length ? styles : ["上品フェミニン"], scenes: scenes.length ? scenes : ["holiday"],
-    wearCount: 0, lastWorn: null, img: pendingClothImg
+function renderCaptions() {
+  const bank = {
+    clinic_onoff: [
+      { type: "自然体・日常", text: "朝の出勤前と帰宅後。今日もクリニック受付おつかれさまでした☕️🌙" },
+      { type: "二択・質問", text: "朝のきちっとモードと帰宅後のゆるモード、1枚目と2枚目どっちのほうが好き？" },
+      { type: "ちょっと甘え", text: "やっと帰宅できた〜！今日も忙しくて足パンパン🥺 誰かお疲れさまって言って？" }
+    ],
+    clinic_break: [
+      { type: "自然体・日常", text: "午前診おわって近所のカフェでひと息☕️ 帰りに一人分のサラダとフルーツだけ買って帰ります。" },
+      { type: "共感・本音", text: "一人暮らしの買い出しって毎回エコバッグがスカスカになっちゃうの私だけ？🧺" },
+      { type: "二択・質問", text: "昼休みカフェ、寒い日はやっぱりホットラテ派？それともあえてアイス派？✨" }
+    ],
+    night_home: [
+      { type: "大人っぽい余韻", text: "夜はリビングの電気消して、暖色の間接照明だけで過ごすのがいちばん落ち着く🌙" },
+      { type: "ちょっと甘え", text: "お風呂上がりまったり中🍷 まだちょっと眠れない夜、みんなは何してるの？" },
+      { type: "二択・質問", text: "部屋着って可愛いもこもこ系と、少し大人っぽいサテン系、どっちが好み？🫧" }
+    ],
+    holiday_out: [
+      { type: "自然体・日常", text: "休診日のお出かけ☀️ お店の中あったかくてアウターすぐ脱いじゃった！" },
+      { type: "相手空白POV", text: "休日のカフェ時間いちばん好き☕️ もし一緒にカフェ行ったらこんな感じかな…🤭" },
+      { type: "二択・質問", text: "今日の休日コーデ、自分的にはお気に入りなんだけどあり？なし？👗" }
+    ],
+    drive_day: [
+      { type: "自然体・日常", text: "休日のちょっと遠出ドライブ🚗 窓からの光が気持ちよくていい気分転換になった☀️" },
+      { type: "相手空白POV", text: "ドライブ中の助手席ってなんでこんなに眠くなるんだろ…☕️ 隣でカフェラテ飲みながらおしゃべりするの憧れる🤭" },
+      { type: "二択・質問", text: "ドライブするなら海沿い派？それとも山やおしゃれカフェ巡り派？みんなの定番コース知りたい！" }
+    ],
+    gym_swim: [
+      { type: "自然体・日常", text: "仕事終わりにひと泳ぎしてきた🏊‍♀️ 終わったあとのポカポカ感クセになる！" },
+      { type: "ちょっと甘え", text: "ちゃんとジム続いてるの偉くない？✨ 帰宅したらしっかり保湿して休みます。" },
+      { type: "共感・本音", text: "冬に運動行く前は寒くて迷うけど、帰りの爽快感が最高なんだよね。" }
+    ],
+    cooking: [
+      { type: "自然体・日常", text: "今日はおうちで自炊デイ🍳 少しずつレパートリー増えてきて嬉しい！" },
+      { type: "相手空白・甘え", text: "エプロンつけて味見中。いつか誰かに手料理ふるまうのが密かな憧れ✨" },
+      { type: "共感・本音", text: "自炊って作るより片付けまで終えた瞬間の達成感すごいよね。次は何作ろうかな？" }
+    ],
+    salon_friend: [
+      { type: "自然体・日常", text: "美容室＆お出かけデー✨ 髪のツヤ復活して気分上がってる！" },
+      { type: "二択・質問", text: "試着室で本気で迷い中…！みんななら1枚目と2枚目どっち選ぶ？👗" },
+      { type: "共感・本音", text: "友達と写真撮り合ってたら途中で照れて笑っちゃった😂 自然なのがいちばん好きかも。" }
+    ]
   };
-  await dbPut("closet", item);
-  closetItems = (await dbAll("closet")).sort((a,b) => b.id - a.id);
-  document.getElementById("ciName").value = ""; pendingClothImg = "";
-  document.getElementById("clothThumbPreview").innerHTML = "画像なし";
-  document.getElementById("addClothDetails").open = false;
-  renderCloset();
-  showToast(`「${name}」を登録しました！`);
-}
-function setClosetStatusFilter(st, btn) {
-  closetStatusFilter = st;
-  btn.parentElement.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
-  btn.classList.add("active");
-  renderCloset();
-}
-function setClosetCatFilter(c, btn) {
-  closetCatFilter = c;
-  btn.parentElement.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
-  btn.classList.add("active");
-  renderCloset();
-}
-function renderCloset() {
-  const list = closetItems.filter(i => (closetStatusFilter === "all" || i.status === closetStatusFilter) && (closetCatFilter === "all" || i.category === closetCatFilter));
-  document.getElementById("closetCount").textContent = `${list.length}着（所有:${closetItems.filter(x=>x.status==="owned").length}）`;
-  document.getElementById("closetList").innerHTML = list.length ? list.map(i => `
-    <div class="item-row">
-      <div class="thumb" onclick="openClothModal(${i.id})">${i.img ? `<img src="${i.img}">` : "👗"}</div>
-      <div class="item-body">
-        <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:3px;">
-          <span class="badge ${i.status==="owned"?"badge-ok":""}">${STATUS_LABELS[i.status]}</span>
-          <span class="badge">${esc(i.category)}</span>
-          <span style="font-size:0.65rem;color:var(--sub);">${esc(i.group||"定番服")} / 着用${i.wearCount||0}回</span>
-        </div>
-        <div class="item-name">${esc(i.name)}</div>
-        <div class="item-desc">${esc(i.color)}・${esc(i.material)} / ${(i.styles||[]).join("・")} / ★${i.fav||4}</div>
-        <div class="item-actions">
-          ${i.status==="owned"?`<button onclick="wearCloth(${i.id},1)">1枚目</button><button onclick="wearCloth(${i.id},2)">2枚目</button>`:`<button style="background:var(--ok-soft);color:var(--ok);" onclick="changeClothStatus(${i.id},'owned')">所有中にする</button>`}
-          <button onclick="openClothModal(${i.id})">拡大/編集</button>
-          <button style="background:none;color:#999;margin-left:auto;" onclick="delCloth(${i.id})">削除</button>
-        </div>
+  currentCaptions = bank[currentStory] || bank.clinic_onoff;
+  document.getElementById("captionList").innerHTML = currentCaptions.map((c, idx) => `
+    <div class="cap-item">
+      <div class="cap-head">
+        <span>案${idx + 1}：${c.type}</span>
+        <button class="mini-btn" onclick="copyCaptionIdx(${idx})">コピー</button>
       </div>
-    </div>
-  `).join("") : `<div style="text-align:center;font-size:0.77rem;color:var(--sub);padding:14px 0;">該当するアイテムがありません</div>`;
-}
-async function changeClothStatus(id, st) {
-  const it = closetItems.find(x => x.id === id); if (!it) return;
-  it.status = st; await dbPut("closet", it); renderCloset(); showToast(`状態を「${STATUS_LABELS[st]}」に変更しました`);
-}
-function wearCloth(id, n) {
-  const it = closetItems.find(x => x.id === id);
-  if (!it || it.status !== "owned") return showToast("所有中の服のみ着用できます");
-  slotItems[n] = [it];
-  document.getElementById(`cloth${n}`).value = formatItems([it], placeByLbl(document.getElementById(`place${n}`).value).indoor);
-  syncAll(); showToast(`${n}枚目に着せました`);
-}
-async function delCloth(id) {
-  await dbDel("closet", id);
-  closetItems = (await dbAll("closet")).sort((a,b)=>b.id-a.id);
-  renderCloset(); showToast("削除しました");
-}
-function openClothModal(id) {
-  const it = closetItems.find(x => x.id === id); if (!it) return;
-  const img = document.getElementById("modalImg");
-  if (it.img) { img.src = it.img; img.style.display = "block"; } else img.style.display = "none";
-  document.getElementById("modalContent").innerHTML = `
-    <div style="font-weight:700;font-size:0.9rem;margin-bottom:4px;">${esc(it.name)}</div>
-    <div style="font-size:0.75rem;color:var(--sub);margin-bottom:8px;">${esc(it.category)} / ${esc(it.color)}・${esc(it.material)} / 着用${it.wearCount||0}回<br>${esc(it.note||"")}</div>
-    <div class="row-2" style="margin-bottom:8px;">
-      <select onchange="changeClothStatus(${it.id}, this.value)" style="font-size:13px;padding:7px;">
-        <option value="owned" ${it.status==="owned"?"selected":""}>所有中</option>
-        <option value="wishlist" ${it.status==="wishlist"?"selected":""}>購入候補</option>
-        <option value="graduated" ${it.status==="graduated"?"selected":""}>卒業</option>
-      </select>
-      <label class="btn-sub" for="modClothImg" style="text-align:center;font-size:0.73rem;">📷 着画を更新</label>
-      <input type="file" id="modClothImg" accept="image/*" style="display:none;" onchange="updateClothPhoto(${it.id}, this)">
-    </div>
-  `;
-  document.getElementById("detailModal").classList.add("open");
-}
-function updateClothPhoto(id, inp) {
-  if (!inp.files || !inp.files[0]) return;
-  compressImg(inp.files[0], async d => {
-    const it = closetItems.find(x => x.id === id);
-    it.img = d; await dbPut("closet", it);
-    document.getElementById("modalImg").src = d;
-    document.getElementById("modalImg").style.display = "block";
-    renderCloset(); syncAll(); showToast("着画を更新しました");
-  });
-}
-function closeModal() { document.getElementById("detailModal").classList.remove("open"); }
-
-function loadTrendUI() {
-  const s = document.getElementById("trSeason").value;
-  const t = trends[s] || DEFAULT_TRENDS[s];
-  document.getElementById("trDate").value = t.date || "";
-  document.getElementById("trColors").value = t.colors || "";
-  document.getElementById("trMats").value = t.mats || "";
-  document.getElementById("trItems").value = t.items || "";
-  document.getElementById("trSil").value = t.sil || "";
-  document.getElementById("trPoints").value = t.points || "";
-  document.getElementById("trUrl").value = t.url || "";
-  document.getElementById("trMediaChecks").innerHTML = TREND_MEDIA.map(m => `<label class="chip-label"><input type="checkbox" value="${m}" ${(t.media||[]).includes(m)?"checked":""}>${m}</label>`).join("");
-}
-function saveTrend() {
-  const s = document.getElementById("trSeason").value;
-  trends[s] = {
-    colors: document.getElementById("trColors").value.trim(), mats: document.getElementById("trMats").value.trim(),
-    items: document.getElementById("trItems").value.trim(), sil: document.getElementById("trSil").value.trim(),
-    points: document.getElementById("trPoints").value.trim(), url: document.getElementById("trUrl").value.trim(),
-    date: document.getElementById("trDate").value,
-    media: [...document.querySelectorAll("#trMediaChecks input:checked")].map(i => i.value)
-  };
-  localStorage.setItem("reina_trends", JSON.stringify(trends));
-  showToast("トレンド情報を保存しました");
-}
-
-function renderRutPanel(days) {
-  document.getElementById("rut7").classList.toggle("active", days === 7);
-  document.getElementById("rut30").classList.toggle("active", days === 30);
-  const logs = getWearLogs().filter(l => l.ts >= Date.now() - days * 86400000);
-  const stMap = {}, usedIds = new Set();
-  logs.forEach(l => {
-    stMap[l.style] = (stMap[l.style] || 0) + 1;
-    (l.itemIds || []).forEach(id => usedIds.add(id));
-  });
-  const topSt = Object.entries(stMap).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`${k}(${v})`).join(" / ") || "まだ記録なし";
-  document.getElementById("rutSummaryBox").innerHTML = `
-    <div class="stat-line"><span>直近${days}日間の着用記録</span><b>${logs.length}回</b></div>
-    <div class="stat-line"><span>系統の分布</span><b>${topSt}</b></div>
-  `;
-  const unused = closetItems.filter(i => i.status === "owned" && (i.season === "all" || i.season === currentSeason) && !usedIds.has(i.id));
-  document.getElementById("unusedBox").innerHTML = unused.length
-    ? unused.slice(0, 8).map(i => `<div class="stat-line"><span>${esc(i.category)}：${esc(i.name)}</span><button class="mini-btn" onclick="wearCloth(${i.id},1)">1枚目へ</button></div>`).join("")
-    : `<div style="font-size:0.75rem;color:var(--sub);">今季の所有服はすべて活躍中です！</div>`;
-}
-
-/* =========================================================
-   麗奈の日常・料理・成長・参加企画・アルバム
-   ========================================================= */
-function switchDailySub(sub, btn) {
-  ["sched","cook","grow","poll"].forEach(s => {
-    document.getElementById(`dpanel-${s}`).style.display = s === sub ? "block" : "none";
-    document.getElementById(`dtab-${s}`).classList.toggle("active", s === sub);
-  });
-}
-function autoBuildDaySchedule() {
-  const isHol = [0, 6].includes(new Date().getDay());
-  document.getElementById("scMorning").value = isHol ? "ゆっくり起床・ベッドでコーヒー" : "7:30起床・身支度して玄関自撮り";
-  document.getElementById("scNoon").value = isHol ? "気になるカフェランチ＆お買い物" : "午前診おわり・近所カフェで昼休み";
-  document.getElementById("scEvening").value = isHol ? "美容メンテ or 友達と合流" : "定時退勤・スーパーで一人分の少量買い出し";
-  document.getElementById("scNight").value = "自炊またはリラックス部屋着で暖色照明タイム";
-}
-function saveDayLog() {
-  const logs = JSON.parse(localStorage.getItem("reina_day_logs") || "[]");
-  const d = new Date();
-  logs.unshift({
-    id: Date.now(), date: `${d.getMonth()+1}/${d.getDate()}`,
-    note: document.getElementById("dayNote").value.trim(),
-    m: document.getElementById("scMorning").value.trim(),
-    n: document.getElementById("scNoon").value.trim(),
-    e: document.getElementById("scEvening").value.trim(),
-    ni: document.getElementById("scNight").value.trim()
-  });
-  localStorage.setItem("reina_day_logs", JSON.stringify(logs.slice(0, 30)));
-  renderDayLogs(); renderContinuityBar(); generateThreeCaptions();
-  showToast("今日の日常ログを保存しました（次回投稿文に自動連動）");
-}
-function renderDayLogs() {
-  const logs = JSON.parse(localStorage.getItem("reina_day_logs") || "[]");
-  document.getElementById("recentDayLogs").innerHTML = logs.slice(0, 5).map(l =>
-    `<div class="stat-line" style="display:block;"><b>${l.date}</b> ${esc(l.note || l.m)}<div style="font-size:0.68rem;color:var(--sub);">朝:${esc(l.m)} / 夜:${esc(l.ni)}</div></div>`
-  ).join("");
-}
-
-function addCookRepertoire() {
-  const dish = document.getElementById("ckDish").value.trim();
-  if (!dish) return showToast("料理名を入力してください");
-  const list = JSON.parse(localStorage.getItem("reina_cook_list") || "[]");
-  list.unshift({ id: Date.now(), dish, genre: document.getElementById("ckGenre").value, result: document.getElementById("ckResult").value });
-  localStorage.setItem("reina_cook_list", JSON.stringify(list.slice(0, 50)));
-  renderCookList(); renderContinuityBar(); generateThreeCaptions();
-  showToast(`「${dish}」を記録しました（翌日の投稿文にも自動連動！）`);
-}
-function applyCookToCreate() {
-  activeCookData = {
-    dish: document.getElementById("ckDish").value.trim() || "手作りパスタ",
-    genre: document.getElementById("ckGenre").value,
-    scene: document.getElementById("ckScene").value,
-    wear: document.getElementById("ckWear").value,
-    result: document.getElementById("ckResult").value
-  };
-  currentStory = "cooking";
-  renderStoryGrid(); runStory(); openView("create");
-  showToast("料理シーンを作成画面に反映しました！");
-}
-function renderCookList() {
-  const list = JSON.parse(localStorage.getItem("reina_cook_list") || '[{"id":1,"dish":"トマトクリームパスタ","genre":"洋食","result":"大成功✨"},{"id":2,"dish":"ふわとろオムライス","genre":"洋食","result":"まずまず🙂"}]');
-  document.getElementById("cookList").innerHTML = list.map(c => `<div class="stat-line"><span>[${esc(c.genre)}] ${esc(c.dish)}</span><span>${esc(c.result)}</span></div>`).join("");
-}
-
-function loadReinaGrowth() {
-  const g = JSON.parse(localStorage.getItem("reina_growth") || "null") || {
-    fashion: "ブラウンリブニット・ボルドー・白ダウン・ネイビーサテンが特に似合う",
-    hobby: "カフェ巡り、スイミング、自炊（パスタ・オムライス）",
-    places: "近所の隠れ家カフェ、百貨店コスメフロア、フィットネスクラブ",
-    likes: "好き：カフェラテ、暖色間接照明、サテンパジャマ ／ 苦手：朝早すぎる出勤",
-    quirk: "「〜かな？」「お疲れさまって言って🥺」など親しみやすい語尾"
-  };
-  document.getElementById("grFashion").value = g.fashion;
-  document.getElementById("grHobby").value = g.hobby;
-  document.getElementById("grPlaces").value = g.places;
-  document.getElementById("grLikes").value = g.likes;
-  document.getElementById("grQuirk").value = g.quirk;
-}
-function saveReinaGrowth() {
-  localStorage.setItem("reina_growth", JSON.stringify({
-    fashion: document.getElementById("grFashion").value.trim(), hobby: document.getElementById("grHobby").value.trim(),
-    places: document.getElementById("grPlaces").value.trim(), likes: document.getElementById("grLikes").value.trim(),
-    quirk: document.getElementById("grQuirk").value.trim()
-  }));
-  showToast("麗奈の成長記録を保存しました！");
-}
-
-function addPollItem() {
-  const title = document.getElementById("plTitle").value.trim();
-  if (!title) return showToast("企画内容を入力してください");
-  const list = JSON.parse(localStorage.getItem("reina_polls") || "[]");
-  list.unshift({ id: Date.now(), cat: document.getElementById("plCat").value, status: document.getElementById("plStatus").value, title, result: document.getElementById("plResult").value.trim() });
-  localStorage.setItem("reina_polls", JSON.stringify(list.slice(0, 30)));
-  document.getElementById("plTitle").value = ""; document.getElementById("plResult").value = "";
-  renderPolls(); showToast("フォロワー参加企画を保存しました");
-}
-function renderPolls() {
-  const list = JSON.parse(localStorage.getItem("reina_polls") || "[]");
-  document.getElementById("pollList").innerHTML = list.length ? list.map(p =>
-    `<div class="stat-line" style="display:block;"><span class="badge">${esc(p.cat)}</span> <b>${esc(p.title)}</b><div style="font-size:0.7rem;color:var(--sub);margin-top:2px;">結果：${esc(p.result || "募集中")}</div></div>`
-  ).join("") : `<div style="font-size:0.74rem;color:var(--sub);">投票企画を登録すると、実際の結果を次の投稿に反映できます。</div>`;
-
-  const sel = document.getElementById("activePollRef");
-  sel.innerHTML = `<option value="">反映しない</option>` + list.filter(p => p.result).map(p => `<option value="${esc(p.cat)}：${esc(p.result)}">${esc(p.cat)}：${esc(p.result)}</option>`).join("");
-}
-
-function handleMemFile(inp) {
-  if (inp.files && inp.files[0]) compressImg(inp.files[0], d => { pendingMemImg = d; document.getElementById("memThumbPreview").innerHTML = `<img src="${d}">`; });
-}
-async function addMemory() {
-  const title = document.getElementById("memTitle").value.trim();
-  if (!title) return showToast("タイトルを入力してください");
-  const m = {
-    id: Date.now(), date: document.getElementById("memDate").value || new Date().toISOString().slice(0,10),
-    cat: document.getElementById("memCat").value, title, note: document.getElementById("memNote").value.trim(), img: pendingMemImg
-  };
-  await dbPut("memories", m);
-  memories = (await dbAll("memories")).sort((a,b)=>b.id-a.id);
-  document.getElementById("memTitle").value = ""; document.getElementById("memNote").value = ""; pendingMemImg = "";
-  document.getElementById("memThumbPreview").innerHTML = "写真なし";
-  renderMemories(); renderContinuityBar(); generateThreeCaptions();
-  showToast("思い出アルバムに保存しました！");
-}
-function renderMemories() {
-  document.getElementById("memCount").textContent = `${memories.length}件`;
-  document.getElementById("memoryList").innerHTML = memories.length ? memories.map(m => `
-    <div class="item-row">
-      <div class="thumb">${m.img ? `<img src="${m.img}">` : "📸"}</div>
-      <div class="item-body">
-        <div style="margin-bottom:2px;"><span class="badge">${esc(m.cat)}</span> <span style="font-size:0.68rem;color:var(--sub);">${esc(m.date)}</span></div>
-        <div class="item-name">${esc(m.title)}</div>
-        <div class="item-desc">${esc(m.note)}</div>
-      </div>
-    </div>
-  `).join("") : `<div style="font-size:0.76rem;color:var(--sub);text-align:center;padding:10px 0;">まだ思い出がありません。初めてのカフェや料理成功の日を残しましょう。</div>`;
-}
-
-/* =========================================================
-   Threads戦略・超簡易3項目記録・自動分析・次回3案
-   ========================================================= */
-function switchThreadsSub(sub, btn) {
-  ["log","dash","next","exp"].forEach(s => {
-    document.getElementById(`tpanel-${s}`).style.display = s === sub ? "block" : "none";
-    document.getElementById(`ttab-${s}`).classList.toggle("active", s === sub);
-  });
-  if (sub === "dash") renderThreadsAnalytics();
-  if (sub === "next") renderNextProposals();
-  if (sub === "exp") renderBuzzAndKnowledge();
-}
-function getThreadsPosts() { return JSON.parse(localStorage.getItem("reina_threads_posts") || "[]"); }
-function prefillPostFromCurrent(silent = false) {
-  const st = STORIES.find(s => s.id === currentStory);
-  if (st && !st.priv) document.getElementById("tpCat").value = st.cat;
-  const lay = document.getElementById("layoutMode").value;
-  document.getElementById("tpFormat").value = lay === "single" ? "単体写真" : (lay === "multi" ? "複数画像" : "2枚組画像");
-  document.getElementById("tpStyle").value = lastCoordScore.style || FASHION_STYLES[0];
-  if (!silent) showToast("現在の作成内容を反映しました");
-}
-function addThreadsPost() {
-  const views = Math.max(0, Number(document.getElementById("tpViews").value) || 0);
-  const likes = Math.max(0, Number(document.getElementById("tpLikes").value) || 0);
-  const follows = Number(document.getElementById("tpFollows").value) || 0;
-  const replies = Math.max(0, Number(document.getElementById("tpReplies").value) || 0);
-  const reposts = Math.max(0, Number(document.getElementById("tpReposts").value) || 0);
-  const post = {
-    id: Date.now(), date: new Date().toLocaleDateString("ja-JP"),
-    cat: document.getElementById("tpCat").value, goal: document.getElementById("tpGoal").value,
-    format: document.getElementById("tpFormat").value, timeSlot: document.getElementById("tpTime").value,
-    span: document.getElementById("tpSpan").value, style: document.getElementById("tpStyle").value,
-    expVar: document.getElementById("tpExpVar").value.trim(),
-    views, likes, replies, reposts, follows,
-    memo: document.getElementById("tpMemo").value.trim(),
-    isBuzz: document.getElementById("tpIsBuzz").checked
-  };
-  const list = getThreadsPosts();
-  list.unshift(post);
-  localStorage.setItem("reina_threads_posts", JSON.stringify(list.slice(0, 200)));
-  ["tpViews","tpLikes","tpReplies","tpReposts","tpFollows","tpMemo","tpExpVar"].forEach(id => document.getElementById(id).value = "");
-  document.getElementById("tpIsBuzz").checked = false;
-  renderThreadsLogs(); renderThreadsAnalytics(); renderNextProposals();
-  showToast("⚡ 実績をサクッと記録しました！");
-}
-
-function renderThreadsLogs() {
-  const list = getThreadsPosts();
-  document.getElementById("threadsLogList").innerHTML = list.length ? list.slice(0, 20).map(p => `
-    <div class="stat-line" style="display:block;">
-      <div style="display:flex;justify-content:space-between;">
-        <b>${p.isBuzz?"🔥":""}[${p.format}] ${p.style}</b>
-        <span style="font-size:0.68rem;color:var(--sub);">${p.date}</span>
-      </div>
-      <div style="font-size:0.71rem;color:var(--sub);">閲覧:${p.views} / いいね:${p.likes} / 増減:${p.follows>=0?"+":""}${p.follows}${p.replies?` / 返信:${p.replies}`:""}</div>
-      ${p.memo?`<div style="font-size:0.69rem;color:var(--text);">${esc(p.memo)}</div>`:""}
-    </div>
-  `).join("") : `<div style="font-size:0.75rem;color:var(--sub);">閲覧数・いいね・増減の3項目だけで記録できます。</div>`;
-}
-
-function renderThreadsAnalytics() {
-  const posts = getThreadsPosts();
-  document.getElementById("expProgressBadge").textContent = `実験 ${Math.min(30, posts.length)}/30`;
-
-  const targets = { clear: { l: "清楚・かわいい日常", t: 40 }, friendly: { l: "親近感・会話・共感", t: 25 }, fashion: { l: "ファッション・おしゃれ", t: 20 }, adult: { l: "大人っぽさ・色気", t: 15 } };
-  document.getElementById("balanceBars").innerHTML = Object.entries(targets).map(([k, info]) => {
-    const cnt = posts.filter(p => p.cat === k).length;
-    const pct = posts.length ? Math.round((cnt / posts.length) * 100) : 0;
-    return `<div class="stat-line"><span>${info.l}（目標${info.t}%）</span><b>実績 ${pct}% (${cnt}件)</b></div>`;
-  }).join("");
-
-  const sum = k => posts.reduce((a, b) => a + (b[k] || 0), 0);
-  const tv = sum("views") || 1;
-  const avg = (n, d) => posts.length ? (n / d * 100).toFixed(2) + "%" : "0%";
-  document.getElementById("kpiGrid").innerHTML = `
-    <div class="stat-card"><small>いいね率</small><b>${avg(sum("likes"), tv)}</b></div>
-    <div class="stat-card"><small>返信率</small><b>${avg(sum("replies"), tv)}</b></div>
-    <div class="stat-card"><small>再投稿率</small><b>${avg(sum("reposts"), tv)}</b></div>
-    <div class="stat-card"><small>フォロー転換率</small><b>${avg(sum("follows"), tv)}</b></div>
-  `;
-
-  const groupAvg = key => {
-    const g = {};
-    posts.forEach(p => { const k = p[key] || "未設定"; if (!g[k]) g[k] = { v:0, f:0, n:0 }; g[k].v += p.views; g[k].f += p.follows; g[k].n++; });
-    return Object.entries(g).sort((a,b)=>(b[1].v/b[1].n)-(a[1].v/a[1].n)).map(([k,d]) =>
-      `<div class="stat-line"><span>${esc(k)} (${d.n}件)</span><b>平均閲覧 ${Math.round(d.v/d.n)} / 増減 ${d.f>=0?"+":""}${d.f}</b></div>`
-    ).join("") || `<div style="font-size:0.73rem;color:var(--sub);">データ蓄積中</div>`;
-  };
-  document.getElementById("formatStats").innerHTML = groupAvg("format");
-  document.getElementById("typeStats").innerHTML = groupAvg("cat");
-  document.getElementById("timeStyleStats").innerHTML = groupAvg("timeSlot") + groupAvg("style");
-  renderThreadsLogs();
-}
-
-function renderNextProposals() {
-  const posts = getThreadsPosts();
-  const singleCnt = posts.filter(p => p.format === "単体写真").length;
-  const pairCnt = posts.filter(p => p.format === "2枚組画像").length;
-  const testFmt = singleCnt <= pairCnt ? "縦長単体（9:16）" : "左右2枚組（9:8）";
-
-  const props = [
-    {
-      title: "案1：清楚日常 × 認知・フォロー獲得（王道）",
-      goal: "成長（フォロワー獲得）", theme: "出勤前の自撮り＆帰宅後のギャップ",
-      img: "左右2枚組（玄関の白ダウン ➔ リビング暖色照明の部屋着）",
-      fashion: "上品フェミニン（所有中の定番着回し）", expr: "自然な笑顔 ➔ ほっとした柔らかい表情",
-      cap: "朝の出勤モードと夜の帰宅オフモード。みんなはどっちのほうが好き？☕️🌙",
-      effect: "26歳クリニック受付のリアルなオンオフ差でプロフィール遷移とフォローを促進",
-      verify: "笑顔 vs 視線外しのフォロー転換率比較"
-    },
-    {
-      title: "案2：単体 vs 2枚組 形式検証（親近感・相手空白POV）",
-      goal: "会話（返信数アップ）", theme: "カフェ休憩・料理または試着室相談",
-      img: `${testFmt}（壁際カフェのPOV または 試着室の鏡越し）`,
-      fashion: "韓国系カジュアル / 大人きれいめ（店内アウターなし）", expr: "少し首を傾げた親しみやすい微笑み",
-      cap: "試着室で色違い迷い中…みんなならどっち選ぶ？👗",
-      effect: "彼氏匂わせを排除した親近感・相談フックでリプライを伸ばす",
-      verify: `画像形式比較（今回は「${testFmt}」を検証）`
-    },
-    {
-      title: "案3：大人っぽい夜のギャップ（好感・保存狙い）",
-      goal: "好感（いいね・保存）", theme: "夜の暖色間接照明リラックス",
-      img: "左右2枚組（リビングソファ引き ➔ 寝室うつ伏せ頬杖）",
-      fashion: "リラックス・ルーム（ネイビーサテン×厚手もこもこ羽織り肩落とし）", expr: "少し上目遣いの大人っぽい微笑み",
-      cap: "夜は大きい電気消して暖色の灯りだけ🌙 こういう時間がいちばん落ち着くね。",
-      effect: "普段の清楚投稿とのコントラストで男性フォロワーの熱量を高める（全体15%枠）",
-      verify: "夜21〜23時投稿の閲覧初速とフォロー転換率"
-    }
-  ];
-
-  document.getElementById("nextProposalList").innerHTML = props.map(p => `
-    <div class="proposal-card">
-      <h4>${p.title}</h4>
-      <div><b>目的：</b>${p.goal} ／ <b>テーマ：</b>${p.theme}</div>
-      <div><b>画像構成：</b>${p.img}</div>
-      <div><b>ファッション：</b>${p.fashion}</div>
-      <div><b>表情：</b>${p.expr}</div>
-      <div><b>投稿文案：</b>${p.cap}</div>
-      <div><b>期待効果：</b>${p.effect}</div>
-      <div><b>今回検証する1項目：</b><span style="color:var(--accent);font-weight:700;">${p.verify}</span></div>
+      <div class="cap-body">${esc(c.text)}</div>
     </div>
   `).join("");
 }
-
-function addKnowledge() {
-  const body = document.getElementById("knBody").value.trim();
-  if (!body) return showToast("知見メモを入力してください");
-  const list = JSON.parse(localStorage.getItem("reina_knowledge") || "[]");
-  list.unshift({ id: Date.now(), tier: document.getElementById("knTier").value, sample: document.getElementById("knSample").value.trim(), body });
-  localStorage.setItem("reina_knowledge", JSON.stringify(list.slice(0, 50)));
-  document.getElementById("knBody").value = ""; document.getElementById("knSample").value = "";
-  renderBuzzAndKnowledge(); showToast("知見を分類保存しました");
-}
-function renderBuzzAndKnowledge() {
-  const buzz = getThreadsPosts().filter(p => p.isBuzz);
-  document.getElementById("buzzList").innerHTML = buzz.length ? buzz.map(b =>
-    `<div class="stat-line" style="display:block;"><b>🔥 ${b.date} [${b.format}] 閲覧${b.views} / 増減+${b.follows}</b><div style="font-size:0.71rem;color:var(--sub);">${esc(b.style)}・${esc(b.timeSlot)} / ${esc(b.memo)}</div></div>`
-  ).join("") : `<div style="font-size:0.74rem;color:var(--sub);">実績記録の詳細項目から「🔥バズ投稿研究」をONにすると溜まります。</div>`;
-
-  const kn = JSON.parse(localStorage.getItem("reina_knowledge") || '[{"id":1,"tier":"C","sample":"初期仮説","body":"公開用では彼氏匂わせを排除し、相手空白のPOV＋清楚7〜8割：大人2〜3割で運用するとフォロー転換率が高まりやすい"}]');
-  document.getElementById("knowledgeList").innerHTML = kn.map(k =>
-    `<div class="stat-line" style="display:block;"><span class="badge">${k.tier}区分</span> <span style="font-size:0.68rem;color:var(--sub);">${esc(k.sample)}</span><div style="font-size:0.74rem;margin-top:2px;">${esc(k.body)}</div></div>`
-  ).join("");
+function copyCaptionIdx(idx) {
+  if (currentCaptions[idx]) copyText(currentCaptions[idx].text, `投稿文 案${idx + 1}をコピーしました！`);
 }
 
 /* =========================================================
-   自宅5部屋参照画像・お気に入り・フルバックアップ
+   お気に入り＆ベースプロンプト保存
    ========================================================= */
-function setRefMode(m) { refMode = m; localStorage.setItem("reina_ref_mode", m); syncAll(); }
-function renderRoomRefGrid() {
-  const rooms = ["玄関", "リビング", "寝室", "脱衣所", "キッチン"];
-  document.getElementById("roomRefGrid").innerHTML = rooms.map(rm => `
-    <div class="room-card">
-      <div class="room-thumb">${roomImages[rm] ? `<img src="${roomImages[rm]}">` : `${rm} 未登録`}</div>
-      <div style="font-size:0.75rem;font-weight:700;margin-bottom:5px;">自宅【${rm}】</div>
-      <label class="mini-btn" for="rmFile-${rm}" style="display:inline-block;">📷 参照画像を保存</label>
-      <input type="file" id="rmFile-${rm}" accept="image/*" style="display:none;" onchange="saveRoomImage('${rm}', this)">
-    </div>
-  `).join("");
+function getFavs() {
+  try { return JSON.parse(lsGet("reina_lite_favs", "[]")); } catch (e) { return []; }
 }
-function saveRoomImage(roomName, inp) {
-  if (!inp.files || !inp.files[0]) return;
-  compressImg(inp.files[0], async d => {
-    roomImages[roomName] = d;
-    await dbPut("rooms", { id: roomName, img: d });
-    renderRoomRefGrid();
-    showToast(`自宅【${roomName}】の参照画像を保存しました`);
-  });
-}
-
 function saveFavorite() {
-  const list = JSON.parse(localStorage.getItem("reina_favs") || "[]");
+  const list = getFavs();
   const d = new Date();
+  const stName = (STORIES.find(s => s.id === currentStory) || {}).name || "カスタム";
   list.unshift({
     id: Date.now(),
-    title: `${visibilityMode==="private"?"🔒":""}${STORIES.find(s=>s.id===currentStory)?.name || currentStory} (${d.getMonth()+1}/${d.getDate()})`,
+    title: `${visibilityMode==="private"?"🔒":""}${stName} (${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")})`,
     prompt: document.getElementById("promptOutput").textContent
   });
-  localStorage.setItem("reina_favs", JSON.stringify(list.slice(0, 30)));
-  renderFavorites(); showToast("⭐ お気に入りに保存しました");
+  lsSet("reina_lite_favs", JSON.stringify(list.slice(0, 20)));
+  renderFavs();
+  showToast("⭐ お気に入りに保存しました！");
 }
-function renderFavorites() {
-  const list = JSON.parse(localStorage.getItem("reina_favs") || "[]");
+function copyFavById(id) {
+  const item = getFavs().find(f => f.id === id);
+  if (item) copyText(item.prompt, "お気に入りプロンプトをコピーしました！");
+}
+function delFavById(id) {
+  lsSet("reina_lite_favs", JSON.stringify(getFavs().filter(f => f.id !== id)));
+  renderFavs();
+  showToast("削除しました");
+}
+function renderFavs() {
+  const list = getFavs();
   document.getElementById("favCount").textContent = `${list.length}件`;
   document.getElementById("favList").innerHTML = list.length ? list.map(f => `
-    <div class="stat-line">
+    <div class="fav-row">
       <span>${esc(f.title)}</span>
-      <button class="mini-btn" onclick="copyText(${JSON.stringify(f.prompt)}, 'お気に入りプロンプトをコピーしました')">コピー</button>
+      <div style="display:flex;gap:5px;">
+        <button class="mini-btn" onclick="copyFavById(${f.id})">コピー</button>
+        <button class="mini-btn" style="background:#f2efeb;color:#888;" onclick="delFavById(${f.id})">削除</button>
+      </div>
     </div>
-  `).join("") : `<div style="font-size:0.74rem;color:var(--sub);">当たりプロンプトは★保存して再利用できます。</div>`;
+  `).join("") : `<div style="font-size:0.75rem;color:var(--sub);">当たり構成は「★ お気に入り保存」しておけます。</div>`;
+}
+function saveBase() { lsSet("reina_lite_base_v21", document.getElementById("basePrompt").value); }
+function resetBasePrompt() {
+  document.getElementById("basePrompt").value = DEFAULT_BASE_PROMPT;
+  saveBase(); syncAll();
+  showToast("ベースプロンプトを初期値に戻しました");
 }
 
-async function exportFullBackup() {
-  const payload = {
-    version: "v1.3-reina", exportedAt: new Date().toISOString(),
-    closet: closetItems, memories, rooms: await dbAll("rooms"),
-    trends, growth: JSON.parse(localStorage.getItem("reina_growth") || "null"),
-    dayLogs: JSON.parse(localStorage.getItem("reina_day_logs") || "[]"),
-    cookList: JSON.parse(localStorage.getItem("reina_cook_list") || "[]"),
-    polls: JSON.parse(localStorage.getItem("reina_polls") || "[]"),
-    threadsPosts: getThreadsPosts(),
-    knowledge: JSON.parse(localStorage.getItem("reina_knowledge") || "[]"),
-    wearLogs: getWearLogs(), favs: JSON.parse(localStorage.getItem("reina_favs") || "[]"),
-    basePrompt: document.getElementById("basePrompt").value
-  };
-  const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `reina-studio-v13-backup-${new Date().toISOString().slice(0,10)}.json`;
-  a.click();
-  showToast("全データJSONを保存しました！");
-}
-
-function importFullBackup(inp) {
-  const file = inp.files && inp.files[0]; if (!file) return;
-  const r = new FileReader();
-  r.onload = async e => {
-    try {
-      const d = JSON.parse(e.target.result);
-      if (Array.isArray(d.closet)) { for (const x of d.closet) await dbPut("closet", x); closetItems = (await dbAll("closet")).sort((a,b)=>b.id-a.id); }
-      if (Array.isArray(d.memories)) { for (const x of d.memories) await dbPut("memories", x); memories = (await dbAll("memories")).sort((a,b)=>b.id-a.id); }
-      if (Array.isArray(d.rooms)) { for (const x of d.rooms) { await dbPut("rooms", x); roomImages[x.id] = x.img; } }
-      if (d.trends) { trends = d.trends; localStorage.setItem("reina_trends", JSON.stringify(trends)); }
-      if (d.growth) localStorage.setItem("reina_growth", JSON.stringify(d.growth));
-      if (d.dayLogs) localStorage.setItem("reina_day_logs", JSON.stringify(d.dayLogs));
-      if (d.cookList) localStorage.setItem("reina_cook_list", JSON.stringify(d.cookList));
-      if (d.polls) localStorage.setItem("reina_polls", JSON.stringify(d.polls));
-      if (d.threadsPosts) localStorage.setItem("reina_threads_posts", JSON.stringify(d.threadsPosts));
-      if (d.knowledge) localStorage.setItem("reina_knowledge", JSON.stringify(d.knowledge));
-      if (d.wearLogs) saveWearLogs(d.wearLogs);
-      if (d.favs) localStorage.setItem("reina_favs", JSON.stringify(d.favs));
-      if (d.basePrompt) { document.getElementById("basePrompt").value = d.basePrompt; saveBase(); }
-      renderCloset(); renderMemories(); renderRoomRefGrid(); loadReinaGrowth(); renderDayLogs(); renderCookList(); renderPolls(); renderFavorites(); loadTrendUI(); renderContinuityBar();
-      showToast("全データの復元が完了しました！");
-    } catch { alert("バックアップJSONの読み込みに失敗しました。"); }
-    inp.value = "";
-  };
-  r.readAsText(file);
-}
-
-function saveBase() { localStorage.setItem("reina_base_prompt_v13", document.getElementById("basePrompt").value); }
-function copyText(t, msg) { navigator.clipboard.writeText(t).then(() => showToast(msg || "コピーしました")); }
-function showToast(m) {
-  const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show");
-  setTimeout(() => t.classList.remove("show"), 2000);
-}
-function fill(id, arr, isObj = false) {
+function fillSelect(id, arr, isObj) {
   document.getElementById(id).innerHTML = isObj
     ? arr.map(o => `<option value="${o.id}">${o.label}</option>`).join("")
     : arr.map(v => `<option value="${v}">${v}</option>`).join("");
@@ -2394,64 +1189,24 @@ function fill(id, arr, isObj = false) {
 /* =========================================================
    初期化
    ========================================================= */
-async function init() {
-  idb = await openDB();
-  closetItems = await dbAll("closet");
-  if (!closetItems.length) {
-    for (const s of STARTER_CLOSET) await dbPut("closet", { ...s });
-    closetItems = await dbAll("closet");
-  }
-  closetItems.sort((a,b) => b.id - a.id);
-  memories = (await dbAll("memories")).sort((a,b) => b.id - a.id);
-  (await dbAll("rooms")).forEach(r => { roomImages[r.id] = r.img; });
-
-  trends = JSON.parse(localStorage.getItem("reina_trends") || "null") || JSON.parse(JSON.stringify(DEFAULT_TRENDS));
-  refMode = localStorage.getItem("reina_ref_mode") || "single";
-  document.getElementById("refModeSelect").value = refMode;
-  document.getElementById("basePrompt").value = localStorage.getItem("reina_base_prompt_v13") || DEFAULT_BASE_PROMPT;
-
-  fill("pairRelation", PAIR_RELATIONS);
-  fill("finishMain", FINISHES, true);
-  fill("ciCat", CLOSET_CATS);
-  fill("tpStyle", FASHION_STYLES);
-
+function init() {
+  document.getElementById("basePrompt").value = lsGet("reina_lite_base_v21", DEFAULT_BASE_PROMPT);
   [1, 2].forEach(n => {
-    fill(`time${n}`, ["朝","昼","夕方","夜"]);
-    fill(`place${n}`, PLACES.map(p => p.label));
-    fill(`finish${n}`, FINISHES, true);
-    fill(`cam${n}`, CAMERAS);
-    fill(`angle${n}`, ANGLES);
-    fill(`gaze${n}`, GAZES);
-    fill(`makeup${n}`, MAKEUPS);
-    fill(`prop${n}`, PROPS);
-    fill(`bg${n}`, ["背後の固定空間や雰囲気が自然にわかる程度","空間を広めに映す","極力背景は映さずボカす"]);
-    fill(`hair${n}`, HAIRS);
+    fillSelect(`time${n}`, ["朝","昼","夕方","夜"], false);
+    fillSelect(`place${n}`, PLACES.map(p => p.label), false);
+    fillSelect(`finish${n}`, FINISHES, true);
+    fillSelect(`bgLevel${n}`, BG_LEVELS, false);
+    fillSelect(`cam${n}`, CAMERAS, false);
+    fillSelect(`angle${n}`, ANGLES, false);
+    fillSelect(`gaze${n}`, GAZES, false);
+    fillSelect(`makeup${n}`, MAKEUPS, false);
+    fillSelect(`hair${n}`, HAIRS, false);
+    fillSelect(`prop${n}`, PROPS, false);
   });
   refreshShooterSelects();
-
-  document.getElementById("stylePills").innerHTML = `<button class="pill active" onclick="styleFilter='auto';this.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));this.classList.add('active');runStory();">✨ おまかせ</button>` +
-    FASHION_STYLES.map(s => `<button class="pill" onclick="styleFilter='${s}';this.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));this.classList.add('active');runStory();">${s}</button>`).join("");
-  document.getElementById("closetCatPills").innerHTML = `<button class="pill active" onclick="setClosetCatFilter('all',this)">全10種</button>` +
-    CLOSET_CATS.map(c => `<button class="pill" onclick="setClosetCatFilter('${c}',this)">${c}</button>`).join("");
-  document.getElementById("ciStyleChecks").innerHTML = FASHION_STYLES.map((s,i)=>`<label class="chip-label"><input type="checkbox" value="${s}" ${i===0?"checked":""}>${s}</label>`).join("");
-  document.getElementById("ciSceneChecks").innerHTML = SCENE_TAGS.map((s,i)=>`<label class="chip-label"><input type="checkbox" value="${s.id}" ${i===1?"checked":""}>${s.label}</label>`).join("");
-
-  const todayGuide = WEEKDAY_GUIDE[new Date().getDay()];
-  document.getElementById("weekdayHint").textContent = `📅 ${todayGuide.label}`;
-  currentStory = todayGuide.mode;
-
-  renderStoryGrid();
-  renderCloset();
-  loadTrendUI();
-  loadReinaGrowth();
-  autoBuildDaySchedule();
-  renderDayLogs();
-  renderCookList();
-  renderPolls();
-  renderMemories();
-  renderRoomRefGrid();
-  renderFavorites();
-  renderContinuityBar();
+  renderStories();
+  renderFavs();
+  onLayoutChange();
   runStory();
 }
 
