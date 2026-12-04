@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>麗奈 Studio Lite v2.1</title>
+<title>麗奈 Studio v3.0</title>
 <style>
   :root {
     --bg: #f6f4f1;
@@ -15,7 +15,7 @@
     --border: #e6e0da;
     --priv: #8c2640;
     --priv-soft: #faeef1;
-    --ok: #2e6b4e;
+    --ok: #266045;
     --ok-soft: #eef6f1;
   }
   body.private-mode {
@@ -29,6 +29,7 @@
     background: var(--bg);
     color: var(--text);
     padding-bottom: 92px;
+    transition: background 0.2s;
   }
   .top-bar {
     position: sticky; top: 0; z-index: 20;
@@ -39,7 +40,7 @@
     display: flex; justify-content: space-between; align-items: center;
     padding: 9px 12px 6px; gap: 6px;
   }
-  .brand { font-size: 0.92rem; font-weight: 800; }
+  .brand { font-size: 0.94rem; font-weight: 800; }
   .brand small { font-size: 0.66rem; color: var(--sub); font-weight: 600; }
   .header-controls { display: flex; gap: 5px; }
   .seg { display: flex; background: #eee9e4; border-radius: 99px; padding: 2px; }
@@ -50,15 +51,16 @@
   .seg button.active { background: #fff; color: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
   .seg button.priv-on { background: var(--priv); color: #fff; }
 
-  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 6px; }
+  /* 超シンプル2タブ */
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 0 8px; }
   .tab-btn {
     border: none; background: none; padding: 10px 4px;
-    font-size: 0.78rem; font-weight: 700; color: var(--sub);
+    font-size: 0.8rem; font-weight: 700; color: var(--sub);
     border-bottom: 2.5px solid transparent;
   }
   .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
 
-  .container { padding: 12px; max-width: 580px; margin: 0 auto; }
+  .container { padding: 12px; max-width: 560px; margin: 0 auto; }
   .panel { display: none; }
   .panel.active { display: block; }
 
@@ -67,8 +69,12 @@
     border-radius: 14px; padding: 13px; margin-bottom: 11px;
   }
   .card-title {
-    font-size: 0.84rem; font-weight: 700; margin-bottom: 9px;
+    font-size: 0.83rem; font-weight: 700; margin-bottom: 9px;
     display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  }
+  .tag-pill {
+    font-size: 0.66rem; font-weight: 700; padding: 2px 8px;
+    border-radius: 99px; background: var(--accent-soft); color: var(--accent);
   }
   .priv-banner {
     display: none; background: var(--priv-soft); border: 1px solid #e4bcc7;
@@ -77,33 +83,54 @@
   }
   body.private-mode .priv-banner { display: block; }
 
-  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
-  .story-btn {
-    border: 1px solid var(--border); background: #fff; border-radius: 11px;
-    padding: 9px 8px; text-align: left; font-size: 0.75rem; font-weight: 700; color: var(--text);
+  /* 添付順番ガイド */
+  .attach-guide {
+    background: var(--ok-soft); border: 1.5px dashed #79ad92; border-radius: 11px;
+    padding: 9px 11px; font-size: 0.77rem; color: #1c4431; line-height: 1.55;
+    margin-bottom: 11px;
   }
-  .story-btn span { display: block; font-size: 0.62rem; font-weight: 400; color: var(--sub); margin-top: 2px; }
-  .story-btn.selected { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-  .story-btn.full-span { grid-column: 1 / -1; }
+  .attach-guide strong { display: block; font-size: 0.78rem; margin-bottom: 2px; }
 
-  .outfit-block {
-    background: #faf8f6; border: 1px solid var(--border); border-radius: 11px;
-    padding: 10px; margin-bottom: 8px;
-  }
   .check-row {
     display: flex; align-items: center; gap: 8px;
     font-size: 0.77rem; font-weight: 700; color: var(--text); cursor: pointer;
-    margin-bottom: 7px;
+    margin-bottom: 8px;
   }
   .check-row input { width: 18px; height: 18px; accent-color: var(--accent); flex-shrink: 0; }
 
-  .attach-guide {
-    background: var(--ok-soft); border: 1.5px dashed #7fb096; border-radius: 10px;
-    padding: 10px 11px; font-size: 0.77rem; color: #1e4733; line-height: 1.55;
+  /* 補正チップ */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+  .chip {
+    border: 1px solid var(--border); background: #faf8f6; border-radius: 99px;
+    padding: 5px 10px; font-size: 0.71rem; font-weight: 700; color: var(--sub);
   }
-  .attach-guide strong { display: block; font-size: 0.79rem; margin-bottom: 3px; }
+  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* 場所グリッド・連続パターングリッド */
+  .cat-label {
+    font-size: 0.69rem; font-weight: 700; color: var(--sub);
+    margin: 8px 0 5px;
+  }
+  .cat-label:first-of-type { margin-top: 0; }
+  .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .choice-btn {
+    border: 1px solid var(--border); background: #fff; border-radius: 10px;
+    padding: 8px 8px; text-align: left; font-size: 0.74rem; font-weight: 700; color: var(--text);
+  }
+  .choice-btn span {
+    display: block; font-size: 0.61rem; font-weight: 400; color: var(--sub); margin-top: 2px;
+  }
+  .choice-btn.selected {
+    border-color: var(--accent); background: var(--accent-soft); color: var(--accent);
+  }
+
+  .sub-opt-box {
+    margin-top: 9px; padding: 9px 10px; background: #faf8f6;
+    border: 1px solid var(--border); border-radius: 10px;
+  }
 
   .field { margin-bottom: 9px; }
+  .field:last-child { margin-bottom: 0; }
   .field label {
     display: flex; justify-content: space-between; align-items: center;
     font-size: 0.72rem; font-weight: 700; color: var(--sub); margin-bottom: 4px;
@@ -117,53 +144,24 @@
 
   .mini-btn {
     border: none; background: var(--accent-soft); color: var(--accent);
-    font-size: 0.71rem; font-weight: 700; padding: 5px 9px; border-radius: 8px;
-  }
-  .btn-outline {
-    width: 100%; border: 1px dashed var(--accent); border-radius: 10px; padding: 9px;
-    font-size: 0.74rem; font-weight: 700; background: var(--accent-soft); color: var(--accent); margin-bottom: 9px;
+    font-size: 0.7rem; font-weight: 700; padding: 5px 9px; border-radius: 8px;
   }
 
-  .summary-box {
+  .preview-pair { display: grid; gap: 7px; }
+  .preview-box {
     background: #faf8f6; border-radius: 10px; padding: 9px 11px;
-    margin-bottom: 7px; border-left: 3px solid var(--accent);
+    border-left: 3px solid var(--accent); font-size: 0.76rem; line-height: 1.45;
   }
-  .summary-box h3 {
-    font-size: 0.75rem; color: var(--accent); margin-bottom: 3px;
-    display: flex; justify-content: space-between; gap: 5px;
-  }
-  .summary-box p { font-size: 0.76rem; line-height: 1.45; }
-
-  .engine-tag {
-    display: inline-block; font-size: 0.67rem; font-weight: 700;
-    padding: 2px 8px; border-radius: 6px; background: #eee9e4; color: #544e49; margin-bottom: 7px;
-  }
-
-  .cap-item {
-    background: #fdf9f7; border: 1px solid #efe3dc; border-radius: 10px;
-    padding: 9px 10px; margin-bottom: 7px;
-  }
-  .cap-head {
-    display: flex; justify-content: space-between; align-items: center;
-    font-size: 0.7rem; font-weight: 700; color: var(--accent); margin-bottom: 4px;
-  }
-  .cap-body { font-size: 0.8rem; line-height: 1.48; }
-
-  .sub-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
-  .sub-tab {
-    border: 1px solid var(--border); background: #fff; border-radius: 10px;
-    padding: 8px; font-size: 0.76rem; font-weight: 700; color: var(--sub);
-  }
-  .sub-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .preview-box b { display: block; font-size: 0.73rem; color: var(--accent); margin-bottom: 2px; }
 
   .output-pre {
     background: #faf9f7; border: 1px solid var(--border); border-radius: 10px;
     padding: 10px; font-size: 0.74rem; white-space: pre-wrap; line-height: 1.48;
-    max-height: 380px; overflow-y: auto;
+    max-height: 400px; overflow-y: auto;
   }
   .fav-row {
     display: flex; justify-content: space-between; align-items: center; gap: 6px;
-    font-size: 0.76rem; padding: 7px 0; border-bottom: 1px dashed var(--border);
+    font-size: 0.75rem; padding: 7px 0; border-bottom: 1px dashed var(--border);
   }
   .fav-row:last-child { border-bottom: none; }
 
@@ -191,7 +189,7 @@
 
 <div class="top-bar">
   <div class="header-row">
-    <div class="brand">🎀 麗奈 Studio <small>Lite v2.1</small></div>
+    <div class="brand">🎀 麗奈 Studio <small>v3.0</small></div>
     <div class="header-controls">
       <div class="seg">
         <button id="visPub" class="active" onclick="setVisibility('public')">公開用</button>
@@ -205,199 +203,135 @@
   </div>
   <div class="tabs">
     <button class="tab-btn active" id="tab-create" onclick="openTab('create')">🎲 作成</button>
-    <button class="tab-btn" id="tab-edit" onclick="openTab('edit')">✏️ 1・2枚目調整</button>
     <button class="tab-btn" id="tab-output" onclick="openTab('output')">📋 出力・設定</button>
   </div>
 </div>
 
 <div class="container">
   <div class="priv-banner">
-    🔒 個人用モード中：恋人演出・大人モードが解放されています（投稿文は非表示）。
+    🔒 個人用モード中：距離が近づく親密な連続2枚パターンに自動切替中（暖色・余韻重視）。
   </div>
 
   <!-- ================= タブ1：作成 ================= -->
   <div id="view-create" class="panel active">
+    <!-- 添付順番ガイド（常に一番上で迷わない） -->
+    <div class="attach-guide" id="attachGuideTop"></div>
+
+    <!-- STEP 1：服装スクショ＆補正チップ -->
     <div class="card">
       <div class="card-title">
-        <span>👗 服装の指定（写真参照 ＆ 別AIコーデ貼り付け）</span>
+        <span>① 服装（ECスクショ持ち込み）</span>
+        <button type="button" class="mini-btn" onclick="clearOutfit()">クリア</button>
       </div>
-      <button class="btn-outline" onclick="copyText(EXTERNAL_OUTFIT_HELPER, '別AIに今日のコーデを考えてもらうプロンプトをコピーしました！')">
-        ✨ 別AIに麗奈の今日のコーデを提案してもらう指示文をコピー
-      </button>
-
-      <div class="row-2" style="margin-bottom:8px;">
-        <div class="field" style="margin-bottom:0;">
-          <label>出力レイアウト</label>
-          <select id="layoutMode" onchange="onLayoutChange()">
-            <option value="pair">左右2枚組（9:8に9:16×2）</option>
-            <option value="single">縦長単体（9:16 1枚）</option>
-          </select>
-        </div>
-        <div class="field" id="outfitModeWrap" style="margin-bottom:0;">
-          <label>1・2枚目の服装関係</label>
-          <select id="outfitMode" onchange="onOutfitModeChange()">
-            <option value="different">1枚目と2枚目は別の服</option>
-            <option value="strip_outer">2枚目はアウターを脱ぐ</option>
-            <option value="same">1枚目と2枚目は同じ服</option>
-          </select>
-        </div>
+      <label class="check-row">
+        <input type="checkbox" id="useOutfitImg" checked onchange="syncAll()">
+        <span>📷 服装スクショを添付する（ECのUI文字・元モデルは自動除外）</span>
+      </label>
+      <div class="field">
+        <textarea id="outfitMemo" rows="2" placeholder="スクショのみなら空欄OK。補足や別AIのコーデ文があれば貼り付け" oninput="syncAll()"></textarea>
       </div>
-
-      <div class="outfit-block">
-        <label class="check-row">
-          <input type="checkbox" id="useOutfitImg1" checked onchange="syncAll()">
-          <span>📷 1枚目の服装は「参考写真」を添付して再現する</span>
-        </label>
-        <div class="field" style="margin-bottom:0;">
-          <label>
-            <span>1枚目の服装メモ / 別AIのコーデ文（任意）</span>
-            <button type="button" class="mini-btn" onclick="clearCloth(1)">クリア</button>
-          </label>
-          <textarea id="clothText1" rows="2" placeholder="写真のみなら空欄OK。補足や別AIで作ったコーデ文を貼り付け可" oninput="syncAll()"></textarea>
-        </div>
-      </div>
-
-      <div class="outfit-block" id="outfit2Box">
-        <label class="check-row">
-          <input type="checkbox" id="useOutfitImg2" onchange="syncAll()">
-          <span>📷 2枚目の服装も「別の参考写真」を添付する</span>
-        </label>
-        <div class="field" style="margin-bottom:0;">
-          <label>
-            <span>2枚目の服装メモ / 別AIのコーデ文（任意）</span>
-            <button type="button" class="mini-btn" onclick="clearCloth(2)">クリア</button>
-          </label>
-          <textarea id="clothText2" rows="2" placeholder="例：ネイビーのサテンレースパジャマの上に厚手アイボリーもこもこガウン" oninput="syncAll()"></textarea>
-        </div>
-      </div>
-
-      <div class="attach-guide" id="attachGuideHome"></div>
+      <div class="chips" id="modChips"></div>
     </div>
 
+    <!-- STEP 2：場所を選ぶ -->
     <div class="card">
       <div class="card-title">
-        <span>🎬 シチュエーションを選ぶ（背景は極力映さない設定）</span>
+        <span>② どこで撮る？（鏡系はスマホあり／通常はスマホなし自動）</span>
+        <span class="tag-pill" id="phoneRuleBadge">📱 鏡越しスマホあり</span>
       </div>
-      <div class="story-grid" id="storyGrid"></div>
 
-      <div style="margin-top:9px; display:grid; gap:6px;">
-        <label class="check-row" style="margin:0; font-size:0.74rem; color:#2e6b4e;">
-          <input type="checkbox" id="useRoomRefCheck" checked onchange="syncAll()">
-          <span>🏠 自宅シーン時は「単体の部屋背景写真」も添付して間取り固定</span>
+      <div class="cat-label">🪞 鏡越し・姿見（顔見せファッション主役）</div>
+      <div class="btn-grid" id="gridMirror"></div>
+
+      <div class="cat-label">🏠 自宅の固定部屋（背景最小限・間取り固定）</div>
+      <div class="btn-grid" id="gridHome"></div>
+
+      <div class="cat-label">🚗 外出・ドライブ・カフェ（背景極力映さない）</div>
+      <div class="btn-grid" id="gridOut"></div>
+
+      <!-- 場所に応じた動的サブオプション -->
+      <div class="sub-opt-box" id="placeSubBox">
+        <div id="fittingSubWrap" style="display:none; margin-bottom:7px;">
+          <div class="field" style="margin-bottom:0;">
+            <label>
+              <span>試着室の雰囲気（お店バリエーション）</span>
+              <button type="button" class="mini-btn" onclick="rerollFittingRoom()">🎲 お店変更</button>
+            </label>
+            <select id="fittingType" onchange="syncAll()"></select>
+          </div>
+        </div>
+
+        <label class="check-row" id="roomRefWrap" style="display:none; margin-bottom:6px; color:var(--ok);">
+          <input type="checkbox" id="useRoomRef" checked onchange="syncAll()">
+          <span>🏠 自宅の単体背景画像も添付して間取りを固定する</span>
         </label>
-        <label class="check-row" id="partsWrap" style="margin:0; font-size:0.74rem; color:#7c4d3a;">
-          <input type="checkbox" id="partsOnlyCheck" onchange="togglePartsOnly()">
-          <span>💅 2枚目を「顔なしパーツカット」にする（場所に完全連動）</span>
+
+        <label class="check-row" id="povWrap" style="display:none; margin-bottom:6px;">
+          <input type="checkbox" id="usePovCheck" onchange="syncAll()">
+          <span id="povLabel">👀 他撮り・あなた目線（POV／相手は映さず空白）にする</span>
         </label>
+
+        <div class="row-2">
+          <div class="field" style="margin-bottom:0;">
+            <label>時間帯</label>
+            <select id="timeSel" onchange="autoMakeupByContext(); syncAll();">
+              <option value="朝">朝</option>
+              <option value="昼" selected>昼</option>
+              <option value="夕方">夕方</option>
+              <option value="夜">夜</option>
+            </select>
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>背景の映り込み</label>
+            <select id="bgAmount" onchange="syncAll()"></select>
+          </div>
+        </div>
       </div>
     </div>
 
+    <!-- STEP 3：連続2枚の変化パターン -->
     <div class="card">
       <div class="card-title">
-        <span>✨ 現在の構成プレビュー</span>
+        <span>③ 連続2枚の変化パターン（同じ場所・同じ服）</span>
+        <span class="tag-pill" id="seqModeTag">公開パターン</span>
+      </div>
+      <div class="btn-grid" id="seqGrid"></div>
+    </div>
+
+    <!-- 現在の2枚プレビュー ＋ 髪型・メイク・表情の微調整 -->
+    <div class="card">
+      <div class="card-title">
+        <span>✨ 2枚の連続プレビュー</span>
         <button class="mini-btn" onclick="saveFavorite()">★ お気に入り保存</button>
       </div>
-      <div class="engine-tag" id="engineBadge">📱 スマホ自然体エンジン</div>
-      <div class="summary-box" onclick="openSlot(1)">
-        <h3><span>1枚目（タップで場所・背景変更 ›）</span><span id="tag1"></span></h3>
-        <p id="sum1"></p>
+      <div class="preview-pair">
+        <div class="preview-box" id="prev1"></div>
+        <div class="preview-box" id="prev2"></div>
       </div>
-      <div class="summary-box" id="sumBox2" onclick="openSlot(2)">
-        <h3><span>2枚目（タップで場所・背景変更 ›）</span><span id="tag2"></span></h3>
-        <p id="sum2"></p>
-      </div>
-    </div>
 
-    <div class="card" id="captionSection">
-      <div class="card-title">
-        <span>💬 Threads投稿文 3案（彼氏匂わせなし）</span>
-        <button class="mini-btn" onclick="renderCaptions()">🎲 文だけ変更</button>
-      </div>
-      <div id="captionList"></div>
+      <details style="margin-top:10px;">
+        <summary style="font-size:0.76rem; font-weight:700; color:var(--sub); cursor:pointer;">
+          💄 髪型・メイク・表情を細かく調整する（タップで開く）
+        </summary>
+        <div style="margin-top:9px;">
+          <div class="row-2">
+            <div class="field"><label>髪型（1・2枚目共通）</label><select id="hairSel" onchange="syncAll()"></select></div>
+            <div class="field"><label>メイク（1・2枚目共通）</label><select id="makeupSel" onchange="syncAll()"></select></div>
+          </div>
+          <div class="field">
+            <label><span>1枚目の表情・仕草</span><button type="button" class="mini-btn" onclick="rollExpressionsOnly()">🎲 表情ガチャ</button></label>
+            <input type="text" id="expr1" oninput="syncAll()">
+          </div>
+          <div class="field">
+            <label>2枚目の表情・仕草（パーツカット時は描写文）</label>
+            <input type="text" id="expr2" oninput="syncAll()">
+          </div>
+        </div>
+      </details>
     </div>
   </div>
 
-  <!-- ================= タブ2：1・2枚目調整 ================= -->
-  <div id="view-edit" class="panel">
-    <div class="sub-tabs">
-      <button class="sub-tab active" id="etab-1" onclick="switchEditSlot(1)">1枚目（左 9:16）</button>
-      <button class="sub-tab" id="etab-2" onclick="switchEditSlot(2)">2枚目（右 9:16）</button>
-    </div>
-
-    <div id="epanel-1" class="card">
-      <div class="card-title">
-        <span>1枚目の背景・シチュエーション調整</span>
-        <button class="mini-btn" onclick="randomizeSlot(1)">🎲 1枚目だけ変更</button>
-      </div>
-      <div class="row-2">
-        <div class="field"><label>時間帯</label><select id="time1" onchange="autoMakeup(1); syncAll();"></select></div>
-        <div class="field"><label>距離・画角（寄り推奨）</label><select id="angle1" onchange="syncAll()"></select></div>
-      </div>
-      <div class="field"><label>場所・背景（全19種・背景極力少なめ仕様）</label><select id="place1" onchange="onPlaceChange(1)"></select></div>
-      <div class="row-2">
-        <div class="field"><label>撮影スタイル</label><select id="shooter1" onchange="syncAll()"></select></div>
-        <div class="field"><label>写真の仕上がり</label><select id="finish1" onchange="syncAll()"></select></div>
-      </div>
-      <div class="row-2">
-        <div class="field"><label>背景の映り込み量</label><select id="bgLevel1" onchange="syncAll()"></select></div>
-        <div class="field"><label>視線</label><select id="gaze1" onchange="syncAll()"></select></div>
-      </div>
-      <div class="field"><label>📷 カメラ位置・角度</label><select id="cam1" onchange="syncAll()"></select></div>
-      <div class="row-2">
-        <div class="field"><label>メイク</label><select id="makeup1" onchange="syncAll()"></select></div>
-        <div class="field"><label>髪型</label><select id="hair1" onchange="syncAll()"></select></div>
-      </div>
-      <div class="row-2">
-        <div class="field"><label>小物・生活感</label><select id="prop1" onchange="syncAll()"></select></div>
-        <div class="field"><label>表情・仕草</label><input type="text" id="pose1" oninput="syncAll()"></div>
-      </div>
-    </div>
-
-    <div id="epanel-2" class="card" style="display:none;">
-      <div class="card-title">
-        <span>2枚目の背景・シチュエーション調整</span>
-        <button class="mini-btn" onclick="randomizeSlot(2)">🎲 2枚目だけ変更</button>
-      </div>
-      <div id="singleNotice2" style="display:none;background:#f5f2ee;padding:9px;border-radius:9px;font-size:0.75rem;color:var(--sub);margin-bottom:9px;">
-        現在「縦長単体（1枚）」モードのため、2枚目は出力に含まれません。
-      </div>
-      <div class="row-2">
-        <div class="field"><label>時間帯</label><select id="time2" onchange="autoMakeup(2); if(isPartsOn()) buildPartsCut(false); syncAll();"></select></div>
-        <div class="field"><label>距離・画角（寄り推奨）</label><select id="angle2" onchange="syncAll()"></select></div>
-      </div>
-      <div class="field"><label>場所・背景（顔なしモードもこの場所に完全連動）</label><select id="place2" onchange="onPlaceChange(2)"></select></div>
-
-      <div id="partsBox2" style="display:none;" class="field">
-        <label>
-          <span>💅 顔なしパーツカット（場所整合性ロック済）</span>
-          <button type="button" class="mini-btn" onclick="buildPartsCut(true)">🎲 別カット</button>
-        </label>
-        <textarea id="partsText" rows="3" oninput="syncAll()"></textarea>
-      </div>
-
-      <div id="slot2Normal">
-        <div class="row-2">
-          <div class="field"><label>撮影スタイル</label><select id="shooter2" onchange="syncAll()"></select></div>
-          <div class="field"><label>写真の仕上がり</label><select id="finish2" onchange="syncAll()"></select></div>
-        </div>
-        <div class="row-2">
-          <div class="field"><label>背景の映り込み量</label><select id="bgLevel2" onchange="syncAll()"></select></div>
-          <div class="field"><label>視線</label><select id="gaze2" onchange="syncAll()"></select></div>
-        </div>
-        <div class="field"><label>📷 カメラ位置・角度</label><select id="cam2" onchange="syncAll()"></select></div>
-        <div class="row-2">
-          <div class="field"><label>メイク</label><select id="makeup2" onchange="syncAll()"></select></div>
-          <div class="field"><label>髪型</label><select id="hair2" onchange="syncAll()"></select></div>
-        </div>
-        <div class="row-2">
-          <div class="field"><label>小物・生活感</label><select id="prop2" onchange="syncAll()"></select></div>
-          <div class="field"><label>表情・仕草</label><input type="text" id="pose2" oninput="syncAll()"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= タブ3：出力・設定 ================= -->
+  <!-- ================= タブ2：出力・設定 ================= -->
   <div id="view-output" class="panel">
     <div class="card">
       <div class="card-title">
@@ -411,23 +345,24 @@
     <div class="card">
       <div class="card-title">
         <span>⭐ お気に入りプロンプト</span>
-        <span style="font-size:0.72rem;color:var(--sub);" id="favCount">0件</span>
+        <span style="font-size:0.72rem; color:var(--sub);" id="favCount">0件</span>
       </div>
       <div id="favList"></div>
     </div>
 
     <div class="card">
       <details>
-        <summary style="font-size:0.8rem;font-weight:700;color:var(--sub);cursor:pointer;">⚙️ 固定ベースプロンプトを編集（自動保存）</summary>
-        <textarea id="basePrompt" rows="8" style="margin-top:8px;font-size:13px;" oninput="saveBase(); syncAll();"></textarea>
+        <summary style="font-size:0.8rem; font-weight:700; color:var(--sub); cursor:pointer;">⚙️ 固定ベースプロンプトを編集（自動保存）</summary>
+        <textarea id="basePrompt" rows="8" style="margin-top:8px; font-size:13px;" oninput="saveBase(); syncAll();"></textarea>
         <button class="mini-btn" style="margin-top:6px;" onclick="resetBasePrompt()">初期値に戻す</button>
       </details>
     </div>
   </div>
 </div>
 
+<!-- 下部固定バー -->
 <div class="bottom-bar">
-  <button class="action-btn btn-roll" onclick="runStory()">🎲 シチュ再生成</button>
+  <button class="action-btn btn-roll" onclick="rerollVariation()">🎲 表情・変化を更新</button>
   <button class="action-btn btn-copy" onclick="copyAllPrompt()">📋 全文コピー</button>
 </div>
 
@@ -435,15 +370,10 @@
 
 <script>
 /* =========================================================
-   安全なストレージ＆コピー
+   安全なストレージ＆コピー（iOS Safari対応）
    ========================================================= */
-function lsGet(key, fallback) {
-  try { const v = localStorage.getItem(key); return v !== null ? v : fallback; }
-  catch (e) { return fallback; }
-}
-function lsSet(key, val) {
-  try { localStorage.setItem(key, val); } catch (e) {}
-}
+function lsGet(k, fb) { try { const v = localStorage.getItem(k); return v !== null ? v : fb; } catch (e) { return fb; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
 function copyText(text, msg) {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(text).then(() => showToast(msg || "コピーしました！")).catch(() => fallbackCopy(text, msg));
@@ -453,618 +383,542 @@ function copyText(text, msg) {
 }
 function fallbackCopy(text, msg) {
   const ta = document.createElement("textarea");
-  ta.value = text;
-  ta.style.position = "fixed";
-  ta.style.opacity = "0";
-  document.body.appendChild(ta);
-  ta.focus();
-  ta.select();
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.focus(); ta.select();
   try { document.execCommand("copy"); showToast(msg || "コピーしました！"); }
   catch (e) { showToast("コピーに失敗しました。出力タブから手動コピーしてください"); }
   document.body.removeChild(ta);
 }
 function showToast(m) {
   const t = document.getElementById("toast");
-  t.textContent = m;
-  t.classList.add("show");
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2000);
+  t.textContent = m; t.classList.add("show");
+  clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove("show"), 2000);
 }
-const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const pick = a => a[Math.floor(Math.random() * a.length)];
 const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 
 /* =========================================================
-   マスターデータ（背景極力映さない方針 ＋ 全19背景収録）
+   マスターデータ（スマホ生っぽさ1本・背景極力少なめ）
    ========================================================= */
-const EXTERNAL_OUTFIT_HELPER = `26歳・色白・スレンダーな日本人女性（クリニック受付・一人暮らし・やや裕福）に似合う今日のコーディネート案を、以下の条件で3パターン考えてください。
-・マンネリ防止のため、上品フェミニン／韓国系カジュアル／大人きれいめ／リラックス部屋着を混ぜる
-・それぞれの案を画像生成AIにそのまま貼れる日本語1行（アイテム名・色・素材・シルエット・着こなし）で出力してください`;
+const DEFAULT_BASE_PROMPT = `生っぽく
+手ブレ
+加工なし
 
-const DEFAULT_BASE_PROMPT = `被写体は添付画像①の26歳のモデル級にかわいい成人日本人女性「麗奈」。色白で自然なツヤのある透明肌、すっきりとした小顔の卵型。くっきり二重の大きな瞳と自然な涙袋、口角の上がった上品で親しみやすい微笑み。控えめなピンクベージュのネイル。落ち着いたブラウンの髪色で、透け感のあるシースルーバングと顔周りの後れ毛が特徴のストレートセミロング。肩や腕が華奢なスレンダー体型で、デコルテがきれいに見えつつ自然なメリハリのある女性らしいスタイル。
+被写体は添付画像①の26歳のモデル級にかわいい成人日本人女性「麗奈」。色白で自然なツヤのある透明肌、すっきりとした小顔の卵型。くっきり二重の大きな瞳と自然な涙袋、口角の上がった上品で親しみやすい微笑み。控えめなピンクベージュのネイル。落ち着いたブラウンの髪色で、透け感のあるシースルーバングと顔周りの後れ毛が特徴のストレートセミロング。肩や腕が華奢なスレンダー体型で、デコルテがきれいに見えつつ自然なメリハリのある女性らしいスタイル。
 
-【背景最小限・構図・照明・撮影心理ルール】
-・基本方針：全写真とも被写体（麗奈）を大きく写す寄り構図を基本とし、背景の面積は極力少なく抑えること。背景の細部を描き込みすぎず、強い自然なボケで光・色味・場所の気配だけがわずかに伝わる程度に留める（全身鏡・試着室のみシルエットが映る最小限の引き）。
-・通常の自撮りではスマホは画角外。鏡越し自撮りなどスマホが映る場合は必ず「白〜クリーム色（スターライト系）の対角線2眼レンズiPhone＋透明クリアケース」を持たせる。
-・屋外や店舗での自撮りは、後ろから見られたくない心理を反映し、開けた通りではなく必ず建物の壁・柱・店舗ディスプレイ・壁際席をすぐ背にして撮影する。
-・夜のリビングは天井シーリングライト消灯・左奥の暖色フロアランプ1灯のみ、夜寝室は右奥ベッドサイドランプ1灯のみの薄暗く落ち着いた明るさにする。
-・カフェ、レストラン、百貨店、試着室など「お店の中（屋内）」では、コートやダウンなどのアウターは絶対に着用せず脱いでいること。
-・食材買い出しは女性一人暮らしのため少量（小さなエコバッグ1つに2〜3点）。
-・背景に個人情報、看板、店名、名札、病院名、住所、電話番号、他人の顔を入れない。過剰なAI美化・CG感・イラスト感を避け、添付画像①の麗奈の顔立ちを一貫させる。`;
+【連続2枚組レイアウト】
+1枚の横長画像（9:8）の中に、9:16構図の写真を左右2枚並べる。左右は「同じ場所・同じ服装・同じ髪型・同じメイク・同じ照明」で数秒差で連写したような連続する2枚のスマホ写真として成立させ、各半分を切り抜くとそのまま9:16になるよう配置する。
 
-const EXPR_PHONE = `【写真表現：生っぽいスマホスナップ】
-生っぽく、加工なし、ごく軽い手ブレ。iPhoneで実際に撮影されたような超高精細でリアルな日常スナップ。広告写真やスタジオ写真のように完成されすぎない自然な露出、現実的なHDR、細かなセンサー由来のノイズ、スマホらしい自然な背景ボケ。`;
+【写真表現・背景最小限・撮影ルール】
+・超高精細でリアルなiPhoneスナップ写真。広告写真・ファッション誌・スタジオ写真のように作り込みすぎない。自然な露出、現実的なHDR、細かなセンサー由来のノイズ、ごく軽い手ブレ、自然な背景ボケ。過剰なAI美化・CG感・イラスト感を避け、添付画像①の麗奈の顔立ちを左右で完全に一貫させる。
+・基本方針：背景の面積は極力少なく抑え、被写体（麗奈）を大きく写す構図にする（鏡越し全身・試着室・ジム大鏡のみコーデが見える最小限の引き）。背景は細部を描き込みすぎず自然なボケで光と場所の気配だけを残す。
+・鏡越し撮影では必ず「白〜クリーム色（スターライト系）の対角線2眼レンズiPhone＋透明クリアケース」を胸元〜みぞおち付近で構え、顔は絶対にスマホで隠さず鏡にしっかり映すこと。
+・通常撮影（鏡なし）ではスマホは絶対に画角外にする。
+・屋外や店舗での自撮りは後ろから見られないよう壁・柱・壁際席をすぐ背にする。店舗内ではコート・ダウン等のアウターを脱ぐ。
+・夜のリビングは天井灯消灯・左奥の暖色フロアランプ1灯のみ、夜寝室は右奥ベッドサイドランプ1灯のみの薄暗く落ち着いた明るさにする。
+・背景に看板・店名・名札・個人情報・他人の顔を一切入れない。`;
 
-const EXPR_PRO = `【写真表現：自然なプロ撮影・ポートレート】
-手ブレなし・クリアなピントの一眼レフ風ポートレート（サロン帰り・雑誌風）。柔らかな自然光またはサロンライティングで髪のツヤと透明肌を美しく引き出し、背景は大きく滑らかにボカす。CG感や過度なレタッチは避け、添付画像①の麗奈の顔立ち・肌質をそのまま維持する。`;
+const OUTFIT_CHIPS = [
+  { id: "no_outer", label: "アウターは脱ぐ", text: "コート・ダウン等のアウターは脱いで中のトップス・ボトムスのみ着用" },
+  { id: "off_shoulder", label: "肩落とし・鎖骨見せ", text: "羽織りや襟元を片肩少し落とし気味にして鎖骨と華奢な肩を上品に見せる" },
+  { id: "tops_only", label: "トップスのみ(ボトムおまかせ)", text: "スクショの上半身トップスを忠実に再現し、ボトムスは全体のバランスに合うきれいめなアイテムを自然に合わせる" },
+  { id: "winter_item", label: "冬小物プラス", text: "季節感の冬小物（屋外ならベージュマフラー、自宅ならアイボリーのもこもこルームソックス）を自然に合わせる" },
+  { id: "front_open", label: "前開き抜け感", text: "カーディガンやジップ・ボタンの前を少し開けて抜け感を出す" }
+];
 
-const EXPR_MIXED = `【写真表現：コマ別カメラ自動切替】
-各コマの「写真の仕上がり」に従う。「スマホ自然体・スナップ」はiPhone特有のリアルなHDR・微細ノイズで描写し、「雑誌モデル風・プロポートレート風」は手ブレなし・柔らかな光と大きな光学ボケで描写する。いずれも添付画像①の麗奈の顔立ちを一貫させること。`;
+const FITTING_ROOMS = [
+  { id: "fem", label: "きれいめフェミニン系（ベージュカーテン・暖色寄り光）", prompt: "きれいめブランドの試着室。淡いベージュの厚手遮光カーテン、真鍮風の小さなフックに脱いだ自分のコートとバッグが少しだけ掛かっている、肌が綺麗に見える柔らかい暖色寄りダウンライト" },
+  { id: "select", label: "大人セレクト系（木目壁・グレー床・上品な明るさ）", prompt: "大人セレクトショップの試着室。落ち着いた木目パネルの壁とグレーのカーペット床、端にほんのり丸いスツール、上品な明るさのダウンライト" },
+  { id: "korean", label: "韓国・シンプル系（白壁・淡グレーカーテン・白寄り光）", prompt: "シンプルカジュアル店の試着室。すっきりした白い壁と淡いグレーのカーテン、明るく清潔感のある白寄り室内光" },
+  { id: "dept", label: "百貨店・大人ブランド系（グレージュ壁・間接照明）", prompt: "百貨店の上品なブランドの試着室。グレージュの落ち着いた壁面、細身フレームの大きな鏡、間接照明が効いた少しリッチな空間" }
+];
 
 const HOME_ANCHORS = {
-  "玄関": "正面〜右のダークブラウン横木目玄関ドア（下部濃茶ドアポスト・右端シルバーレバーハンドル）、左の白壁と白シューズボックスの一部だけが背後でボケて映る配置を左右反転せず維持",
-  "リビング": "手前のライトグレーのファブリックソファと、左奥の暖色フロアランプの光・白壁の一部だけが背後で大きくボケて映る配置を左右反転せず維持",
-  "寝室": "ダークブラウン木目ヘッドボードと白シーツ・白枕、右奥の四角い白シェード暖色ランプの柔らかな光だけが背後でボケて映る配置を維持",
-  "脱衣所": "左の白枠すりガラス浴室ドアと奥ダークブラウン扉、右白棚の気配だけが鏡越し背後で自然にボケて映る配置を維持",
-  "キッチン": "白クロス壁・白天板・ダークブラウン木目収納のシステムキッチンの一部だけが背後でボケて映る配置を維持"
+  "home_living": "手前のライトグレー2分割ファブリックソファ、左奥の暖色フロアランプの光・白壁の一部だけを左右反転せず維持（背景面積は最小限にボカす）",
+  "home_bed": "ダークブラウン木目ヘッドボード、シワ感のある白シーツと白枕2つ、右奥の四角い白シェード暖色ランプの柔らかな光だけを左右反転せず維持",
+  "home_entrance": "正面〜右のダークブラウン横木目玄関ドア（下部濃茶ドアポスト・右端シルバーレバーハンドル）、左の白壁と白シューズボックスの一部だけを左右反転せず維持",
+  "home_bath": "鏡越し手前下の白鏡枠、左壁の白枠すりガラス浴室ドアとシルバーのタオル掛けバー、奥ダークブラウン扉、右白棚の配置を左右反転せず維持",
+  "home_kitchen": "白クロス壁・白い天板・下段ダークブラウン木目収納のシステムキッチンの一部だけを左右反転せず維持"
 };
 
-const BG_LEVELS = [
-  "背景は極力映さない（被写体を大きく寄り、背景は壁や光の色味だけが強くボケる）",
-  "背景は最小限（場所の雰囲気がわずかにわかる程度だけ大きくボカして映す）",
-  "場所の雰囲気を少し映す（鏡越し・試着室など最低限の空間）"
-];
-
-// 全19背景（自宅5部屋 ＋ 姿見 ＋ 外出/店舗13種・ドライブ昼夜含む・すべて背景極力少なめ記述）
 const PLACES = [
-  // 自宅（固定背景5部屋＋姿見）
-  { label: "【自宅】玄関（固定・ダークブラウン木目ドア）", short: "玄関", home: true, indoor: false, hasRef: true, grp: "home_entrance",
-    bgPrompt: "自宅玄関のダークブラウン横木目ドアと白壁をすぐ背にした寄り構図（背景は極力映さず大きくボカす）" },
-  { label: "【自宅】リビング（固定・グレーソファ＆暖色ランプ）", short: "リビング", home: true, indoor: true, hasRef: true, grp: "home_living",
+  // 🪞 鏡越し・姿見（主役）
+  { id: "mirror_home", cat: "mirror", icon: "🪞", name: "自宅の姿見", sub: "白フレーム全身鏡・顔出し", short: "自宅姿見", mirror: true, home: true, hasRef: false, indoor: true, defTime: "朝",
+    bgPrompt: "自宅の白い細フレーム全身鏡越し。白い壁と明るい木目床を背に、余計な生活感は極力映さず全身ファッションと顔が綺麗に見える構図" },
+  { id: "mirror_fitting", cat: "mirror", icon: "🛍️", name: "お店の試着室", sub: "4種ランダム・顔出し", short: "試着室", mirror: true, home: false, hasRef: false, indoor: true, isFitting: true, defTime: "昼",
+    bgPrompt: "" },
+  { id: "mirror_pilates", cat: "mirror", icon: "🧘‍♀️", name: "ピラティス大鏡", sub: "白壁・自然光・顔出し", short: "ピラティス", mirror: true, home: false, hasRef: false, indoor: true, isGym: true, defTime: "昼",
+    bgPrompt: "清潔感のあるピラティススタジオの大きな姿見越し。白い壁と窓からの柔らかい自然光、端にほんのりマットやマシンが強くボケて映る程度（他利用者・ロゴ文字なし）" },
+  { id: "mirror_gym", cat: "mirror", icon: "🏋️‍♀️", name: "スポーツジム大鏡", sub: "落ち着いた光・顔出し", short: "ジム大鏡", mirror: true, home: false, hasRef: false, indoor: true, isGym: true, defTime: "夜",
+    bgPrompt: "他利用者のいない静かなスポーツジムの大きな姿見越し。落ち着いた照明とシンプルな壁面だけで背景の情報量を最小限に抑える（ロゴ文字・他客なし）" },
+  { id: "mirror_ev", cat: "mirror", icon: "🛗", name: "エレベーター鏡", sub: "綺麗め・1人だけの空間", short: "エレベーター", mirror: true, home: false, hasRef: false, indoor: true, defTime: "朝",
+    bgPrompt: "他に誰もいない綺麗なマンションまたは商業ビルのエレベーター内の鏡越し。シンプルな木目とシルバーの壁面だけ（階数文字・表示はボカす）" },
+  { id: "home_bath", cat: "mirror", icon: "🫧", name: "自宅・脱衣所", sub: "固定部屋・鏡越し", short: "脱衣所", mirror: true, home: true, hasRef: true, refLabel: "脱衣所", indoor: true, defTime: "夜",
+    bgPrompt: "自宅脱衣所の鏡越し寄り構図（左すりガラス扉・右白棚の気配だけを最小限に抑えて自然にボカす）" },
+
+  // 🏠 自宅の固定部屋
+  { id: "home_living", cat: "home", icon: "🛋️", name: "自宅・リビング", sub: "固定・グレーソファ暖色", short: "リビング", mirror: false, home: true, hasRef: true, refLabel: "リビング", indoor: true, defTime: "夜",
     bgPrompt: "自宅リビングのライトグレーソファ付近の寄り構図（背景は極力映さず、暖色光と白壁・ソファの質感だけがボケる）" },
-  { label: "【自宅】寝室（固定・白シーツ＆暖色ランプ）", short: "寝室", home: true, indoor: true, hasRef: true, grp: "home_bed",
+  { id: "home_bed", cat: "home", icon: "🛏️", name: "自宅・寝室", sub: "固定・白シーツ暖色", short: "寝室", mirror: false, home: true, hasRef: true, refLabel: "寝室", indoor: true, defTime: "夜",
     bgPrompt: "自宅寝室の白シーツ・ダークブラウンヘッドボード付近の寄り構図（背景は極力映さず、暖色光の陰影だけが柔らかく広がる）" },
-  { label: "【自宅】脱衣所（固定・鏡越し）", short: "脱衣所", home: true, indoor: true, mirror: true, hasRef: true, grp: "home_bath",
-    bgPrompt: "自宅脱衣所の鏡越し寄り構図（背景のすりガラス扉や白棚は最小限に抑えて自然にボカす）" },
-  { label: "【自宅】キッチン（固定・白天板＆濃茶収納）", short: "キッチン", home: true, indoor: true, hasRef: true, grp: "home_kitchen",
-    bgPrompt: "自宅キッチンの白壁・白い天板前での寄り構図（背景の設備は極力映さず手元と表情中心）" },
-  { label: "【自宅】姿見越し（白フレーム全身鏡）", short: "姿見越し", home: true, indoor: true, mirror: true, hasRef: false, grp: "home_mirror",
-    bgPrompt: "白フレーム全身鏡越し（白い壁とクローゼットを背に、部屋の余計な生活感は極力映さない）" },
+  { id: "home_entrance", cat: "home", icon: "🚪", name: "自宅・玄関", sub: "固定・濃茶木目ドア", short: "玄関", mirror: false, home: true, hasRef: true, refLabel: "玄関", indoor: false, defTime: "朝",
+    bgPrompt: "自宅玄関のダークブラウン横木目ドアと白壁をすぐ背にした寄り構図（背景は極力映さず大きくボカす）" },
+  { id: "home_kitchen", cat: "home", icon: "🍳", name: "自宅・キッチン", sub: "固定・白天板＆濃茶収納", short: "キッチン", mirror: false, home: true, hasRef: true, refLabel: "キッチン", indoor: true, defTime: "夜",
+    bgPrompt: "自宅キッチンの白壁・白天板前での寄り構図（設備の細部は極力映さず表情と手元中心）" },
 
-  // ドライブ車内（昼・夜）
-  { label: "【車内】ドライブ車内・昼（窓からの自然光）", short: "ドライブ昼", home: false, indoor: true, hasRef: false, grp: "out_car",
-    bgPrompt: "ドライブ中の車内シートに座った寄り構図。背景は極力映さず、シート背もたれ・肩にかかるシートベルト・すぐ横のサイドウィンドウから差し込む明るい自然光と強くボケた外の景色だけ。他の乗員・ハンドル・メーター文字・ナビ画面は一切映さない" },
-  { label: "【車内】ドライブ車内・夜（街明かりの玉ボケ）", short: "ドライブ夜", home: false, indoor: true, hasRef: false, grp: "out_car",
+  // 🚗 外出・ドライブ・カフェ
+  { id: "out_car_day", cat: "out", icon: "🚗", name: "ドライブ車内(昼)", sub: "自然光・背景最小限", short: "ドライブ昼", mirror: false, home: false, hasRef: false, indoor: true, isCar: true, defTime: "昼",
+    bgPrompt: "ドライブ中の車内シートに座った寄り構図。背景は極力映さず、シート背もたれ・肩にかかるシートベルト・サイドウィンドウからの明るい自然光と強くボケた外の景色だけ。他の乗員・ハンドル・ナビ画面は一切映さない" },
+  { id: "out_car_night", cat: "out", icon: "🌃", name: "ドライブ車内(夜)", sub: "街明かり玉ボケ", short: "ドライブ夜", mirror: false, home: false, hasRef: false, indoor: true, isCar: true, defTime: "夜",
     bgPrompt: "夜のドライブ車内シートに座った寄り構図。背景は極力映さず、暗い車内シートと窓外の街灯の柔らかな玉ボケ、ほのかな光が顔に落ちる程度。他の乗員・ハンドル・ナビ画面は一切映さない" },
-
-  // カフェ・飲食（屋内・アウターなし）
-  { label: "【カフェ】淡色おしゃれカフェの壁際角席（昼）", short: "淡色カフェ", home: false, indoor: true, hasRef: false, grp: "out_cafe",
+  { id: "out_cafe", cat: "out", icon: "☕", name: "淡色カフェ角席", sub: "壁背負い・アウター脱ぎ", short: "淡色カフェ", mirror: false, home: false, hasRef: false, indoor: true, defTime: "昼",
     bgPrompt: "淡いベージュの塗り壁をすぐ背にしたカフェ角席の寄り構図。背景は極力映さず壁面と横からの柔らかな自然光、手前のカフェラテの縁が少し映る程度（店名・他客なし・アウター脱ぎ）" },
-  { label: "【飲食】大人ビストロ・イタリアンの壁際席（夜）", short: "夜ビストロ", home: false, indoor: true, hasRef: false, grp: "out_cafe",
+  { id: "out_bistro", cat: "out", icon: "🍷", name: "夜ビストロ壁際", sub: "暖色照明・アウター脱ぎ", short: "夜ビストロ", mirror: false, home: false, hasRef: false, indoor: true, defTime: "夜",
     bgPrompt: "暗めの木目壁をすぐ背にしたビストロ席の寄り構図。背景は極力映さず控えめな暖色間接照明と強くボケた店の明かりだけ（アウター脱ぎ・他客なし）" },
-  { label: "【カフェ】百貨店・ホテル系ラウンジの壁際（昼）", short: "ラウンジ", home: false, indoor: true, hasRef: false, grp: "out_cafe",
-    bgPrompt: "上品なグレージュの化粧壁をすぐ背にした静かなカフェラウンジの寄り構図。背景は極力映さず品のある柔らかい室内光とボケた壁面のみ（アウター脱ぎ）" },
-
-  // 買い物・商業施設（屋内・アウターなし）
-  { label: "【買物】百貨店コスメフロアの柱脇（壁背負い）", short: "百貨店コスメ", home: false, indoor: true, hasRef: false, grp: "out_shop",
-    bgPrompt: "百貨店コスメフロアの白い大理石調の太い柱をすぐ背にした寄り構図。背景は極力映さず柱の面と端にほんのり光る大きくボケた照明だけ（ロゴ文字・他客なし・アウター脱ぎ）" },
-  { label: "【買物】アパレル店の試着室（全身鏡）", short: "試着室", home: false, indoor: true, mirror: true, hasRef: false, grp: "out_fitting",
-    bgPrompt: "清潔感のある試着室の鏡越し。背後は無地のベージュ遮光カーテンと白壁のみで余計な背景を映さない（アウター脱ぎ）" },
-  { label: "【買物】商業施設のガラスディスプレイ前", short: "ディスプレイ前", home: false, indoor: true, hasRef: false, grp: "out_shop",
-    bgPrompt: "商業施設内でガラスディスプレイをすぐ背にした寄り構図。背景は極力映さずガラスのわずかな反射と明るい館内光が大きくボケる程度（通行人・文字なし・アウター脱ぎ）" },
-
-  // 通勤・外撮り・移動
-  { label: "【外】通勤路・ビルのタイル外壁脇（朝/夕方）", short: "通勤路", home: false, indoor: false, hasRef: false, grp: "out_street",
+  { id: "out_street", cat: "out", icon: "🏢", name: "外・ビル壁脇", sub: "壁背負い・自然光", short: "外・壁脇", mirror: false, home: false, hasRef: false, indoor: false, defTime: "夕方",
     bgPrompt: "落ち着いたグレー〜ベージュのビル外壁をすぐ背にした歩道脇の寄り構図。背景は極力映さず壁面と端のわずかな自然光ボケのみ（看板・通行人なし）" },
-  { label: "【外】スーパー・デパ地下帰りの柱脇（夕方）", short: "食材買出し", home: false, indoor: false, grocery: true, hasRef: false, grp: "out_street",
-    bgPrompt: "商業ビルの石目調の柱をすぐ背にした夕暮れの寄り構図。背景は極力映さず柱と夕方の柔らかな光だけ（手元に少量入り小さなエコバッグ）" },
-  { label: "【外・冬】イルミネーション遠景・壁背負い（夜）", short: "冬イルミ", home: false, indoor: false, hasRef: false, grp: "out_street",
-    bgPrompt: "夜の街中で建物の暗い壁面をすぐ背にした寄り構図。背景は極力映さず、端の方に暖色シャンパンゴールドのイルミネーションが丸い玉ボケでわずかに滲む程度" },
-  { label: "【移動】マンション／綺麗めエレベーター内（鏡越し）", short: "エレベーター", home: false, indoor: true, mirror: true, hasRef: false, grp: "home_mirror",
-    bgPrompt: "他に誰もいない綺麗なエレベーター内の鏡越し寄り構図。シンプルな木目とシルバーの壁面だけで情報量を最小限に抑える（階数文字・防犯表示はボカす）" },
-
-  // 美容・運動
-  { label: "【美容】美容室サロンの仕上げ直後（白壁）", short: "美容室", home: false, indoor: true, hasRef: false, grp: "out_salon",
-    bgPrompt: "ヘアサロンの白い塗り壁を背にした寄り構図。背景は極力映さず柔らかなサロン光で髪のツヤを主役にする" },
-  { label: "【運動】フィットネス・プール更衣室（鏡越し）", short: "プール更衣室", home: false, indoor: true, mirror: true, hasRef: false, grp: "gym",
-    bgPrompt: "他利用者のいない更衣室の鏡越し寄り構図。落ち着いた木目ロッカーの一部だけが背後で大きくボケる" }
+  { id: "out_ilumi", cat: "out", icon: "✨", name: "冬イルミ遠景", sub: "壁背負い・暖色玉ボケ", short: "冬イルミ", mirror: false, home: false, hasRef: false, indoor: false, defTime: "夜",
+    bgPrompt: "夜の街中で建物の暗い壁面をすぐ背にした寄り構図。背景は極力映さず、端の方に暖色シャンパンゴールドのイルミネーションが丸い玉ボケでわずかに滲む程度" }
 ];
 
-const FINISHES = [
-  { id: "raw_phone", label: "スマホ自然体（手ブレ・生活感）", mode: "phone" },
-  { id: "sns_clean", label: "SNS向けおしゃれ（自然光・抜け感）", mode: "phone" },
-  { id: "friend_snap", label: "友達スナップ風（自然な崩れ）", mode: "phone" },
-  { id: "magazine", label: "雑誌モデル風（CanCam・sweet系）", mode: "pro" },
-  { id: "portrait", label: "プロポートレート風（サロン・一眼）", mode: "pro" }
+const BG_AMOUNTS = [
+  "背景は極力映さない（被写体を大きく寄り、背景は壁や光の色味だけが強くボケる）",
+  "背景は最小限（場所の雰囲気や全身コーデがわかる最低限だけ映してボカす）"
 ];
 
-// 寄りメインのカメラ位置（背景が広がりすぎない）
-const CAMERAS = [
-  "被写体へ寄った近距離正面アングル（背景の面積を最小限にして強くボカす）",
-  "少し斜め左（約15〜20度）からの寄りアングル（背景は壁と光のみ最小限）",
-  "少し斜め右（約15〜20度）からの寄りアングル（背景は大きくボカす）",
-  "やや高めからの見下ろし寄りアングル（上目遣い・デコルテ中心で背景最小限）",
-  "少し低めからの自然な手持ち寄りアングル（背景は色味と光だけ）",
-  "鏡越しの自然な距離感（余計な背景を省いたシンプル構図）"
+// 連続2枚の変化パターン（公開用6種）
+const PUBLIC_SEQS = [
+  { id: "front_back", name: "🪞 前 ➔ 後ろ・横", sub: "正面 ➔ 斜め振り返り(破綻防止)" },
+  { id: "pull_zoom", name: "🔍 引き ➔ 寄り", sub: "全身/胸上 ➔ 顔・デコルテ寄り" },
+  { id: "expr_diff", name: "😊 表情ちがい", sub: "すまし微笑み ➔ 照れ笑い" },
+  { id: "gaze_diff", name: "👀 目線ちがい", sub: "カメラ目線 ➔ 視線外し" },
+  { id: "gesture", name: "✨ 一連のしぐさ", sub: "通常 ➔ 髪かけ・羽織り直し等" },
+  { id: "face_parts", name: "💅 顔あり ➔ パーツ", sub: "2枚目は顔なし手元・鎖骨カット" }
 ];
 
-const ANGLES = ["顔ドアップ", "顔アップ", "バストアップ", "ウエストアップ", "口元〜デコルテ超アップ", "全身（鏡越しのみ）"];
-const GAZES = ["自然なカメラ目線", "少し上目遣いの親密なカメラ目線", "スマホ画面を見る伏し目（視線外し）", "鏡の中の自分を見る視線外し", "手元や飲み物に目を落とす視線外し", "横を向いた自然な視線外し"];
-const MAKEUPS = [
-  "清潔感のあるツヤ肌ナチュラルメイク（ピンクベージュリップ）",
-  "少しメイクが馴染んだ仕事終わりの自然な肌感",
-  "お風呂上がりのすっぴん風ナチュラル肌（薄血色リップ・ほのかな頬の赤み）",
-  "休日用の華やかなツヤ肌メイク（潤みピンク系リップ）",
-  "寝起きのほぼすっぴん素肌（自然なツヤとリップバームのみ）"
+// 🔒 個人用モード専用（距離が近づく連続2枚）
+const PRIVATE_SEQS = [
+  { id: "priv_closer", name: "💓 距離が近づく2枚", sub: "通常距離 ➔ レンズすぐそば超寄り" },
+  { id: "priv_blush", name: "🍷 照れ ➔ 頬赤上目遣い", sub: "恥じらい笑顔 ➔ 潤んだ瞳の甘い表情" },
+  { id: "priv_collar", name: "🌙 全体 ➔ 鎖骨・口元寄り", sub: "リラックス姿 ➔ 少し乱れた髪とデコルテ" },
+  { id: "priv_after", name: "🛏️ 夜の余韻 ➔ 甘い寝起き", sub: "暖色照明の余韻 ➔ 翌朝の無防備な素顔" }
 ];
-const PROPS = [
-  "特になし",
-  "淡い血色マスクを片耳外し・顎ずらし",
-  "カシミヤ風ベージュマフラーに顎までうずめる",
-  "華奢ゴールドフレームの自宅用メガネ",
-  "両手で温かいマグカップを抱える",
-  "前髪を跡がつかない小さなヘアクリップ留め",
-  "アイボリーのもこもこルームソックス",
-  "温かいカフェラテのカップ",
-  "小さなエコバッグ（一人分の少量食材）"
-];
+
 const HAIRS = [
-  "ストレートセミロング（下ろし）", "毛先ゆる巻きセミロング", "上品なハーフアップ（受付ヘア）",
-  "バンスクリップまとめ髪", "後れ毛を残したゆるお団子", "少し乱れた柔らかいセミロング",
-  "美容室帰りのツヤ髪レイヤーストレート", "少し濡れた湯上がり無造作セミロング"
+  "ストレートセミロング（下ろし・自然な後れ毛）",
+  "毛先ゆる巻きセミロング（大人フェミニン）",
+  "片側耳かけストレートセミロング（デコルテ見せ）",
+  "上品なハーフアップ（清潔感・受付スタイル）",
+  "後れ毛を残したゆるお団子まとめ髪",
+  "バンスクリップでざっくりまとめた抜け感ヘア",
+  "少し乱れた柔らかいセミロング（リラックス・余韻）",
+  "運動後・湯上がりの少しツヤのある無造作セミロング"
 ];
 
-const STORIES = [
-  { id: "clinic_onoff", icon: "🏥", name: "平日：出勤＆帰宅", sub: "玄関/EV ➔ リビング/寝室", defOutfitMode: "different", priv: false },
-  { id: "clinic_break", icon: "☕", name: "平日：昼カフェ＆買出し", sub: "壁際カフェ ➔ 少量帰り", defOutfitMode: "strip_outer", priv: false },
-  { id: "night_home", icon: "🌙", name: "夜：おうちリラックス", sub: "暖色リビング ➔ 寝室", defOutfitMode: "same", priv: false },
-  { id: "holiday_out", icon: "🛍️", name: "休日：お出かけ", sub: "カフェ/百貨店/冬イルミ", defOutfitMode: "strip_outer", priv: false },
-  { id: "drive_day", icon: "🚗", name: "休日：ドライブ＆カフェ", sub: "車内寄り ➔ カフェ/夜車内", defOutfitMode: "same", priv: false },
-  { id: "gym_swim", icon: "🏊‍♀️", name: "ジム・プール＆帰宅", sub: "更衣室鏡越し ➔ 自宅ケア", defOutfitMode: "different", priv: false },
-  { id: "cooking", icon: "🍳", name: "料理・おうち時間", sub: "キッチン ➔ リビング", defOutfitMode: "same", priv: false },
-  { id: "salon_friend", icon: "💇‍♀️", name: "美容室 / 友達・試着室", sub: "サロン・モデルごっこ・試着", defOutfitMode: "same", priv: false },
-  { id: "adult_priv", icon: "🍷", name: "大人の時間・親密な恋人時間", sub: "暖色照明・余韻・翌朝（🔒個人用限定）", defOutfitMode: "same", priv: true, full: true }
+const MAKEUPS = [
+  "清潔感のあるツヤ肌ナチュラルメイク（控えめピンクベージュリップ）",
+  "休日用の少し華やかなツヤ肌メイク（潤みピンク系リップ）",
+  "少しメイクが馴染んだ夕方の自然な肌感",
+  "お風呂上がり・リラックス時のすっぴん風ナチュラル肌（薄血色リップ・ほのかな頬の赤み）",
+  "寝起きのほぼすっぴん素肌（自然なツヤと薄いリップバームのみ）"
 ];
 
 /* =========================================================
-   状態管理
+   状態変数
    ========================================================= */
-let visibilityMode = "public";
-let currentSeason = "aw";
-let currentStory = "clinic_onoff";
-let currentCaptions = [];
+let visibilityMode = "public"; // public | private
+let currentSeason = "aw";      // aw | ss
+let selectedPlaceId = "mirror_home";
+let selectedSeqId = "front_back";
+let activeChips = new Set();
 
-const placeBy = s => PLACES.find(p => p.short === s) || PLACES[0];
-const placeByLbl = l => PLACES.find(p => p.label === l) || PLACES[0];
-const finishById = id => FINISHES.find(f => f.id === id) || FINISHES[0];
-
-function getShooters() {
-  const isPriv = visibilityMode === "private";
-  return [
-    { id: "selfie", label: "麗奈の自撮り", prompt: "麗奈本人がスマホで撮った自然な寄り自撮り（通常はスマホ画角外、鏡越し時のみ白クリアケースiPhone持ち）" },
-    {
-      id: "pov",
-      label: isPriv ? "彼氏目線（個人用）" : "あなた目線・POV（相手空白）",
-      prompt: isPriv
-        ? "彼氏がすぐ隣や向かいから撮影した親密な彼氏目線ショット（ふとした自然な表情と近い距離感）"
-        : "見る人（あなた）のすぐ隣や向かいからカメラを向けられた親密なPOVショット（相手は一切映さず空白にし、交際相手を匂わせない）"
-    },
-    { id: "salon", label: "美容師撮影", prompt: "美容師がサロン帰りに撮影したヘアスタイル主役の寄りポートレート（ツヤのある髪と柔らかなサロン光）" },
-    { id: "friend", label: "友達撮影", prompt: "女友達がカメラマン役で撮ってくれた自然な寄りスナップ（背景は大きくボカす）" },
-    { id: "fitting", label: "試着室自撮り", prompt: "アパレル店の試着室で鏡越しに白クリアケースiPhoneで撮影した試着相談自撮り" }
-  ];
-}
-const shooterById = id => getShooters().find(s => s.id === id) || getShooters()[0];
-
-function refreshShooterSelects() {
-  const list = getShooters();
-  ["shooter1", "shooter2"].forEach(id => {
-    const el = document.getElementById(id);
-    const prev = el.value || "selfie";
-    el.innerHTML = list.map(o => `<option value="${o.id}">${o.label}</option>`).join("");
-    el.value = list.some(o => o.id === prev) ? prev : "selfie";
-  });
-}
+const placeById = id => PLACES.find(p => p.id === id) || PLACES[0];
 
 /* =========================================================
-   UI切り替え
+   UI構築・切替
    ========================================================= */
 function openTab(name) {
-  ["create", "edit", "output"].forEach(t => {
+  ["create", "output"].forEach(t => {
     document.getElementById(`view-${t}`).classList.toggle("active", t === name);
     document.getElementById(`tab-${t}`).classList.toggle("active", t === name);
   });
   window.scrollTo(0, 0);
 }
-function switchEditSlot(n) {
-  document.getElementById("etab-1").classList.toggle("active", n === 1);
-  document.getElementById("etab-2").classList.toggle("active", n === 2);
-  document.getElementById("epanel-1").style.display = n === 1 ? "block" : "none";
-  document.getElementById("epanel-2").style.display = n === 2 ? "block" : "none";
-}
-function openSlot(n) {
-  switchEditSlot(n);
-  openTab("edit");
-}
+
 function setVisibility(mode) {
   visibilityMode = mode;
   document.body.classList.toggle("private-mode", mode === "private");
   document.getElementById("visPub").classList.toggle("active", mode === "public");
   document.getElementById("visPriv").classList.toggle("priv-on", mode === "private");
-  document.getElementById("captionSection").style.display = mode === "private" ? "none" : "block";
-  refreshShooterSelects();
-  if (mode === "public" && currentStory === "adult_priv") currentStory = "night_home";
-  if (mode === "private") currentStory = "adult_priv";
-  renderStories();
-  runStory();
+  document.getElementById("seqModeTag").textContent = mode === "private" ? "🔒個人・親密パターン" : "公開パターン";
+  document.getElementById("povLabel").textContent = mode === "private"
+    ? "💓 彼氏目線（恋人がすぐ隣・向かいから撮影）にする"
+    : "👀 他撮り・あなた目線（POV／相手は映さず空白）にする";
+
+  if (mode === "private") {
+    selectedSeqId = "priv_closer";
+    if (!placeById(selectedPlaceId).home) selectedPlaceId = "home_living";
+    document.getElementById("timeSel").value = "夜";
+    document.getElementById("usePovCheck").checked = true;
+  } else {
+    selectedSeqId = placeById(selectedPlaceId).mirror ? "front_back" : "expr_diff";
+    document.getElementById("usePovCheck").checked = false;
+  }
+  renderPlaces();
+  renderSeqGrid();
+  updatePlaceSubUI();
+  autoMakeupByContext();
+  rollExpressionsOnly(true);
+  syncAll();
 }
+
 function setSeason(s) {
   currentSeason = s;
   document.getElementById("btnAW").classList.toggle("active", s === "aw");
   document.getElementById("btnSS").classList.toggle("active", s === "ss");
-  runStory();
-}
-function onLayoutChange() {
-  const isSingle = document.getElementById("layoutMode").value === "single";
-  document.getElementById("outfitModeWrap").style.display = isSingle ? "none" : "block";
-  document.getElementById("sumBox2").style.display = isSingle ? "none" : "block";
-  document.getElementById("singleNotice2").style.display = isSingle ? "block" : "none";
-  document.getElementById("partsWrap").style.display = isSingle ? "none" : "flex";
-  onOutfitModeChange();
-}
-function onOutfitModeChange() {
-  const isSingle = document.getElementById("layoutMode").value === "single";
-  const isDiff = document.getElementById("outfitMode").value === "different";
-  document.getElementById("outfit2Box").style.display = (!isSingle && isDiff) ? "block" : "none";
-  syncAll();
-}
-function clearCloth(n) {
-  document.getElementById(`clothText${n}`).value = "";
   syncAll();
 }
 
-function renderStories() {
-  const list = STORIES.filter(s => visibilityMode === "private" ? true : !s.priv);
-  document.getElementById("storyGrid").innerHTML = list.map(s => `
-    <button class="story-btn ${s.full ? "full-span" : ""} ${s.id === currentStory ? "selected" : ""}" onclick="selectStory('${s.id}')">
-      ${s.icon} ${s.name}<span>${s.sub}</span>
+function renderChips() {
+  document.getElementById("modChips").innerHTML = OUTFIT_CHIPS.map(c =>
+    `<button type="button" class="chip ${activeChips.has(c.id) ? "active" : ""}" onclick="toggleChip('${c.id}')">${c.label}</button>`
+  ).join("");
+}
+function toggleChip(id) {
+  if (activeChips.has(id)) activeChips.delete(id);
+  else activeChips.add(id);
+  renderChips();
+  syncAll();
+}
+function clearOutfit() {
+  document.getElementById("outfitMemo").value = "";
+  activeChips.clear();
+  renderChips();
+  syncAll();
+  showToast("服装メモと補正チップをクリアしました");
+}
+
+function renderPlaces() {
+  const makeGrid = cat => PLACES.filter(p => p.cat === cat).map(p => `
+    <button type="button" class="choice-btn ${p.id === selectedPlaceId ? "selected" : ""}" onclick="selectPlace('${p.id}')">
+      ${p.icon} ${p.name}<span>${p.sub}</span>
+    </button>
+  `).join("");
+  document.getElementById("gridMirror").innerHTML = makeGrid("mirror");
+  document.getElementById("gridHome").innerHTML = makeGrid("home");
+  document.getElementById("gridOut").innerHTML = makeGrid("out");
+}
+
+function selectPlace(id) {
+  selectedPlaceId = id;
+  const p = placeById(id);
+  document.getElementById("timeSel").value = p.defTime || "昼";
+  document.getElementById("bgAmount").value = p.mirror ? BG_AMOUNTS[1] : BG_AMOUNTS[0];
+
+  // 試着室を選んだらお店バリエーションを自動で1つ回す
+  if (p.isFitting) rerollFittingRoom(true);
+
+  // 鏡系なら「前➔後ろ」や「引き➔寄り」が似合うので自然な初期値へ（公開時）
+  if (visibilityMode === "public") {
+    if (p.mirror && selectedSeqId === "gesture") selectedSeqId = "front_back";
+    if (!p.mirror && selectedSeqId === "front_back") selectedSeqId = "expr_diff";
+  }
+
+  // ジム・ピラティスなら動きやすい髪型へ寄せる
+  if (p.isGym) document.getElementById("hairSel").value = pick([HAIRS[4], HAIRS[7]]);
+  else if (p.id === "home_bath") document.getElementById("hairSel").value = HAIRS[7];
+
+  renderPlaces();
+  renderSeqGrid();
+  updatePlaceSubUI();
+  autoMakeupByContext();
+  rollExpressionsOnly(true);
+  syncAll();
+}
+
+function updatePlaceSubUI() {
+  const p = placeById(selectedPlaceId);
+  document.getElementById("fittingSubWrap").style.display = p.isFitting ? "block" : "none";
+  document.getElementById("roomRefWrap").style.display = p.hasRef ? "flex" : "none";
+  document.getElementById("povWrap").style.display = !p.mirror ? "flex" : "none";
+  document.getElementById("phoneRuleBadge").textContent = p.mirror ? "📱 鏡越しスマホあり(顔出し)" : "🚫 スマホ画角外";
+}
+
+function rerollFittingRoom(silent) {
+  const cur = document.getElementById("fittingType").value;
+  const pool = FITTING_ROOMS.filter(r => r.id !== cur);
+  document.getElementById("fittingType").value = pick(pool).id;
+  if (!silent) { syncAll(); showToast("試着室のお店バリエーションを変更しました"); }
+}
+
+function renderSeqGrid() {
+  const list = visibilityMode === "private" ? PRIVATE_SEQS : PUBLIC_SEQS;
+  document.getElementById("seqGrid").innerHTML = list.map(s => `
+    <button type="button" class="choice-btn ${s.id === selectedSeqId ? "selected" : ""}" onclick="selectSeq('${s.id}')">
+      ${s.name}<span>${s.sub}</span>
     </button>
   `).join("");
 }
-function selectStory(id) {
-  currentStory = id;
-  const st = STORIES.find(s => s.id === id);
-  if (st) {
-    document.getElementById("outfitMode").value = st.defOutfitMode;
-    onOutfitModeChange();
-  }
-  renderStories();
-  runStory();
-}
-
-/* =========================================================
-   シチュエーション生成（基本すべて寄り・背景最小限）
-   ========================================================= */
-function pickGaze(isMirror) {
-  if (Math.random() < 0.35) return isMirror ? GAZES[3] : pick([GAZES[2], GAZES[4], GAZES[5]]);
-  return pick([GAZES[0], GAZES[1]]);
-}
-
-function runStory() {
-  if (currentStory === "clinic_onoff") {
-    const p1 = placeBy(pick(["玄関", "エレベーター"]));
-    const p2 = placeBy(pick(["リビング", "寝室"]));
-    setSlot(1, { time: "朝", place: p1.label, shooter: "selfie", finish: "raw_phone", angle: p1.mirror ? "バストアップ" : "顔アップ", bgLevel: BG_LEVELS[0], cam: p1.mirror ? CAMERAS[5] : pick(CAMERAS.slice(0,4)), gaze: pickGaze(p1.mirror), makeup: MAKEUPS[0], hair: HAIRS[2], prop: currentSeason==="aw"?pick([PROPS[0],PROPS[2]]):PROPS[0], pose: "出勤前の爽やかで少し眠そうな微笑み" });
-    setSlot(2, { time: "夜", place: p2.label, shooter: "selfie", finish: "raw_phone", angle: pick(["顔ドアップ","顔アップ","バストアップ"]), bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,4)), gaze: pickGaze(false), makeup: MAKEUPS[2], hair: pick([HAIRS[4],HAIRS[0]]), prop: pick([PROPS[0],PROPS[3],PROPS[4]]), pose: "帰宅後ほっと一息ついた柔らかい微笑み" });
-  } else if (currentStory === "clinic_break") {
-    const p1 = placeBy(pick(["淡色カフェ", "ラウンジ"]));
-    const p2 = placeBy(pick(["食材買出し", "通勤路"]));
-    setSlot(1, { time: "昼", place: p1.label, shooter: "selfie", finish: "sns_clean", angle: "顔アップ", bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,3)), gaze: pickGaze(false), makeup: MAKEUPS[0], hair: HAIRS[2], prop: PROPS[7], pose: "温かいラテを口元に近づけた自然体な表情" });
-    setSlot(2, { time: "夕方", place: p2.label, shooter: "selfie", finish: "raw_phone", angle: "顔アップ", bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,3)), gaze: pickGaze(false), makeup: MAKEUPS[1], hair: HAIRS[0], prop: p2.grocery?PROPS[8]:PROPS[1], pose: "仕事終わりで少しほっとした笑顔" });
-  } else if (currentStory === "night_home") {
-    setSlot(1, { time: "夜", place: placeBy("リビング").label, shooter: "selfie", finish: "raw_phone", angle: "バストアップ", bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,4)), gaze: pickGaze(false), makeup: MAKEUPS[2], hair: HAIRS[0], prop: pick([PROPS[0],PROPS[4]]), pose: "ソファ前で少し前かがみの落ち着いた微笑み" });
-    setSlot(2, { time: "夜", place: placeBy("寝室").label, shooter: "selfie", finish: "raw_phone", angle: pick(["顔アップ","口元〜デコルテ超アップ"]), bgLevel: BG_LEVELS[0], cam: CAMERAS[3], gaze: GAZES[1], makeup: MAKEUPS[2], hair: HAIRS[5], prop: PROPS[0], pose: "ベッドにうつ伏せになり頬杖をついた甘い表情" });
-  } else if (currentStory === "holiday_out") {
-    const startP = placeBy(pick(["玄関", "エレベーター", "姿見越し"]));
-    const outPool = currentSeason === "aw"
-      ? ["淡色カフェ", "ラウンジ", "百貨店コスメ", "ディスプレイ前", "夜ビストロ", "冬イルミ"]
-      : ["淡色カフェ", "ラウンジ", "百貨店コスメ", "ディスプレイ前", "夜ビストロ"];
-    const outP = placeBy(pick(outPool));
-    const sh2 = pick(["selfie", "pov", "friend"]);
-    setSlot(1, { time: "朝", place: startP.label, shooter: "selfie", finish: "raw_phone", angle: startP.short==="姿見越し"?"全身（鏡越しのみ）":"バストアップ", bgLevel: startP.mirror?BG_LEVELS[1]:BG_LEVELS[0], cam: startP.mirror?CAMERAS[5]:pick(CAMERAS.slice(0,3)), gaze: pickGaze(startP.mirror), makeup: MAKEUPS[3], hair: HAIRS[1], prop: PROPS[0], pose: "お出かけ前のわくわくした微笑み" });
-    setSlot(2, { time: (outP.short==="夜ビストロ"||outP.short==="冬イルミ")?"夜":"昼", place: outP.label, shooter: sh2, finish: sh2==="friend"?"friend_snap":"sns_clean", angle: pick(["顔アップ","バストアップ"]), bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,4)), gaze: pickGaze(false), makeup: MAKEUPS[3], hair: HAIRS[1], prop: outP.short==="淡色カフェ"?PROPS[7]:PROPS[0], pose: sh2==="pov"?"向かいから見つめられて少し照れた自然な笑顔":"休日を楽しむ自然な笑顔" });
-  } else if (currentStory === "drive_day") {
-    const isNightReturn = Math.random() < 0.5;
-    const p1 = placeBy("ドライブ昼");
-    const p2 = placeBy(isNightReturn ? "ドライブ夜" : pick(["淡色カフェ", "冬イルミ"]));
-    const sh1 = pick(["selfie", "pov"]);
-    const sh2 = pick(["selfie", "pov"]);
-    setSlot(1, { time: "昼", place: p1.label, shooter: sh1, finish: "raw_phone", angle: pick(["顔アップ","バストアップ"]), bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,3)), gaze: pickGaze(false), makeup: MAKEUPS[3], hair: HAIRS[1], prop: pick([PROPS[0], PROPS[7]]), pose: sh1==="pov"?"助手席からふと隣を向いて微笑む自然な表情":"ドライブ中の車内で自然光を浴びた爽やかな笑顔" });
-    setSlot(2, { time: (p2.short==="ドライブ夜"||p2.short==="冬イルミ")?"夜":"昼", place: p2.label, shooter: sh2, finish: "sns_clean", angle: "顔アップ", bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,4)), gaze: pickGaze(false), makeup: MAKEUPS[3], hair: HAIRS[1], prop: p2.short==="淡色カフェ"?PROPS[7]:PROPS[0], pose: p2.short==="ドライブ夜"?"帰り道の夜車内で少し眠そうに柔らかく微笑む":"ドライブ途中のひと息ついた自然な笑顔" });
-  } else if (currentStory === "gym_swim") {
-    setSlot(1, { time: "夕方", place: placeBy("プール更衣室").label, shooter: "selfie", finish: "raw_phone", angle: "バストアップ", bgLevel: BG_LEVELS[1], cam: CAMERAS[5], gaze: GAZES[3], makeup: MAKEUPS[2], hair: HAIRS[7], prop: PROPS[0], pose: "鏡越しに少し照れ笑いする運動後の爽やか表情" });
-    setSlot(2, { time: "夜", place: placeBy(pick(["リビング","脱衣所"])).label, shooter: "selfie", finish: "raw_phone", angle: "顔アップ", bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,3)), gaze: GAZES[0], makeup: MAKEUPS[2], hair: HAIRS[4], prop: PROPS[4], pose: "帰宅後しっかり保湿してくつろぐ表情" });
-  } else if (currentStory === "cooking") {
-    const sh = pick(["selfie", "pov"]);
-    setSlot(1, { time: "夜", place: placeBy("キッチン").label, shooter: sh, finish: "raw_phone", angle: "バストアップ", bgLevel: BG_LEVELS[0], cam: pick(CAMERAS.slice(0,3)), gaze: GAZES[4], makeup: MAKEUPS[2], hair: HAIRS[4], prop: PROPS[0], pose: "エプロン姿で料理中・味見している真剣で可愛い横顔" });
-    setSlot(2, { time: "夜", place: placeBy("リビング").label, shooter: sh, finish: "sns_clean", angle: "顔アップ", bgLevel: BG_LEVELS[0], cam: CAMERAS[0], gaze: GAZES[0], makeup: MAKEUPS[2], hair: HAIRS[4], prop: PROPS[0], pose: "完成した手料理を前に嬉しそうに微笑む" });
-  } else if (currentStory === "salon_friend") {
-    const kind = pick(["salon", "fitting", "friend"]);
-    if (kind === "salon") {
-      setSlot(1, { time: "昼", place: placeBy("美容室").label, shooter: "salon", finish: "portrait", angle: "バストアップ", bgLevel: BG_LEVELS[0], cam: CAMERAS[0], gaze: GAZES[5], makeup: MAKEUPS[3], hair: HAIRS[6], prop: PROPS[0], pose: "美容師に撮ってもらったツヤ髪主役の寄りポートレート" });
-      setSlot(2, { time: "夕方", place: placeBy("通勤路").label, shooter: "selfie", finish: "sns_clean", angle: "顔アップ", bgLevel: BG_LEVELS[0], cam: CAMERAS[1], gaze: GAZES[0], makeup: MAKEUPS[3], hair: HAIRS[6], prop: PROPS[0], pose: "サロン帰りに新しい髪型を報告する自然な笑顔" });
-    } else if (kind === "fitting") {
-      setSlot(1, { time: "昼", place: placeBy("試着室").label, shooter: "fitting", finish: "raw_phone", angle: "全身（鏡越しのみ）", bgLevel: BG_LEVELS[2], cam: CAMERAS[5], gaze: GAZES[3], makeup: MAKEUPS[3], hair: HAIRS[1], prop: PROPS[0], pose: "試着室の鏡でシルエットを確認する自然な表情" });
-      setSlot(2, { time: "昼", place: placeBy("試着室").label, shooter: "fitting", finish: "raw_phone", angle: "バストアップ", bgLevel: BG_LEVELS[1], cam: CAMERAS[5], gaze: GAZES[0], makeup: MAKEUPS[3], hair: HAIRS[1], prop: PROPS[0], pose: "これ似合うかな？と相談するように少し首を傾げる" });
-    } else {
-      setSlot(1, { time: "昼", place: placeBy("淡色カフェ").label, shooter: "friend", finish: "magazine", angle: "バストアップ", bgLevel: BG_LEVELS[0], cam: CAMERAS[1], gaze: GAZES[5], makeup: MAKEUPS[3], hair: HAIRS[1], prop: PROPS[7], pose: "友達と雑誌モデルごっこで少しキメたおしゃれカット" });
-      setSlot(2, { time: "昼", place: placeBy("淡色カフェ").label, shooter: "friend", finish: "friend_snap", angle: "顔アップ", bgLevel: BG_LEVELS[0], cam: CAMERAS[0], gaze: GAZES[0], makeup: MAKEUPS[3], hair: HAIRS[1], prop: PROPS[7], pose: "直後に照れて吹き出して笑っている自然なスナップ" });
-    }
-  } else {
-    setSlot(1, { time: "夜", place: placeBy("リビング").label, shooter: "pov", finish: "raw_phone", angle: "バストアップ", bgLevel: BG_LEVELS[0], cam: CAMERAS[3], gaze: GAZES[1], makeup: MAKEUPS[2], hair: HAIRS[5], prop: PROPS[0], pose: "暖色間接照明の下で寄り添う、少し頬の赤い穏やかで甘い表情" });
-    setSlot(2, { time: "朝", place: placeBy("寝室").label, shooter: "pov", finish: "raw_phone", angle: "顔ドアップ", bgLevel: BG_LEVELS[0], cam: CAMERAS[0], gaze: GAZES[1], makeup: MAKEUPS[4], hair: HAIRS[5], prop: PROPS[0], pose: "翌朝の寝起き、少し乱れた髪と見送る前の甘い余韻" });
-  }
-
-  if (isPartsOn()) buildPartsCut(false);
-  renderCaptions();
+function selectSeq(id) {
+  selectedSeqId = id;
+  renderSeqGrid();
+  rollExpressionsOnly(true);
   syncAll();
 }
 
-function setSlot(n, d) {
-  document.getElementById(`time${n}`).value = d.time;
-  document.getElementById(`place${n}`).value = d.place;
-  document.getElementById(`shooter${n}`).value = d.shooter;
-  document.getElementById(`finish${n}`).value = d.finish;
-  document.getElementById(`bgLevel${n}`).value = d.bgLevel || BG_LEVELS[0];
-  document.getElementById(`cam${n}`).value = d.cam || pick(CAMERAS.slice(0, 4));
-  document.getElementById(`angle${n}`).value = d.angle;
-  document.getElementById(`gaze${n}`).value = d.gaze;
-  document.getElementById(`makeup${n}`).value = d.makeup;
-  document.getElementById(`hair${n}`).value = d.hair;
-  document.getElementById(`prop${n}`).value = d.prop;
-  document.getElementById(`pose${n}`).value = d.pose;
-}
-
-function randomizeSlot(n) {
-  if (n === 2 && isPartsOn()) { buildPartsCut(true); return; }
-  const p = pick(PLACES), t = (p.short === "ドライブ夜" || p.short === "夜ビストロ" || p.short === "冬イルミ") ? "夜" : pick(["朝","昼","夕方","夜"]);
-  setSlot(n, {
-    time: t, place: p.label,
-    shooter: p.mirror ? "selfie" : pick(["selfie","pov","friend"]),
-    finish: pick(["raw_phone","sns_clean","friend_snap"]),
-    bgLevel: p.mirror ? BG_LEVELS[1] : BG_LEVELS[0],
-    cam: p.mirror ? CAMERAS[5] : pick(CAMERAS.slice(0, 4)),
-    angle: p.short==="姿見越し"||p.short==="試着室" ? "全身（鏡越しのみ）" : pick(["顔ドアップ","顔アップ","バストアップ"]),
-    gaze: pickGaze(p.mirror), makeup: t === "夜" ? MAKEUPS[2] : MAKEUPS[0],
-    hair: pick(HAIRS), prop: PROPS[0], pose: "自然体な柔らかい微笑み"
-  });
-  syncAll();
-}
-
-function autoMakeup(n) {
-  const t = document.getElementById(`time${n}`).value;
-  const p = document.getElementById(`place${n}`).value;
-  document.getElementById(`makeup${n}`).value = (p.includes("脱衣所") || (p.includes("寝室") && t === "夜")) ? MAKEUPS[2] : (t === "夕方" ? MAKEUPS[1] : MAKEUPS[0]);
-}
-function onPlaceChange(n) {
-  const p = placeByLbl(document.getElementById(`place${n}`).value);
-  if (p.short === "ドライブ夜" || p.short === "夜ビストロ" || p.short === "冬イルミ") document.getElementById(`time${n}`).value = "夜";
-  if (p.short === "ドライブ昼") document.getElementById(`time${n}`).value = "昼";
-  autoMakeup(n);
-  if (n === 2 && isPartsOn()) buildPartsCut(true);
-  else syncAll();
+function autoMakeupByContext() {
+  const p = placeById(selectedPlaceId);
+  const t = document.getElementById("timeSel").value;
+  let m = MAKEUPS[0];
+  if (visibilityMode === "private" || p.id === "home_bath" || (p.home && t === "夜")) m = MAKEUPS[3];
+  else if (p.id === "home_bed" && t === "朝") m = MAKEUPS[4];
+  else if (p.isGym) m = MAKEUPS[3];
+  else if (t === "夕方") m = MAKEUPS[2];
+  else if (p.cat === "out" || p.isFitting) m = MAKEUPS[1];
+  document.getElementById("makeupSel").value = m;
 }
 
 /* =========================================================
-   顔なしパーツカット（ドライブ車内含む・場所完全連動）
+   連続2枚のポーズ・表情自動生成（破綻防止＆場所連動）
    ========================================================= */
-function isPartsOn() { return document.getElementById("partsOnlyCheck").checked; }
-function togglePartsOnly() {
-  const on = isPartsOn();
-  document.getElementById("partsBox2").style.display = on ? "block" : "none";
-  document.getElementById("slot2Normal").style.display = on ? "none" : "block";
-  if (on) buildPartsCut(false);
-  else syncAll();
-}
-function buildPartsCut(toastFlag) {
-  const p = placeByLbl(document.getElementById("place2").value);
-  const t = document.getElementById("time2").value;
+function buildPartsCutForPlace(p, time) {
+  const isAW = currentSeason === "aw";
   const map = {
-    home_living: [`顔は映さない自宅リビングの超寄りパーツカット。${t==="夜"?"暖色フロアランプ1灯のみの薄暗い空間で":""}温かいマグカップを両手で包むピンクベージュネイルの手元と袖口（背景はほぼボケ・外出小物なし）`, `顔は映さない自宅リビングの鎖骨・デコルテと華奢なゴールドネックレス、服装の襟元超アップ`],
-    home_bed: [`顔は映さない寝室の寄りパーツカット。暖色ランプの白シーツの上で、もこもこルームソックスの足元と部屋着の裾`, `目元より上を画角外にした口元〜鎖骨の超アップ（白い枕と服装の胸元ライン）`],
-    home_bath: [`顔は映さない脱衣所の超寄りカット。美容液を持つピンクベージュネイルの手元と湯上がりの鎖骨`],
-    home_kitchen: [`顔は映さない自宅キッチンの手元アップ。出来立ての料理を盛り付けるピンクベージュネイルの手元`],
-    home_mirror: [`顔をスマホで隠した鏡越しパーツカット。白クリアケースiPhoneと服装のウエストライン（背景は最小限）`],
-    home_entrance: [`顔は映さない玄関の手元アップ。小さなエコバッグとブランドバッグを持つ手元（背景は極力ボカす）`],
-    out_car: [`顔は映さないドライブ車内の寄りパーツカット。肩にかかるシートベルトと服装の襟元、手元のカフェカップを持つピンクベージュネイルの手元（窓の外は強くボケ・他の人やナビ画面なし）`],
-    out_cafe: [`顔は映さないカフェの手元アップ。ピンクベージュネイルの両手で温かいラテを包む手元と袖口（店内アウターなし・背景は強くボカす）`],
-    out_shop: [`顔は映さないお買い物手元アップ。小さなショッパーとバッグを持つ手元（店内アウターなし・背景は強くボカす）`],
-    out_street: [currentSeason==="aw"?`目元より上を切った屋外冬の超アップ。マフラーに顎までうずめた口元〜襟元（背景は壁と玉ボケのみ）`:`顔は映さない屋外手元アップ。少量エコバッグとバッグを持つ手元（背景は強くボカす）`],
-    out_salon: [`顔は映さないサロン帰り毛先・後ろ姿アップ。ツヤツヤに仕上がったブラウンセミロングの髪質カット`],
-    out_fitting: [`顔をスマホで隠した試着室の鏡越しカット。白クリアケースiPhoneと試着コーデのシルエット`],
-    gym: [`顔は映さない更衣室鏡越しパーツカット。首に掛けたベージュタオルと濡れた毛先、白クリアケースiPhoneの手元`]
+    mirror_home: "顔は映さない姿見パーツカット。白クリアケースiPhoneを持つピンクベージュネイルの手元と服装のウエスト・脚ラインだけを切り取る",
+    mirror_fitting: "顔は映さない試着室パーツカット。白クリアケースiPhoneを持つ手元と試着中アイテムの素材感・シルエットを切り取る",
+    mirror_pilates: "顔は映さないピラティス大鏡パーツカット。ウェアのウエストラインと白クリアケースiPhoneを持つ華奢な手元",
+    mirror_gym: "顔は映さないジム大鏡パーツカット。ウェアのシルエットとタオル・白クリアケースiPhoneを持つ手元",
+    mirror_ev: "顔は映さないエレベーター鏡パーツカット。ブランドバッグと服装の袖口・白クリアケースiPhoneの手元",
+    home_bath: "顔は映さない脱衣所カット。美容液ボトルを持つピンクベージュネイルの手元と湯上がりの鎖骨",
+    home_living: `顔は映さない自宅リビングの超寄りパーツカット。${time==="夜"?"暖色フロアランプ1灯のみの薄暗い空間で":""}温かいマグカップを両手で包むピンクベージュネイルの手元と袖口（外出小物なし）`,
+    home_bed: "顔は映さない寝室パーツカット。暖色ランプの白シーツの上で、もこもこルームソックスの足元と部屋着の裾",
+    home_entrance: "顔は映さない玄関手元カット。ブランドミニバッグと小さなエコバッグを持つ手元・足元",
+    home_kitchen: "顔は映さない自宅キッチン手元カット。出来立ての料理やマグカップを持つピンクベージュネイルの手元",
+    out_car_day: "顔は映さないドライブ車内パーツカット。肩にかかるシートベルトと服装の襟元、ドリンクを持つ手元（窓外は強くボケ・他乗員なし）",
+    out_car_night: "顔は映さない夜ドライブ車内パーツカット。街明かりがわずかに滲む窓際、服装の袖口と手元",
+    out_cafe: "顔は映さないカフェ手元カット。ピンクベージュネイルの両手で温かいラテを包む手元と袖口（アウターなし）",
+    out_bistro: "顔は映さない夜ビストロ手元カット。暖色照明の下でグラスに添えた華奢な手元と袖口（アウターなし）",
+    out_street: isAW ? "目元より上を切った屋外冬カット。マフラーに顎までうずめた口元〜襟元（背景は壁のみ）" : "顔は映さない屋外手元カット。バッグと服装の袖口（背景は強くボカす）",
+    out_ilumi: "顔は映さない冬夜カット。暖色イルミネーションの玉ボケを端に滲ませた、服装の襟元と華奢なネックレスのアップ"
   };
-  document.getElementById("partsText").value = pick(map[p.grp] || map.home_living);
+  return map[p.id] || map.home_living;
+}
+
+function rollExpressionsOnly(silent) {
+  const p = placeById(selectedPlaceId);
+  const t = document.getElementById("timeSel").value;
+  let e1 = "", e2 = "";
+
+  if (visibilityMode === "private") {
+    if (selectedSeqId === "priv_closer") {
+      e1 = "少し照れながら柔らかく微笑む、リラックスした距離感の表情";
+      e2 = "レンズとの距離がぐっと近づいた超寄り、潤んだ瞳で甘く見上げる親密な表情";
+    } else if (selectedSeqId === "priv_blush") {
+      e1 = "少し恥じらいのある落ち着いた微笑み（暖色の陰影）";
+      e2 = "頬がほんのり赤く上気し、口元が少し緩んだ甘えモードの上目遣い";
+    } else if (selectedSeqId === "priv_collar") {
+      e1 = "くつろいだ姿勢でこちらを優しく見つめる穏やかな表情";
+      e2 = "少し乱れた髪がかかった鎖骨・首筋と、少し半開きの唇が印象的な超寄りアングル（露骨な露出なし）";
+    } else {
+      e1 = "暖色間接照明の下で愛情を確かめ合ったあとの穏やかで満たされた余韻の表情";
+      e2 = "少し乱れた髪とすっぴん素肌、見送る前の少し名残惜しそうな甘い寝起き表情";
+    }
+  } else {
+    if (selectedSeqId === "front_back") {
+      if (p.mirror) {
+        e1 = "鏡にまっすぐ向き合い、白クリアケースiPhoneを胸元〜みぞおち付近で構えて顔をしっかり見せた自然な微笑み";
+        e2 = "鏡に対して斜め後ろに体をひねり、肩越しに鏡へ視線を向けながら体の横〜胸元で白クリアケースiPhoneを自然に構え、背面シルエットと顔の両方を綺麗に見せる";
+      } else {
+        e1 = "正面寄りの自然な柔らかい微笑み";
+        e2 = "少し体を斜めに向けて肩越しに振り返る自然な笑顔（横顔〜斜め顔のライン）";
+      }
+    } else if (selectedSeqId === "pull_zoom") {
+      e1 = p.mirror
+        ? "鏡から少し距離をとった全身シルエット、白クリアケースiPhoneを胸元で構えて顔をしっかり見せた微笑み"
+        : "服装の雰囲気と表情がバランスよく収まるバストアップの自然な笑顔";
+      e2 = p.mirror
+        ? "少し鏡に一歩近づいたウエストアップ〜バストアップ、トップスの質感と可愛らしい表情がよく見える微笑み"
+        : "顔とデコルテへぐっと寄った近距離アップ、少し上目遣いの親しみやすい笑顔";
+    } else if (selectedSeqId === "expr_diff") {
+      e1 = pick(["すました上品な微笑み", "少しキリッとした大人っぽい微笑み", "自然体で落ち着いたカメラ目線の微笑み"]);
+      e2 = pick(["少し口元が緩んだ照れ笑い", "目を細めてふわっと笑う素の笑顔", "少し首を傾げて甘く微笑む無防備な笑顔"]);
+    } else if (selectedSeqId === "gaze_diff") {
+      e1 = "自然なカメラ目線での柔らかい微笑み";
+      e2 = p.mirror
+        ? "鏡ではなく手元のスマホ画面へちらっと視線を落とした自然な伏し目（顔はしっかり見える）"
+        : pick(["少し横へ視線を外したふとした瞬間の自然体", "手元やカップへ目を落とした柔らかい伏し目", "前髪を気にしながら視線を外した自然な瞬間"]);
+    } else if (selectedSeqId === "gesture") {
+      e1 = "自然体で落ち着いた微笑み";
+      e2 = p.isCar
+        ? "シートに少しもたれかかり、髪を耳にかけながら微笑む自然な仕草"
+        : pick([
+            "片手で髪をそっと耳にかけながら微笑む自然な仕草",
+            "羽織りや襟元を軽く直しながら少し照れ笑いする仕草",
+            "両手で袖口やカップを包んでほっと一息つく仕草"
+          ]);
+    } else {
+      // face_parts
+      e1 = p.mirror
+        ? "鏡越しに白クリアケースiPhoneを胸元で構え、顔をしっかり見せた自然な微笑み"
+        : "自然なカメラ目線での親しみやすい微笑み";
+      e2 = buildPartsCutForPlace(p, t);
+    }
+  }
+
+  document.getElementById("expr1").value = e1;
+  document.getElementById("expr2").value = e2;
+  if (!silent) { syncAll(); showToast("表情・仕草を更新しました"); }
+}
+
+function rerollVariation() {
+  const p = placeById(selectedPlaceId);
+  // 服装スクショ・メモ・チップは絶対に保持したまま、バリエーションだけ更新！
+  if (p.isFitting) rerollFittingRoom(true);
+  if (!p.isGym) document.getElementById("hairSel").value = pick(HAIRS);
+  const seqList = visibilityMode === "private" ? PRIVATE_SEQS : PUBLIC_SEQS;
+  const filteredSeq = (!p.mirror && visibilityMode === "public") ? seqList.filter(s => s.id !== "front_back") : seqList;
+  selectedSeqId = pick(filteredSeq).id;
+  renderSeqGrid();
+  rollExpressionsOnly(true);
   syncAll();
-  if (toastFlag) showToast(`「${p.short}」に合うパーツカットに変更しました`);
+  showToast("服装を保ったまま、変化パターン・髪型・表情を更新しました");
 }
 
 /* =========================================================
-   添付画像の自動番号付け＆プロンプト生成
+   プロンプト＆添付順番ガイド生成
    ========================================================= */
-function buildAttachmentAndOutfitPlan() {
-  const isSingle = document.getElementById("layoutMode").value === "single";
-  const outfitMode = document.getElementById("outfitMode").value;
-  const useImg1 = document.getElementById("useOutfitImg1").checked;
-  const useImg2 = !isSingle && outfitMode === "different" && document.getElementById("useOutfitImg2").checked;
-  const useRoomRef = document.getElementById("useRoomRefCheck").checked;
+function buildPromptData() {
+  const p = placeById(selectedPlaceId);
+  const t = document.getElementById("timeSel").value;
+  const useOutfitImg = document.getElementById("useOutfitImg").checked;
+  const useRoomRef = p.hasRef && document.getElementById("useRoomRef").checked;
+  const usePov = !p.mirror && document.getElementById("usePovCheck").checked;
+  const outfitMemo = document.getElementById("outfitMemo").value.trim();
 
-  const txt1 = document.getElementById("clothText1").value.trim();
-  const txt2 = document.getElementById("clothText2").value.trim();
-
-  const p1 = placeByLbl(document.getElementById("place1").value);
-  const p2 = placeByLbl(document.getElementById("place2").value);
-  const r1 = (useRoomRef && p1.hasRef) ? p1.short : null;
-  const r2 = (!isSingle && useRoomRef && p2.hasRef) ? p2.short : null;
-
-  const nums = ["①","②","③","④","⑤","⑥"];
+  // 添付画像番号の自動組み立て
+  const nums = ["①","②","③","④"];
   const files = [{ num: "①", label: "麗奈の顔・体型の参照画像" }];
-  const rules = ["・添付画像①：主人公「麗奈」の顔・髪質・体型の基準画像（全コマでこの人物を一貫させる）"];
+  const roleLines = ["・添付画像①：主人公「麗奈」の顔・髪質・体型の基準画像（左右2枚で同一人物を完全に一貫させる）"];
 
-  let outfit1Num = null, outfit2Num = null;
-  if (useImg1) {
-    outfit1Num = nums[files.length];
-    const lbl = (!isSingle && outfitMode !== "different") ? "1・2枚目共通の服装参考画像" : "1枚目の服装参考画像";
-    files.push({ num: outfit1Num, label: lbl });
-    rules.push(`・添付画像${outfit1Num}：${lbl}（この画像からは服装のデザイン・色・素材・シルエット・小物のみを抽出し、元画像のモデルの顔・髪型・体型・背景は絶対に引き継がないこと）`);
-  }
-  if (useImg2) {
-    outfit2Num = nums[files.length];
-    files.push({ num: outfit2Num, label: "2枚目の服装参考画像" });
-    rules.push(`・添付画像${outfit2Num}：2枚目の服装参考画像（この画像からは服装のデザイン・色・素材・シルエット・小物のみを抽出し、元画像のモデルの顔・髪型・体型・背景は絶対に引き継がないこと）`);
+  let outfitNum = null;
+  if (useOutfitImg) {
+    outfitNum = nums[files.length];
+    files.push({ num: outfitNum, label: "服装の参考スクショ" });
+    roleLines.push(`・添付画像${outfitNum}：服装の参考スクショ（※ECサイトのUI・文字・価格・アイコン・元モデルの顔・髪型・ポーズ・背景は完全に無視し、純粋に衣服のデザイン・色・素材・シルエットだけを抽出して麗奈に着せること）`);
   }
 
-  const roomToNum = {};
-  [r1, r2].forEach(rm => {
-    if (rm && !roomToNum[rm]) {
-      const n = nums[files.length];
-      roomToNum[rm] = n;
-      files.push({ num: n, label: `自宅【${rm}】単体背景画像` });
-      rules.push(`・添付画像${n}：自宅【${rm}】の固定背景画像（間取り・色味・照明の左右配置を左右反転せず維持しつつ、被写体寄りのため背景の映り込みは最小限に抑えて大きくボカすこと）`);
-    }
-  });
+  let roomNum = null;
+  if (useRoomRef) {
+    roomNum = nums[files.length];
+    files.push({ num: roomNum, label: `自宅【${p.refLabel}】単体背景` });
+    roleLines.push(`・添付画像${roomNum}：自宅【${p.refLabel}】の固定背景画像（間取り・家具・照明の左右配置を左右反転せず維持しつつ、寄り構図のため背景の映り込みは最小限に抑えて大きくボカすこと）`);
+  }
 
-  let clothPrompt1 = "";
-  if (outfit1Num) {
-    clothPrompt1 = `添付画像${outfit1Num}の服装をそのまま麗奈（添付画像①）に着用させる` + (txt1 ? `（補足：${txt1}）` : "");
-    if (p1.indoor && !p1.home && p1.grp !== "out_car") clothPrompt1 += " ※店舗内のためコート・ダウン等のアウターは脱ぐ";
+  // 服装テキスト（補正チップ反映）
+  const chipTexts = OUTFIT_CHIPS.filter(c => activeChips.has(c.id)).map(c => c.text);
+  let clothParts = [];
+  if (outfitNum) clothParts.push(`添付画像${outfitNum}の服装を麗奈（添付画像①）に着用させる`);
+  if (outfitMemo) clothParts.push(outfitMemo);
+  if (!outfitNum && !outfitMemo) clothParts.push(p.home ? "リラックス感のある上品な部屋着" : "季節と場所に合った26歳の上品な私服");
+  if (chipTexts.length) clothParts.push(`着こなし補正：${chipTexts.join("／")}`);
+  if (p.indoor && !p.home && !p.isCar && !activeChips.has("no_outer")) {
+    clothParts.push("※店舗内のためコート・ダウン等のアウターは脱ぐ");
+  }
+  const finalCloth = clothParts.join("。");
+
+  // 場所・背景テキスト
+  let bgDesc = p.bgPrompt;
+  if (p.isFitting) {
+    const fr = FITTING_ROOMS.find(r => r.id === document.getElementById("fittingType").value) || FITTING_ROOMS[0];
+    bgDesc = fr.prompt;
+  }
+  const anchorLine = p.hasRef
+    ? (roomNum
+        ? `背景固定：添付画像${roomNum}（${p.refLabel}）の空間を使用（${HOME_ANCHORS[p.id]}）`
+        : `背景アンカー：${HOME_ANCHORS[p.id]}`)
+    : "";
+
+  // 撮影ルール（鏡あり／通常自動判定）
+  let shootLine = "";
+  if (p.mirror) {
+    shootLine = "鏡越し自撮り（必ず白クリアケース付き対角2眼iPhoneを胸元〜みぞおち付近で構え、顔は絶対に隠さず鏡にしっかり映す）";
+  } else if (usePov) {
+    shootLine = visibilityMode === "private"
+      ? "彼氏目線ショット（スマホは画角外。すぐ隣や向かいから恋人が撮った親密な距離感）"
+      : "他撮り・あなた目線POV（スマホは画角外。すぐ隣や向かいからカメラを向けられた親密な距離感だが、相手は一切映さず空白にする）";
   } else {
-    clothPrompt1 = txt1 || (p1.indoor && !p1.home && p1.grp !== "out_car" ? "アウターを脱いだ清潔感のある上品な私服" : "シーンと季節に合った上品な私服");
+    shootLine = "麗奈の手持ち自撮り（スマホは画角外）";
   }
 
-  let clothPrompt2 = "";
-  if (!isSingle) {
-    if (outfitMode === "same") {
-      clothPrompt2 = outfit1Num
-        ? `1枚目と同じ添付画像${outfit1Num}の服装を継続着用` + (txt1 ? `（${txt1}）` : "")
-        : `1枚目と同じ服装（${clothPrompt1}）`;
-    } else if (outfitMode === "strip_outer") {
-      clothPrompt2 = outfit1Num
-        ? `添付画像${outfit1Num}の服装からコート・ダウン等のアウターだけを脱ぎ、中のトップス・ボトムス・インナーのまま着用` + (txt1 ? `（補足：${txt1}）` : "")
-        : `1枚目の服装からコート・ダウン等のアウターを脱いだインナー姿（${txt1 || "リラックス感あり"}）`;
-    } else {
-      if (outfit2Num) {
-        clothPrompt2 = `添付画像${outfit2Num}の服装をそのまま麗奈（添付画像①）に着用させる` + (txt2 ? `（補足：${txt2}）` : "");
-      } else {
-        clothPrompt2 = txt2 || (p2.home ? "リラックス感のある上品な部屋着・パジャマ" : "シーンに合った上品な私服");
-      }
-    }
-    if (p2.indoor && !p2.home && p2.grp !== "out_car" && !clothPrompt2.includes("アウター")) {
-      clothPrompt2 += " ※店舗内のためアウターは脱ぐ";
-    }
+  // 照明ルール
+  let lightLine = "";
+  if (p.id === "home_living" && t === "夜") lightLine = "照明：天井シーリングライト消灯、左奥の暖色フロアランプ1灯のみの薄暗く落ち着いた明るさ";
+  else if (p.id === "home_bed" && t === "夜") lightLine = "照明：天井照明消灯、右奥ベッドサイドの暖色ランプ1灯のみの薄暗く落ち着いた明るさ";
+
+  // 1枚目・2枚目の画角と描写
+  const isParts2 = visibilityMode === "public" && selectedSeqId === "face_parts";
+  let framing1 = p.mirror ? "鏡越しの全身〜膝上（顔と服装全体が綺麗に入る最小限の引き）" : "顔アップ〜バストアップ（背景面積は最小限の寄り構図）";
+  let framing2 = framing1;
+
+  if (selectedSeqId === "pull_zoom") {
+    framing1 = p.mirror ? "鏡越しの全身シルエット" : "バストアップ";
+    framing2 = p.mirror ? "鏡に近づいたウエストアップ〜バストアップ" : "顔〜デコルテの近距離アップ";
+  } else if (selectedSeqId === "priv_closer" || selectedSeqId === "priv_collar") {
+    framing1 = "バストアップ〜ウエストアップ";
+    framing2 = "顔・鎖骨へぐっと近づいた超寄りクローズアップ";
+  } else if (isParts2) {
+    framing2 = "顔は一切映さない手元・鎖骨・シルエット等の近距離パーツカット";
   }
 
-  const anyRoomAttached = Object.keys(roomToNum).length > 0;
-  const bgRef1 = r1
-    ? `背景参照固定：添付画像${roomToNum[r1]}（${r1}単体）の空間を使用（${HOME_ANCHORS[r1]}）`
-    : (p1.hasRef ? `固定空間アンカー：${HOME_ANCHORS[p1.short]}` : (anyRoomAttached ? `背景注意：自宅以外のため添付の自宅背景画像は一切混ぜない` : ""));
+  const hair = document.getElementById("hairSel").value;
+  const makeup = document.getElementById("makeupSel").value;
+  const bgAmt = document.getElementById("bgAmount").value;
+  const expr1 = document.getElementById("expr1").value.trim();
+  const expr2 = document.getElementById("expr2").value.trim();
 
-  const bgRef2 = r2
-    ? `背景参照固定：添付画像${roomToNum[r2]}（${r2}単体）の空間を使用（${HOME_ANCHORS[r2]}）`
-    : (p2.hasRef ? `固定空間アンカー：${HOME_ANCHORS[p2.short]}` : (anyRoomAttached ? `背景注意：自宅以外のため添付の自宅背景画像は一切混ぜない` : ""));
+  const privRule = visibilityMode === "private"
+    ? "\n\n【個人用・親密演出ルール】成人同士の合意ある恋愛関係の距離感・余韻を表現。露骨な性描写や性器描写は行わず、2枚目で近づく距離感・頬の赤み・少し乱れた髪・暖色照明・甘い表情を重視すること。"
+    : "";
 
-  return {
-    guideHtml: `<strong>📎 AIに添付する画像の順番（計${files.length}枚）</strong>` + files.map(f => `${f.num}${f.label}`).join(" ➔ "),
-    headerRule: `【添付画像の役割と厳密分離ルール】\n${rules.join("\n")}`,
-    clothPrompt1, clothPrompt2, bgRef1, bgRef2
-  };
-}
-
-function resolveCameraExpr() {
-  const isSingle = document.getElementById("layoutMode").value === "single";
-  const isPro1 = finishById(document.getElementById("finish1").value).mode === "pro" || document.getElementById("shooter1").value === "salon";
-  if (isSingle) {
-    document.getElementById("engineBadge").textContent = isPro1 ? "📸 プロ撮影・雑誌風エンジン（手ブレ解除）" : "📱 スマホ自然体エンジン（背景最小限・寄り重視）";
-    return isPro1 ? EXPR_PRO : EXPR_PHONE;
-  }
-  const isPro2 = !isPartsOn() && (finishById(document.getElementById("finish2").value).mode === "pro" || document.getElementById("shooter2").value === "salon");
-  if (isPro1 && isPro2) { document.getElementById("engineBadge").textContent = "📸 プロ撮影・雑誌風エンジン（手ブレ解除）"; return EXPR_PRO; }
-  if (!isPro1 && !isPro2) { document.getElementById("engineBadge").textContent = "📱 スマホ自然体エンジン（背景最小限・寄り重視）"; return EXPR_PHONE; }
-  document.getElementById("engineBadge").textContent = "⚡ 混合エンジン（1・2枚目でカメラ表現を自動分離）";
-  return EXPR_MIXED;
-}
-
-function buildSlotBlock(n, plan) {
-  const time = document.getElementById(`time${n}`).value;
-  const pObj = placeByLbl(document.getElementById(`place${n}`).value);
-  const bgRef = n === 1 ? plan.bgRef1 : plan.bgRef2;
-  const cloth = n === 1 ? plan.clothPrompt1 : plan.clothPrompt2;
-  const light = (pObj.short === "リビング" && time === "夜") ? "照明：天井灯消灯、左奥の暖色フロアランプ1灯のみの薄暗く落ち着いた明るさ"
-    : (pObj.short === "寝室" && time === "夜" ? "照明：天井灯消灯、右奥ベッドサイド暖色ランプ1灯のみ" : "");
-
-  if (n === 2 && isPartsOn()) {
-    return ["2枚目", time, `場所：${pObj.short}（${pObj.bgPrompt}）`, ...(bgRef ? [bgRef] : []), ...(light ? [light] : []), `着用参考：${cloth}`, document.getElementById("partsText").value.trim()].join("\n");
-  }
-  const sh = shooterById(document.getElementById(`shooter${n}`).value);
-  const fin = finishById(document.getElementById(`finish${n}`).value);
-  const prop = document.getElementById(`prop${n}`).value;
-  const wallRule = (!pObj.home && pObj.grp !== "out_car" && sh.id === "selfie") ? "構図心理：後ろから見られないよう壁・柱・店舗ディスプレイ（または壁際席）をすぐ背にして撮影" : "";
-
-  return [
-    `${n}枚目`,
-    time,
-    `場所・背景：${pObj.short}（${pObj.bgPrompt}）`,
-    ...(bgRef ? [bgRef] : []),
-    `背景量：${document.getElementById(`bgLevel${n}`).value}`,
-    `撮影スタイル：${sh.prompt}`,
-    `写真の仕上がり：${fin.label}`,
-    `カメラ位置：${document.getElementById(`cam${n}`).value}`,
-    ...(light ? [light] : []),
-    ...(wallRule ? [wallRule] : []),
-    `画角：${document.getElementById(`angle${n}`).value}`,
-    `視線：${document.getElementById(`gaze${n}`).value}`,
-    `メイク：${document.getElementById(`makeup${n}`).value}`,
-    ...(prop !== "特になし" ? [`小物：${prop}`] : []),
-    `服装：${cloth}`,
-    `髪型：${document.getElementById(`hair${n}`).value}`,
-    `表情・仕草：${document.getElementById(`pose${n}`).value}`
+  const commonBlock = [
+    `【共通シーン（左右2枚で統一）】`,
+    `時間帯：${t}（季節：${currentSeason === "aw" ? "秋冬" : "春夏"}）`,
+    `場所・背景：${p.short}（${bgDesc}）`,
+    ...(anchorLine ? [anchorLine] : []),
+    `背景量：${bgAmt}`,
+    ...(lightLine ? [lightLine] : []),
+    `撮影ルール：${shootLine}`,
+    `服装（1・2枚目共通）：${finalCloth}`,
+    `髪型（共通）：${hair}`,
+    `メイク（共通）：${makeup}`
   ].join("\n");
+
+  const slot1Block = [
+    `【1枚目（左側 9:16）】`,
+    `画角：${framing1}`,
+    `表情・ポーズ：${expr1}`
+  ].join("\n");
+
+  const slot2Block = [
+    `【2枚目（右側 9:16・1枚目の直後に撮った連続カット）】`,
+    `画角：${framing2}`,
+    isParts2 ? `描写：${expr2}` : `表情・ポーズ：${expr2}`
+  ].join("\n");
+
+  const guideHtml = `<strong>📎 AIに添付する画像の順番（計${files.length}枚）</strong>` + files.map(f => `${f.num}${f.label}`).join(" ➔ ");
+  const fullPrompt = `${document.getElementById("basePrompt").value.trim()}\n\n【添付画像の役割と厳密分離ルール】\n${roleLines.join("\n")}${privRule}\n\n${commonBlock}\n\n${slot1Block}\n\n${slot2Block}`;
+
+  return { guideHtml, fullPrompt, p, t, expr1, expr2, framing1, framing2, isParts2 };
 }
 
 function syncAll() {
-  const isSingle = document.getElementById("layoutMode").value === "single";
-  const plan = buildAttachmentAndOutfitPlan();
-  const expr = resolveCameraExpr();
+  const data = buildPromptData();
+  document.getElementById("attachGuideTop").innerHTML = data.guideHtml;
+  document.getElementById("attachGuideOut").innerHTML = data.guideHtml;
+  document.getElementById("promptOutput").textContent = data.fullPrompt;
 
-  document.getElementById("attachGuideHome").innerHTML = plan.guideHtml;
-  document.getElementById("attachGuideOut").innerHTML = plan.guideHtml;
-
-  const t1 = document.getElementById("time1").value, p1 = placeByLbl(document.getElementById("place1").value).short;
-  document.getElementById("tag1").textContent = shooterById(document.getElementById("shooter1").value).label;
-  document.getElementById("sum1").textContent = `【${t1}・${p1}】${plan.clothPrompt1}`;
-
-  if (!isSingle) {
-    const t2 = document.getElementById("time2").value, p2 = placeByLbl(document.getElementById("place2").value).short;
-    if (isPartsOn()) {
-      document.getElementById("tag2").textContent = `💅パーツ(${p2})`;
-      document.getElementById("sum2").textContent = `【${t2}・${p2}】${document.getElementById("partsText").value}`;
-    } else {
-      document.getElementById("tag2").textContent = shooterById(document.getElementById("shooter2").value).label;
-      document.getElementById("sum2").textContent = `【${t2}・${p2}】${plan.clothPrompt2}`;
-    }
-  }
-
-  const layoutLine = isSingle
-    ? "【レイアウト】縦長9:16の単体写真1枚として生成する。"
-    : "【レイアウト】1枚の横長画像（9:8）の中に、9:16構図の写真を左右2枚並べる。左右は独立した写真として成立させ、各半分を切り抜くと9:16になるよう配置。";
-
-  const privRule = visibilityMode === "private"
-    ? "\n\n【大人の時間・親密演出（個人用）】成人同士の合意ある恋愛関係の距離感・余韻を表現。露骨な性描写は行わず、表情・少し乱れた髪・頬の赤み・暖色照明・雰囲気を重視すること。"
-    : "";
-
-  const base = document.getElementById("basePrompt").value.trim();
-  const s1 = buildSlotBlock(1, plan);
-  const s2 = isSingle ? "" : `\n\n${buildSlotBlock(2, plan)}`;
-  document.getElementById("promptOutput").textContent = `${expr}\n\n${base}\n\n${layoutLine}\n\n${plan.headerRule}${privRule}\n\n${s1}${s2}`;
+  document.getElementById("prev1").innerHTML = `<b>1枚目（左）【${data.t}・${data.p.short}】</b>${esc(data.expr1)}`;
+  document.getElementById("prev2").innerHTML = `<b>2枚目（右）【${data.isParts2 ? "💅顔なしパーツ" : "連続カット"}】</b>${esc(data.expr2)}`;
 }
 
 function copyAllPrompt() {
@@ -1072,91 +926,28 @@ function copyAllPrompt() {
 }
 
 /* =========================================================
-   Threads投稿文 3案
+   お気に入り＆ベース保存
    ========================================================= */
-function renderCaptions() {
-  const bank = {
-    clinic_onoff: [
-      { type: "自然体・日常", text: "朝の出勤前と帰宅後。今日もクリニック受付おつかれさまでした☕️🌙" },
-      { type: "二択・質問", text: "朝のきちっとモードと帰宅後のゆるモード、1枚目と2枚目どっちのほうが好き？" },
-      { type: "ちょっと甘え", text: "やっと帰宅できた〜！今日も忙しくて足パンパン🥺 誰かお疲れさまって言って？" }
-    ],
-    clinic_break: [
-      { type: "自然体・日常", text: "午前診おわって近所のカフェでひと息☕️ 帰りに一人分のサラダとフルーツだけ買って帰ります。" },
-      { type: "共感・本音", text: "一人暮らしの買い出しって毎回エコバッグがスカスカになっちゃうの私だけ？🧺" },
-      { type: "二択・質問", text: "昼休みカフェ、寒い日はやっぱりホットラテ派？それともあえてアイス派？✨" }
-    ],
-    night_home: [
-      { type: "大人っぽい余韻", text: "夜はリビングの電気消して、暖色の間接照明だけで過ごすのがいちばん落ち着く🌙" },
-      { type: "ちょっと甘え", text: "お風呂上がりまったり中🍷 まだちょっと眠れない夜、みんなは何してるの？" },
-      { type: "二択・質問", text: "部屋着って可愛いもこもこ系と、少し大人っぽいサテン系、どっちが好み？🫧" }
-    ],
-    holiday_out: [
-      { type: "自然体・日常", text: "休診日のお出かけ☀️ お店の中あったかくてアウターすぐ脱いじゃった！" },
-      { type: "相手空白POV", text: "休日のカフェ時間いちばん好き☕️ もし一緒にカフェ行ったらこんな感じかな…🤭" },
-      { type: "二択・質問", text: "今日の休日コーデ、自分的にはお気に入りなんだけどあり？なし？👗" }
-    ],
-    drive_day: [
-      { type: "自然体・日常", text: "休日のちょっと遠出ドライブ🚗 窓からの光が気持ちよくていい気分転換になった☀️" },
-      { type: "相手空白POV", text: "ドライブ中の助手席ってなんでこんなに眠くなるんだろ…☕️ 隣でカフェラテ飲みながらおしゃべりするの憧れる🤭" },
-      { type: "二択・質問", text: "ドライブするなら海沿い派？それとも山やおしゃれカフェ巡り派？みんなの定番コース知りたい！" }
-    ],
-    gym_swim: [
-      { type: "自然体・日常", text: "仕事終わりにひと泳ぎしてきた🏊‍♀️ 終わったあとのポカポカ感クセになる！" },
-      { type: "ちょっと甘え", text: "ちゃんとジム続いてるの偉くない？✨ 帰宅したらしっかり保湿して休みます。" },
-      { type: "共感・本音", text: "冬に運動行く前は寒くて迷うけど、帰りの爽快感が最高なんだよね。" }
-    ],
-    cooking: [
-      { type: "自然体・日常", text: "今日はおうちで自炊デイ🍳 少しずつレパートリー増えてきて嬉しい！" },
-      { type: "相手空白・甘え", text: "エプロンつけて味見中。いつか誰かに手料理ふるまうのが密かな憧れ✨" },
-      { type: "共感・本音", text: "自炊って作るより片付けまで終えた瞬間の達成感すごいよね。次は何作ろうかな？" }
-    ],
-    salon_friend: [
-      { type: "自然体・日常", text: "美容室＆お出かけデー✨ 髪のツヤ復活して気分上がってる！" },
-      { type: "二択・質問", text: "試着室で本気で迷い中…！みんななら1枚目と2枚目どっち選ぶ？👗" },
-      { type: "共感・本音", text: "友達と写真撮り合ってたら途中で照れて笑っちゃった😂 自然なのがいちばん好きかも。" }
-    ]
-  };
-  currentCaptions = bank[currentStory] || bank.clinic_onoff;
-  document.getElementById("captionList").innerHTML = currentCaptions.map((c, idx) => `
-    <div class="cap-item">
-      <div class="cap-head">
-        <span>案${idx + 1}：${c.type}</span>
-        <button class="mini-btn" onclick="copyCaptionIdx(${idx})">コピー</button>
-      </div>
-      <div class="cap-body">${esc(c.text)}</div>
-    </div>
-  `).join("");
-}
-function copyCaptionIdx(idx) {
-  if (currentCaptions[idx]) copyText(currentCaptions[idx].text, `投稿文 案${idx + 1}をコピーしました！`);
-}
-
-/* =========================================================
-   お気に入り＆ベースプロンプト保存
-   ========================================================= */
-function getFavs() {
-  try { return JSON.parse(lsGet("reina_lite_favs", "[]")); } catch (e) { return []; }
-}
+function getFavs() { try { return JSON.parse(lsGet("reina_v3_favs", "[]")); } catch (e) { return []; } }
 function saveFavorite() {
   const list = getFavs();
   const d = new Date();
-  const stName = (STORIES.find(s => s.id === currentStory) || {}).name || "カスタム";
+  const p = placeById(selectedPlaceId);
   list.unshift({
     id: Date.now(),
-    title: `${visibilityMode==="private"?"🔒":""}${stName} (${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")})`,
+    title: `${visibilityMode === "private" ? "🔒" : ""}${p.short} (${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,"0")})`,
     prompt: document.getElementById("promptOutput").textContent
   });
-  lsSet("reina_lite_favs", JSON.stringify(list.slice(0, 20)));
+  lsSet("reina_v3_favs", JSON.stringify(list.slice(0, 20)));
   renderFavs();
   showToast("⭐ お気に入りに保存しました！");
 }
-function copyFavById(id) {
-  const item = getFavs().find(f => f.id === id);
-  if (item) copyText(item.prompt, "お気に入りプロンプトをコピーしました！");
+function copyFav(id) {
+  const f = getFavs().find(x => x.id === id);
+  if (f) copyText(f.prompt, "お気に入りプロンプトをコピーしました！");
 }
-function delFavById(id) {
-  lsSet("reina_lite_favs", JSON.stringify(getFavs().filter(f => f.id !== id)));
+function delFav(id) {
+  lsSet("reina_v3_favs", JSON.stringify(getFavs().filter(x => x.id !== id)));
   renderFavs();
   showToast("削除しました");
 }
@@ -1166,14 +957,15 @@ function renderFavs() {
   document.getElementById("favList").innerHTML = list.length ? list.map(f => `
     <div class="fav-row">
       <span>${esc(f.title)}</span>
-      <div style="display:flex;gap:5px;">
-        <button class="mini-btn" onclick="copyFavById(${f.id})">コピー</button>
-        <button class="mini-btn" style="background:#f2efeb;color:#888;" onclick="delFavById(${f.id})">削除</button>
+      <div style="display:flex; gap:5px;">
+        <button class="mini-btn" onclick="copyFav(${f.id})">コピー</button>
+        <button class="mini-btn" style="background:#f2efeb;color:#888;" onclick="delFav(${f.id})">削除</button>
       </div>
     </div>
-  `).join("") : `<div style="font-size:0.75rem;color:var(--sub);">当たり構成は「★ お気に入り保存」しておけます。</div>`;
+  `).join("") : `<div style="font-size:0.75rem; color:var(--sub);">当たりが出た構成は「★ お気に入り保存」しておけます。</div>`;
 }
-function saveBase() { lsSet("reina_lite_base_v21", document.getElementById("basePrompt").value); }
+
+function saveBase() { lsSet("reina_v3_base", document.getElementById("basePrompt").value); }
 function resetBasePrompt() {
   document.getElementById("basePrompt").value = DEFAULT_BASE_PROMPT;
   saveBase(); syncAll();
@@ -1190,24 +982,20 @@ function fillSelect(id, arr, isObj) {
    初期化
    ========================================================= */
 function init() {
-  document.getElementById("basePrompt").value = lsGet("reina_lite_base_v21", DEFAULT_BASE_PROMPT);
-  [1, 2].forEach(n => {
-    fillSelect(`time${n}`, ["朝","昼","夕方","夜"], false);
-    fillSelect(`place${n}`, PLACES.map(p => p.label), false);
-    fillSelect(`finish${n}`, FINISHES, true);
-    fillSelect(`bgLevel${n}`, BG_LEVELS, false);
-    fillSelect(`cam${n}`, CAMERAS, false);
-    fillSelect(`angle${n}`, ANGLES, false);
-    fillSelect(`gaze${n}`, GAZES, false);
-    fillSelect(`makeup${n}`, MAKEUPS, false);
-    fillSelect(`hair${n}`, HAIRS, false);
-    fillSelect(`prop${n}`, PROPS, false);
-  });
-  refreshShooterSelects();
-  renderStories();
+  document.getElementById("basePrompt").value = lsGet("reina_v3_base", DEFAULT_BASE_PROMPT);
+  fillSelect("fittingType", FITTING_ROOMS, true);
+  fillSelect("bgAmount", BG_AMOUNTS, false);
+  fillSelect("hairSel", HAIRS, false);
+  fillSelect("makeupSel", MAKEUPS, false);
+
+  renderChips();
+  renderPlaces();
+  renderSeqGrid();
+  updatePlaceSubUI();
+  autoMakeupByContext();
+  rollExpressionsOnly(true);
   renderFavs();
-  onLayoutChange();
-  runStory();
+  syncAll();
 }
 
 init();
