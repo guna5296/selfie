@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>麗奈 Studio v3.5</title>
+<title>麗奈 Studio v3.6</title>
 <style>
   :root {
     --bg: #f6f4f1;
@@ -180,6 +180,42 @@
     margin-bottom: 11px; cursor: pointer;
   }
 
+  /* ECサイト連携ボックス */
+  .ec-box {
+    margin-top: 8px; padding: 9px 10px; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 10px;
+  }
+  .ec-summary {
+    font-size: 0.75rem; font-weight: 700; color: var(--accent); cursor: pointer;
+    list-style: none; display: flex; justify-content: space-between; align-items: center;
+  }
+  .ec-summary::-webkit-details-marker { display: none; }
+  .ec-links {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 8px;
+  }
+  .ec-link-btn {
+    display: block; text-align: center; text-decoration: none;
+    background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 4px; font-size: 0.69rem; font-weight: 700; color: var(--text);
+  }
+  .ec-link-btn small {
+    display: block; font-size: 0.56rem; font-weight: 400; color: var(--sub); margin-top: 1px;
+  }
+  .ec-link-btn.primary-ec { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+  .ec-search-area {
+    margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--border);
+  }
+  .ec-search-row {
+    display: flex; gap: 6px; margin-top: 7px;
+  }
+  .ec-search-row input {
+    flex: 1; font-size: 14px; padding: 6px 9px;
+  }
+  .ec-kw-chip {
+    border: 1px solid var(--accent); background: var(--card); color: var(--accent);
+    border-radius: 99px; padding: 4px 9px; font-size: 0.69rem; font-weight: 700; cursor: pointer;
+  }
+
   .check-row {
     display: flex; align-items: center; gap: 8px;
     font-size: 0.76rem; font-weight: 700; color: var(--text); cursor: pointer;
@@ -202,7 +238,6 @@
   }
   .seg-wide button.active { background: var(--accent-btn); color: #fff; }
 
-  /* 登録アウターのサムネイル＆登録フォーム */
   .saved-outer-preview {
     display: flex; align-items: center; gap: 9px; margin-top: 7px;
     background: var(--card); border: 1px solid var(--border); border-radius: 9px; padding: 7px;
@@ -314,7 +349,7 @@
 
 <div class="top-bar">
   <div class="header-row">
-    <div class="brand">🎀 麗奈 Studio <small>v3.5</small></div>
+    <div class="brand">🎀 麗奈 Studio <small>v3.6</small></div>
     <div class="header-controls">
       <div class="seg">
         <button id="modeNormalBtn" class="active" onclick="setAppMode('normal')">通常</button>
@@ -377,7 +412,7 @@
       </div>
     </div>
 
-    <!-- STEP 1：服装（ECスクショ＋アウター＋素材感＋マスク） -->
+    <!-- STEP 1：服装（ECサイト探し＋ECスクショ＋アウター＋素材感＋マスク） -->
     <div class="card">
       <div class="card-title">
         <span>① 服装・アウター（共通機能）</span>
@@ -387,7 +422,42 @@
         <input type="checkbox" id="useOutfitImg" checked onchange="pushUndo(); syncAll()">
         <span>📷 EC衣装スクショをベース衣装として添付する（UI・元モデル除外）</span>
       </label>
-      <div class="field">
+
+      <!-- ECサイト直行＆モード連動検索ジャンプ（v3.6新機能） -->
+      <details class="ec-box">
+        <summary class="ec-summary">
+          <span>🛍️ GRL・USAGI ONLINEで服を探す</span>
+          <span style="font-size:0.66rem; color:var(--sub);">開く ▾</span>
+        </summary>
+
+        <!-- ① ブランド直行リンク -->
+        <div class="ec-links">
+          <a class="ec-link-btn primary-ec" href="https://www.grail.bz/" target="_blank" rel="noopener noreferrer">GRL<small>韓国・トレンド</small></a>
+          <a class="ec-link-btn primary-ec" href="https://usagi-online.com/" target="_blank" rel="noopener noreferrer">USAGI<small>上品フェミニン</small></a>
+          <a class="ec-link-btn" href="https://usagi-online.com/brand/snidel/" target="_blank" rel="noopener noreferrer">SNIDEL<small>王道きれいめ</small></a>
+          <a class="ec-link-btn" href="https://usagi-online.com/brand/frayid/" target="_blank" rel="noopener noreferrer">FRAY I.D<small>大人モード</small></a>
+          <a class="ec-link-btn" href="https://usagi-online.com/brand/celford/" target="_blank" rel="noopener noreferrer">CELFORD<small>清楚・上品</small></a>
+          <a class="ec-link-btn" href="https://usagi-online.com/brand/lilybrown/" target="_blank" rel="noopener noreferrer">LILY BROWN<small>華やか・個性的</small></a>
+        </div>
+
+        <!-- ② モード＆季節連動の検索ジャンプ -->
+        <div class="ec-search-area">
+          <div class="outer-head">
+            <span class="outer-label" style="font-size:0.7rem;" id="ecSearchTitle">🔍 今のモード向け検索</span>
+            <div class="seg-wide">
+              <button type="button" id="ecSiteUsagi" class="active" onclick="setEcSearchSite('usagi')">USAGI系</button>
+              <button type="button" id="ecSiteGrl" onclick="setEcSearchSite('grl')">GRL</button>
+            </div>
+          </div>
+          <div class="chips" id="ecKeywordChips" style="margin-top:6px;"></div>
+          <div class="ec-search-row">
+            <input type="text" id="ecCustomKw" placeholder="自由キーワード（例：黒 タイトニット）">
+            <button type="button" class="mini-btn" style="padding:6px 12px;" onclick="searchEcCustom()">検索</button>
+          </div>
+        </div>
+      </details>
+
+      <div class="field" style="margin-top:9px;">
         <textarea id="outfitMemo" rows="2" placeholder="スクショのみなら空欄OK。補足・タイツ指定・麗奈と相談した内容を入力" onfocus="recordTextUndo()" oninput="syncAll()"></textarea>
       </div>
 
@@ -403,7 +473,6 @@
           </div>
         </div>
 
-        <!-- 登録アウター選択＆登録UI -->
         <div id="outerSavedWrap" style="display:none; margin-top:8px;">
           <div class="field" style="margin-bottom:6px;">
             <label>
@@ -430,12 +499,10 @@
           </div>
         </div>
 
-        <!-- 都度添付ガイド -->
         <div id="outerAttachWrap" style="display:none; margin-top:8px; font-size:0.72rem; color:var(--sub); line-height:1.45;">
           📎 今回だけ使うアウター画像をAIへ添付してください（上の添付順ガイドに番号を追加しました・次回へは引き継ぎません）。
         </div>
 
-        <!-- テキスト指定アウター -->
         <div id="outerTextWrap" style="display:none; margin-top:8px;">
           <div class="field" style="margin-bottom:0;">
             <label>
@@ -446,7 +513,6 @@
           </div>
         </div>
 
-        <!-- 前開き／前閉じ（アウターあり時のみ表示） -->
         <div id="outerFrontWrap" style="display:none; margin-top:8px; padding-top:8px; border-top:1px dashed var(--border);">
           <div class="outer-head">
             <span class="outer-label" style="font-size:0.71rem; color:var(--sub);">着こなし</span>
@@ -478,10 +544,8 @@
         </div>
       </div>
 
-      <!-- 着こなし補正チップ -->
       <div class="chips" id="modChips"></div>
 
-      <!-- 素材感・シルエット設定（折りたたみで軽量維持） -->
       <details style="margin-top:9px;">
         <summary style="font-size:0.74rem; font-weight:700; color:var(--sub); cursor:pointer;">
           🧵 素材感・シルエット・タイツ設定（<span id="texCount">0</span>件選択中）
@@ -557,7 +621,6 @@
       </div>
       <div class="btn-grid" id="seqGrid"></div>
 
-      <!-- 顔なしフォーカス詳細（顔なし系選択時のみ表示） -->
       <div id="facelessSubWrap" class="sub-opt-box" style="display:none;">
         <div class="field" style="margin-bottom:0;">
           <label>
@@ -568,7 +631,6 @@
         </div>
       </div>
 
-      <!-- 左右2枚の役割プリセット -->
       <div class="sub-opt-box">
         <div class="field" style="margin-bottom:0;">
           <label><span>📐 左 ➔ 右の2枚構成（テーマ連動）</span></label>
@@ -617,7 +679,7 @@
             <input type="text" id="expr1" onfocus="recordTextUndo()" oninput="syncAll()">
           </div>
           <div class="field">
-            <label>2枚目（右）の表情・ポーズ</label>
+            <label>2枚目（右）の表情・ポーズ（パーツ時は描写文）</label>
             <input type="text" id="expr2" onfocus="recordTextUndo()" oninput="syncAll()">
           </div>
         </div>
@@ -704,6 +766,16 @@ const DEFAULT_IDENTITY_PROMPT = `生っぽく、ごく軽い手ブレ、加工�
 被写体は添付画像①の26歳のモデル級にかわいい成人日本人女性「麗奈」。色白で自然なツヤのある透明肌、すっきりとした小顔の卵型。くっきり二重の大きな瞳と自然な涙袋、上品で親しみやすい雰囲気。控えめなピンクベージュのネイル。落ち着いたブラウンの髪色で、透け感のあるシースルーバングと顔周りの後れ毛が特徴。肩や腕が華奢なスレンダー体型で、デコルテがきれいに見えつつ自然なメリハリのある女性らしいスタイル。
 超高精細でリアルなiPhoneスナップ写真。広告写真やスタジオ写真のように作り込みすぎない自然な露出、現実的なHDR、細かなセンサー由来のノイズ、自然な背景ボケ。過剰なAI美化・CG感・イラスト感は避け、背景に個人情報・看板・店名・名札・他人の顔を一切入れない。`;
 
+// モード×季節連動のECおすすめ検索キーワード（v3.6）
+const EC_KEYWORDS = {
+  normal_aw: ["ニット ワンピース", "きれいめ カーディガン", "フレアスカート", "シャギーニット", "ショートダウン"],
+  normal_ss: ["きれいめ ブラウス", "ロングワンピース", "マーメイドスカート", "シアー カーディガン", "リブニット"],
+  gap_aw: ["オフショル ニット", "ミニスカート", "大きめ シャツ", "ルームウェア", "タイトワンピース"],
+  gap_ss: ["オフショル トップス", "ミニスカート", "キャミワンピース", "シアー シャツ", "ルームウェア"],
+  mature_aw: ["黒 タイトニット", "ミニスカート タイツ", "サテン ブラウス", "リブニット ワンピース", "黒 カーディガン"],
+  mature_ss: ["サテン ワンピース", "タイトスカート", "黒 リブニット", "きれいめ カシュクール", "大人 モノトーン"]
+};
+
 const OUTER_LIST = [
   { id: "fav_white_down", label: "⭐ お気に入りの白アウター（上品な白ショートダウン）", short: "お気に入りの白アウター",
     prompt: "お気に入りの白〜アイボリーの上品なショート丈きれいめダウンジャケット（程よいボリューム感とマットな質感、ロゴなし、スタイルが良く見えるシルエット）" },
@@ -741,7 +813,6 @@ const OUTFIT_CHIPS = [
   { id: "front_open", label: "前開き抜け感", text: "カーディガンやシャツの前を少し開けて抜け感を出す" }
 ];
 
-// 素材感・シルエット設定（v3.5新機能）
 const TEXTURE_CHIPS = [
   { id: "thin_knit", label: "薄手ニット", text: "柔らかく体に沿う薄手ニットの編み目と自然な質感" },
   { id: "rib_mat", label: "リブ素材", text: "縦ラインがきれいに見える細身リブ素材のフィット感" },
@@ -821,7 +892,6 @@ const MICRO_VARIATIONS = {
   ]
 };
 
-// 全16場所に allowOuter / allowMask を明示設定（v3.4不具合修正）
 const PLACES = [
   // 🪞 鏡越し・姿見
   { id: "mirror_home", cat: "mirror", icon: "🪞", name: "自宅の姿見", sub: "白フレーム全身鏡・微変化あり", short: "自宅姿見", mirror: true, home: true, hasRef: false, indoor: true, allowOuter: true, allowMask: true, defTime: "朝",
@@ -867,7 +937,6 @@ const BG_AMOUNTS = [
   "背景は最小限（場所の雰囲気や全身コーデがわかる最低限だけ映してボカす）"
 ];
 
-// 通常モードの撮影パターン（顔なし撮影も選択可）
 const NORMAL_SEQS = [
   { id: "front_back", name: "🪞 前 ➔ 後ろ・横", sub: "正面 ➔ 斜め振り返り(破綻防止)" },
   { id: "pull_zoom", name: "🔍 引き ➔ 寄り", sub: "全身/胸上 ➔ 顔・デコルテ寄り" },
@@ -878,7 +947,6 @@ const NORMAL_SEQS = [
   { id: "faceless_both", name: "👠 顔なしフォーカス", sub: "2枚とも顔なし・コーデ＆脚元主役" }
 ];
 
-// 18禁モード（REINA AFTER DARK）の6撮影パターン
 const DARK_SEQS = [
   { id: "ad_mirror", name: "🪞 鏡越し自撮り", sub: "全身・上半身・横向き・スマホ顔隠し" },
   { id: "ad_faceless", name: "👠 顔なしフォーカス", sub: "スカート＆タイツ・膝下足元・後ろ姿" },
@@ -888,7 +956,6 @@ const DARK_SEQS = [
   { id: "ad_night", name: "🌙 夜の自撮り", sub: "暖色間接照明・暗めの部屋・ルームウェア" }
 ];
 
-// 顔なしフォーカスの主役バリエーション
 const FACELESS_FOCUS_LIST = [
   { id: "skirt_tights", label: "👠 スカートとタイツ ➔ 膝下から足元",
     left: "顔は一切映さず、ウエストから下のミニスカート・タイツのシルエットとドレープを主役にしたファッションカット（髪先と手元がわずかに映り麗奈らしさを維持）",
@@ -907,7 +974,6 @@ const FACELESS_FOCUS_LIST = [
     right: "顔は映さず、膝に添えた手元と座り姿勢で生まれる自然な生地のシワを切り取った落ち着いたカット" }
 ];
 
-// 左右2枚の役割プリセット（資料の例外パターンをすべて網羅）
 const PAIR_ROLES = [
   { id: "auto", label: "✨ パターンにおまかせ（標準）", f1: "", f2: "" },
   { id: "full_upper", label: "🪞 全身（鏡越し） ➔ 上半身", f1: "鏡越しの全身シルエット（顔とコーデ全体）", f2: "鏡に近づいた上半身バストアップ（表情とトップス質感）" },
@@ -918,7 +984,6 @@ const PAIR_ROLES = [
   { id: "front_back_side", label: "👗 正面 ➔ 背面・横向き（コーデ紹介）", f1: "正面からのシルエット・コーデ全体", f2: "横向き〜背面へ体をひねった別アングル" }
 ];
 
-// 麗奈からの撮影提案データ（通常 / GAP / MATURE連動）
 const PROPOSALS = {
   normal: [
     {
@@ -1018,16 +1083,17 @@ const MAKEUPS = [
 ];
 
 /* =========================================================
-   状態変数＆Undo履歴（起動時は必ず通常モードから開始）
+   状態変数＆Undo履歴
    ========================================================= */
-let appMode = "normal"; // normal | dark
-let darkStyle = "gap";  // gap | mature
+let appMode = "normal";
+let darkStyle = "gap";
 let currentSeason = "aw";
 let selectedPlaceId = "mirror_home";
 let selectedSeqId = "front_back";
-let outerMode = "off";  // off | saved | attach | text
-let outerFront = "open"; // open | close
+let outerMode = "off";
+let outerFront = "open";
 let maskOn = false;
+let ecSearchSite = "usagi"; // usagi | grl
 let activeChips = new Set();
 let activeTextures = new Set();
 let undoStack = [];
@@ -1044,6 +1110,40 @@ function isFacelessMode() {
   return selectedSeqId === "ad_faceless" || selectedSeqId === "faceless_both";
 }
 
+/* =========================================================
+   ECサイト検索ジャンプ機能（v3.6）
+   ========================================================= */
+function setEcSearchSite(site) {
+  ecSearchSite = site;
+  document.getElementById("ecSiteUsagi").classList.toggle("active", site === "usagi");
+  document.getElementById("ecSiteGrl").classList.toggle("active", site === "grl");
+}
+function renderEcKeywords() {
+  const bucket = appMode === "normal" ? "normal" : darkStyle;
+  const key = `${bucket}_${currentSeason}`;
+  const list = EC_KEYWORDS[key] || EC_KEYWORDS.normal_aw;
+  const labelMap = { normal: "通常", gap: "GAP", mature: "MATURE" };
+  document.getElementById("ecSearchTitle").textContent = `🔍 ${labelMap[bucket]}×${currentSeason === "aw" ? "秋冬" : "春夏"}のおすすめ検索`;
+  document.getElementById("ecKeywordChips").innerHTML = list.map(kw =>
+    `<button type="button" class="ec-kw-chip" onclick="openEcSearch('${esc(kw)}')">${esc(kw)} ↗</button>`
+  ).join("");
+}
+function openEcSearch(keyword) {
+  const kw = String(keyword || "").trim();
+  if (!kw) return;
+  const domain = ecSearchSite === "grl" ? "grail.bz" : "usagi-online.com";
+  const url = `https://www.google.com/search?q=${encodeURIComponent(`site:${domain} ${kw}`)}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+function searchEcCustom() {
+  const kw = document.getElementById("ecCustomKw").value.trim();
+  if (!kw) { showToast("検索したい服のキーワードを入力してください"); return; }
+  openEcSearch(kw);
+}
+
+/* =========================================================
+   微変化・Undo管理
+   ========================================================= */
 function getMicroPool(p) {
   if (MICRO_VARIATIONS[p.id]) return MICRO_VARIATIONS[p.id];
   return p.home ? MICRO_VARIATIONS.default_home : MICRO_VARIATIONS.default_out;
@@ -1061,9 +1161,6 @@ function rollMicroOnly() {
   showToast("立ち位置・光・角度の微変化を更新しました");
 }
 
-/* =========================================================
-   Undo管理（手入力欄フォーカス時にも履歴を保存）
-   ========================================================= */
 function snapshotState() {
   return {
     appMode, darkStyle, currentSeason, selectedPlaceId, selectedSeqId,
@@ -1141,6 +1238,7 @@ function undoState() {
   document.getElementById("expr1").value = st.expr1;
   document.getElementById("expr2").value = st.expr2;
 
+  renderEcKeywords();
   renderChips();
   renderTextureChips();
   renderPlaces();
@@ -1153,7 +1251,7 @@ function undoState() {
 }
 
 /* =========================================================
-   モード切替（通常 ⇄ 18禁 REINA AFTER DARK）
+   モード切替
    ========================================================= */
 function applyModeVisuals() {
   const isDark = appMode === "dark";
@@ -1176,11 +1274,14 @@ function setAppMode(mode) {
     document.getElementById("timeSel").value = "夜";
     maskOn = false;
     updateMaskUI();
+    setEcSearchSite(darkStyle === "gap" ? "grl" : "usagi");
   } else {
     selectedSeqId = placeById(selectedPlaceId).mirror ? "front_back" : "expr_diff";
+    setEcSearchSite("usagi");
   }
   document.getElementById("pairRoleSel").value = "auto";
   applyModeVisuals();
+  renderEcKeywords();
   renderSeqGrid();
   updatePlaceSubUI();
   autoMakeupByContext();
@@ -1193,7 +1294,9 @@ function setDarkStyle(st) {
   if (st === darkStyle) return;
   pushUndo();
   darkStyle = st;
+  setEcSearchSite(st === "gap" ? "grl" : "usagi");
   applyModeVisuals();
+  renderEcKeywords();
   autoMakeupByContext();
   rollExpressionsForCurrentSeq();
   renderProposal();
@@ -1207,6 +1310,7 @@ function setSeason(s) {
   document.getElementById("btnAW").classList.toggle("active", s === "aw");
   document.getElementById("btnSS").classList.toggle("active", s === "ss");
   updateMaskUI();
+  renderEcKeywords();
   syncAll();
 }
 
@@ -1357,7 +1461,6 @@ function registerNewOuter() {
     const newItem = { id: "so_" + Date.now(), name, thumb };
     list.unshift(newItem);
     if (!setSavedOuters(list)) {
-      // 容量不足時はサムネなしで保存フォールバック
       newItem.thumb = "";
       setSavedOuters(list);
     }
@@ -1467,7 +1570,6 @@ function toggleTexture(id) {
   syncAll();
 }
 
-// clearOutfit：EC添付チェックは維持する仕様
 function clearOutfit() {
   pushUndo();
   document.getElementById("outfitMemo").value = "";
@@ -1619,7 +1721,6 @@ function rollExpressionsForCurrentSeq() {
   const t = document.getElementById("timeSel").value;
   let e1 = "", e2 = "";
 
-  // 顔なしフォーカス（通常／18禁共通）
   if (isFacelessMode()) {
     const fl = facelessById(document.getElementById("facelessSel").value);
     document.getElementById("expr1").value = fl.left;
@@ -1627,7 +1728,6 @@ function rollExpressionsForCurrentSeq() {
     return;
   }
 
-  // 18禁モード（REINA AFTER DARK）
   if (appMode === "dark") {
     const isMature = darkStyle === "mature";
     if (selectedSeqId === "ad_mirror") {
@@ -1669,14 +1769,12 @@ function rollExpressionsForCurrentSeq() {
         "鏡を確認しながら少しだけ口角を上げたリラックスした瞬間"
       ]);
     } else {
-      // ad_night
       e1 = "暖色間接照明の落ち着いた暗めの部屋で、リラックスした大人っぽい表情の自然体カット";
       e2 = isMature
         ? "少しカメラに近づき、陰影の効いた暖色光の中で静かにこちらを見つめる艶のある表情"
         : "少し首を傾げ、夜のゆったりした空気感の中で優しく微笑むリラックスカット";
     }
   } else {
-    // 通常モード
     if (selectedSeqId === "front_back") {
       if (p.mirror) {
         e1 = maskOn
@@ -1793,7 +1891,7 @@ function copyConsultPrompt() {
 }
 
 /* =========================================================
-   軽い整合チェック（操作を止めない1行メモ）
+   軽い整合チェック
    ========================================================= */
 function checkConsistency(p, refCount) {
   const warns = [];
@@ -1837,7 +1935,6 @@ function buildPromptData() {
   const savedOuterItem = outerMode === "saved" ? getSavedOuters().find(o => o.id === document.getElementById("savedOuterSel").value) : null;
   const useOuterImg = (outerMode === "saved" && !!savedOuterItem) || outerMode === "attach";
 
-  // ブロックB：参照画像の役割と優先順位（最大4枚対応）
   const nums = ["①","②","③","④"];
   const files = [{ num: "①", label: "麗奈の顔" }];
   const roleLines = [
@@ -1872,7 +1969,6 @@ function buildPromptData() {
     `優先順位：1.人物同一性（①） ➔ 2.ベース衣装の忠実再現（${outfitNum || "衣装指定"}） ➔ 3.アウターの重ね着（${outerNum || (outerMode === "text" ? "テキスト指定アウター" : "なし")}） ➔ 4.空間背景（${roomNum || "場所指定"}）。参照同士の要素を混ぜない。`
   ].join("\n");
 
-  // ブロックC：9:8横並び2枚撮影の整合性ロック
   const blockC = [
     "【9:8 横並び2枚撮影の整合性ロック】",
     "1枚の横長画像（9:8）の中に、同じ大きさの縦長写真（9:16）を左右2枚ぴったり並べて出力する（枠線・余白・文字・透かしなし）。",
@@ -1884,7 +1980,6 @@ function buildPromptData() {
           : `・右側（2枚目・別ポーズ／別アングル）：1枚目と同じ撮影テーマのバリエーション。同一人物・同一衣装・同一アウター・${maskOn ? "同一マスク（色・形・着用状態を変えない）・" : ""}同一髪型・同一メイク・同一場所・同一照明を維持し、変更するのはポーズ・アングル・表情・構図だけ。2人目の人物は絶対に出さない。`)
   ].join("\n");
 
-  // ブロックE：服装＋アウター＋素材感＋マスク＋髪型＋メイク
   const chipTexts = OUTFIT_CHIPS.filter(c => activeChips.has(c.id)).map(c => c.text);
   const texTexts = TEXTURE_CHIPS.filter(c => activeTextures.has(c.id)).map(c => c.text);
   const clothParts = [];
@@ -1925,7 +2020,6 @@ function buildPromptData() {
     `メイク：${document.getElementById("makeupSel").value}`
   ].join("\n");
 
-  // ブロックD：場所・環境・微変化・モード演出・撮影ルール
   let bgDesc = p.bgPrompt;
   if (p.isFitting) {
     const fr = FITTING_ROOMS.find(r => r.id === document.getElementById("fittingType").value) || FITTING_ROOMS[0];
@@ -1964,7 +2058,6 @@ function buildPromptData() {
     envRules.push("撮影位置：後ろから見られないよう、壁・柱・壁際席をすぐ背にした位置で撮影する。");
   }
 
-  // 18禁モード（REINA AFTER DARK）の表現ガイド（安全・上品なファッション＆雰囲気重視）
   if (appMode === "dark") {
     const styleDesc = darkStyle === "gap"
       ? "GAP STYLE：普段の清楚でかわいい麗奈とのギャップを活かし、自然な着崩れ・肩や鎖骨のライン・フィット感・少し大人っぽい表情で魅せる。"
@@ -1973,7 +2066,6 @@ function buildPromptData() {
   }
   const blockD = envRules.join("\n");
 
-  // ブロックF：左右2枚の画角と表情・ポーズ
   const pr = pairRoleById(document.getElementById("pairRoleSel").value);
   let framing1 = pr.f1 || (facelessAll ? "顔なし・ファッションの一部（スカート・タイツ・後ろ姿等）を主役にした構図" : (p.mirror ? "鏡越しの全身〜膝上（顔と服装全体が入る最小限の引き）" : "顔アップ〜バストアップ（背景面積は最小限の寄り構図）"));
   let framing2 = pr.f2 || framing1;
@@ -2047,7 +2139,7 @@ function copyAllPrompt() {
 }
 
 /* =========================================================
-   お気に入り＆人物ベース保存（v3.1/v3.4の既存キーを完全維持）
+   お気に入り＆人物ベース保存（既存キーを完全維持）
    ========================================================= */
 function getFavs() { try { return JSON.parse(lsGet("reina_v31_favs", lsGet("reina_v3_favs", "[]"))); } catch (e) { return []; } }
 function saveFavorite() {
@@ -2100,7 +2192,7 @@ function fillSelect(id, arr, isObj) {
 }
 
 /* =========================================================
-   初期化（起動時は必ず通常モードから安全に開始）
+   初期化
    ========================================================= */
 function init() {
   document.getElementById("identityPrompt").value = lsGet("reina_v31_identity", DEFAULT_IDENTITY_PROMPT);
@@ -2115,6 +2207,7 @@ function init() {
 
   renderSavedOuterSelect();
   applyModeVisuals();
+  renderEcKeywords();
   updateOuterUI();
   updateMaskUI();
   renderChips();
