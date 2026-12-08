@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>麗奈 Studio v3.6</title>
+<title>麗奈 Studio v3.6+ クローゼット</title>
 <style>
   :root {
     --bg: #f6f4f1;
@@ -74,7 +74,7 @@
   }
   .brand { font-size: 0.94rem; font-weight: 800; color: var(--text); }
   body.dark-mode .brand { color: var(--accent); }
-  .brand small { font-size: 0.66rem; color: var(--sub); font-weight: 600; }
+  .brand small { font-size: 0.64rem; color: var(--sub); font-weight: 600; }
   .header-controls { display: flex; gap: 5px; }
   .seg { display: flex; background: var(--seg-bg); border-radius: 99px; padding: 2px; border: 1px solid var(--border); }
   .seg button {
@@ -84,10 +84,10 @@
   .seg button.active { background: var(--card); color: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
   .seg button.dark-on { background: #A94F75; color: #fff; }
 
-  .tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 0 8px; }
+  .tabs { display: grid; grid-template-columns: 1fr 1.1fr 1fr; padding: 0 8px; }
   .tab-btn {
     border: none; background: none; padding: 10px 4px;
-    font-size: 0.8rem; font-weight: 700; color: var(--sub);
+    font-size: 0.78rem; font-weight: 700; color: var(--sub);
     border-bottom: 2.5px solid transparent; cursor: pointer;
   }
   .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
@@ -159,9 +159,7 @@
     display: flex; justify-content: space-between; align-items: center;
     font-size: 0.76rem; font-weight: 800; color: var(--accent); margin-bottom: 5px;
   }
-  .proposal-talk {
-    font-size: 0.77rem; line-height: 1.5; color: var(--text); margin-bottom: 7px;
-  }
+  .proposal-talk { font-size: 0.77rem; line-height: 1.5; color: var(--text); margin-bottom: 7px; }
   .proposal-meta {
     font-size: 0.69rem; color: var(--sub); margin-bottom: 8px;
     background: var(--surface); padding: 6px 8px; border-radius: 8px;
@@ -180,6 +178,21 @@
     margin-bottom: 11px; cursor: pointer;
   }
 
+  /* クローゼットコーデ適用中バナー（作成タブ内） */
+  .active-coord-box {
+    display: none; margin-bottom: 9px; padding: 10px;
+    background: var(--accent-soft); border: 1.5px solid var(--accent);
+    border-radius: 11px;
+  }
+  .active-coord-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.76rem; font-weight: 800; color: var(--accent); margin-bottom: 6px;
+  }
+  .active-coord-list {
+    font-size: 0.72rem; line-height: 1.5; color: var(--text);
+    background: var(--card); border-radius: 8px; padding: 7px 9px;
+  }
+
   /* ECサイト連携ボックス */
   .ec-box {
     margin-top: 8px; padding: 9px 10px; background: var(--surface);
@@ -190,27 +203,17 @@
     list-style: none; display: flex; justify-content: space-between; align-items: center;
   }
   .ec-summary::-webkit-details-marker { display: none; }
-  .ec-links {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 8px;
-  }
+  .ec-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 8px; }
   .ec-link-btn {
     display: block; text-align: center; text-decoration: none;
     background: var(--card); border: 1px solid var(--border); border-radius: 8px;
     padding: 7px 4px; font-size: 0.69rem; font-weight: 700; color: var(--text);
   }
-  .ec-link-btn small {
-    display: block; font-size: 0.56rem; font-weight: 400; color: var(--sub); margin-top: 1px;
-  }
+  .ec-link-btn small { display: block; font-size: 0.56rem; font-weight: 400; color: var(--sub); margin-top: 1px; }
   .ec-link-btn.primary-ec { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-  .ec-search-area {
-    margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--border);
-  }
-  .ec-search-row {
-    display: flex; gap: 6px; margin-top: 7px;
-  }
-  .ec-search-row input {
-    flex: 1; font-size: 14px; padding: 6px 9px;
-  }
+  .ec-search-area { margin-top: 9px; padding-top: 8px; border-top: 1px dashed var(--border); }
+  .ec-search-row { display: flex; gap: 6px; margin-top: 7px; }
+  .ec-search-row input { flex: 1; font-size: 14px; padding: 6px 9px; }
   .ec-kw-chip {
     border: 1px solid var(--accent); background: var(--card); color: var(--accent);
     border-radius: 99px; padding: 4px 9px; font-size: 0.69rem; font-weight: 700; cursor: pointer;
@@ -227,9 +230,7 @@
     margin-top: 8px; padding: 9px 10px; background: var(--surface);
     border: 1px solid var(--border); border-radius: 10px;
   }
-  .outer-head {
-    display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
-  }
+  .outer-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
   .outer-label { font-size: 0.73rem; font-weight: 700; color: var(--text); }
   .seg-wide { display: flex; background: var(--seg-bg); border-radius: 9px; padding: 2px; border: 1px solid var(--border); }
   .seg-wide button {
@@ -280,7 +281,7 @@
     display: flex; justify-content: space-between; align-items: center;
     font-size: 0.72rem; font-weight: 700; color: var(--sub); margin-bottom: 4px;
   }
-  select, input[type="text"], textarea {
+  select, input[type="text"], input[type="url"], input[type="number"], textarea {
     width: 100%; font-size: 16px; padding: 8px 10px;
     border: 1px solid var(--border); border-radius: 10px;
     background: var(--input-bg); color: var(--text);
@@ -322,6 +323,93 @@
   }
   .fav-row:last-child { border-bottom: none; }
 
+  /* ================= クローゼット・購入候補・着回しUI ================= */
+  .sub-nav {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    margin-bottom: 11px;
+  }
+  .sub-nav button {
+    border: 1px solid var(--border); background: var(--card); color: var(--sub);
+    border-radius: 11px; padding: 9px 4px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+  }
+  .sub-nav button.active {
+    background: var(--accent-btn); color: #fff; border-color: var(--accent-btn);
+  }
+  .sub-panel { display: none; }
+  .sub-panel.active { display: block; }
+
+  .item-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 9px; }
+  .item-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .item-thumb-wrap {
+    position: relative; width: 100%; aspect-ratio: 1 / 1; background: var(--seg-bg);
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .item-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .item-wear-badge {
+    position: absolute; bottom: 5px; right: 5px;
+    background: rgba(20,18,22,0.78); color: #fff; font-size: 0.6rem; font-weight: 700;
+    padding: 2px 6px; border-radius: 99px;
+  }
+  .item-top-badges {
+    position: absolute; top: 5px; left: 5px; display: flex; gap: 3px;
+  }
+  .item-mini-tag {
+    background: rgba(255,255,255,0.92); color: #2a2826; font-size: 0.6rem; font-weight: 800;
+    padding: 2px 6px; border-radius: 99px;
+  }
+  .item-body { padding: 8px; flex: 1; display: flex; flex-direction: column; gap: 3px; }
+  .item-name { font-size: 0.76rem; font-weight: 800; line-height: 1.3; }
+  .item-meta { font-size: 0.65rem; color: var(--sub); line-height: 1.35; }
+  .item-actions {
+    display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; padding-top: 6px;
+  }
+  .item-actions button {
+    flex: 1; min-width: 44%; border: 1px solid var(--border); background: var(--card);
+    color: var(--text); border-radius: 7px; padding: 5px 4px; font-size: 0.66rem; font-weight: 700; cursor: pointer;
+  }
+  .item-actions button.primary { background: var(--accent-btn); color: #fff; border-color: var(--accent-btn); }
+
+  .coord-slot {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; margin-bottom: 7px;
+  }
+  .coord-slot-thumb {
+    width: 44px; height: 44px; border-radius: 8px; background: var(--seg-bg);
+    overflow: hidden; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .coord-slot-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .coord-slot-body { flex: 1; min-width: 0; }
+  .coord-slot-label { font-size: 0.68rem; font-weight: 700; color: var(--sub); margin-bottom: 3px; }
+  .coord-slot select { font-size: 14px; padding: 6px 8px; }
+
+  /* 詳細・編集モーダル */
+  .modal-bg {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(15,12,18,0.72); backdrop-filter: blur(3px);
+    padding: 14px; overflow-y: auto;
+  }
+  .modal-bg.open { display: block; }
+  .modal-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 15px;
+    max-width: 520px; margin: 16px auto; padding: 14px;
+  }
+  .img-dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+  .img-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 6px; text-align: center;
+  }
+  .img-box small { display: block; font-size: 0.66rem; font-weight: 700; color: var(--sub); margin-bottom: 5px; }
+  .img-box img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 7px; }
+  .img-placeholder {
+    width: 100%; aspect-ratio: 3 / 4; border-radius: 7px; background: var(--seg-bg);
+    display: flex; align-items: center; justify-content: center; color: var(--sub); font-size: 0.7rem;
+  }
+
   .bottom-bar {
     position: fixed; bottom: 0; left: 0; right: 0;
     background: var(--topbar-bg); backdrop-filter: blur(8px);
@@ -339,7 +427,7 @@
     position: fixed; top: 68px; left: 50%; transform: translateX(-50%);
     background: rgba(28, 24, 30, 0.96); color: #fff; padding: 8px 18px;
     border-radius: 99px; font-size: 0.77rem; opacity: 0; pointer-events: none;
-    transition: opacity 0.2s; z-index: 120; max-width: 92vw; text-align: center;
+    transition: opacity 0.2s; z-index: 150; max-width: 92vw; text-align: center;
     border: 1px solid rgba(244, 182, 206, 0.35);
   }
   .toast.show { opacity: 1; }
@@ -349,7 +437,7 @@
 
 <div class="top-bar">
   <div class="header-row">
-    <div class="brand">🎀 麗奈 Studio <small>v3.6</small></div>
+    <div class="brand">🎀 麗奈 Studio <small>v3.6+</small></div>
     <div class="header-controls">
       <div class="seg">
         <button id="modeNormalBtn" class="active" onclick="setAppMode('normal')">通常</button>
@@ -363,12 +451,12 @@
   </div>
   <div class="tabs">
     <button class="tab-btn active" id="tab-create" onclick="openTab('create')">🎲 作成</button>
+    <button class="tab-btn" id="tab-closet" onclick="openTab('closet')">👗 クローゼット</button>
     <button class="tab-btn" id="tab-output" onclick="openTab('output')">📋 出力・設定</button>
   </div>
 </div>
 
 <div class="container">
-  <!-- 18禁モード専用バナー -->
   <div class="dark-banner">
     <div class="dark-banner-head">🌙 REINA AFTER DARK</div>
     <div class="dark-banner-sub">「いつもの麗奈と、少し違う麗奈。」— 大人っぽさ・ギャップ・シルエット・顔なし表現</div>
@@ -396,7 +484,7 @@
       💌 麗奈からの撮影提案を見る
     </button>
 
-    <!-- 18禁モード専用：撮影方向（GAP / MATURE） -->
+    <!-- 18禁モード専用：撮影方向 -->
     <div class="card" id="darkStyleCard" style="display:none;">
       <div class="card-title">
         <span>🌙 AFTER DARK 撮影方向</span>
@@ -412,25 +500,39 @@
       </div>
     </div>
 
-    <!-- STEP 1：服装（ECサイト探し＋ECスクショ＋アウター＋素材感＋マスク） -->
+    <!-- STEP 1：服装 -->
     <div class="card">
       <div class="card-title">
         <span>① 服装・アウター（共通機能）</span>
-        <button type="button" class="mini-btn" onclick="clearOutfit()">クリア</button>
+        <div style="display:flex; gap:5px;">
+          <button type="button" class="mini-btn" onclick="openTab('closet'); openClosetSub('coord');">👗 着回しから選ぶ</button>
+          <button type="button" class="mini-btn" onclick="clearOutfit()">クリア</button>
+        </div>
       </div>
+
+      <!-- クローゼットコーデ適用中表示 -->
+      <div class="active-coord-box" id="activeCoordBox">
+        <div class="active-coord-head">
+          <span>👗 クローゼットコーデ適用中（最優先）</span>
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="mini-btn" onclick="openTab('closet'); openClosetSub('coord');">変更</button>
+            <button type="button" class="mini-btn" onclick="clearClosetCoord()">解除</button>
+          </div>
+        </div>
+        <div class="active-coord-list" id="activeCoordList"></div>
+      </div>
+
       <label class="check-row">
         <input type="checkbox" id="useOutfitImg" checked onchange="pushUndo(); syncAll()">
         <span>📷 EC衣装スクショをベース衣装として添付する（UI・元モデル除外）</span>
       </label>
 
-      <!-- ECサイト直行＆モード連動検索ジャンプ（v3.6新機能） -->
+      <!-- ECサイト直行＆検索ジャンプ -->
       <details class="ec-box">
         <summary class="ec-summary">
           <span>🛍️ GRL・USAGI ONLINEで服を探す</span>
           <span style="font-size:0.66rem; color:var(--sub);">開く ▾</span>
         </summary>
-
-        <!-- ① ブランド直行リンク -->
         <div class="ec-links">
           <a class="ec-link-btn primary-ec" href="https://www.grail.bz/" target="_blank" rel="noopener noreferrer">GRL<small>韓国・トレンド</small></a>
           <a class="ec-link-btn primary-ec" href="https://usagi-online.com/" target="_blank" rel="noopener noreferrer">USAGI<small>上品フェミニン</small></a>
@@ -439,8 +541,6 @@
           <a class="ec-link-btn" href="https://usagi-online.com/brand/celford/" target="_blank" rel="noopener noreferrer">CELFORD<small>清楚・上品</small></a>
           <a class="ec-link-btn" href="https://usagi-online.com/brand/lilybrown/" target="_blank" rel="noopener noreferrer">LILY BROWN<small>華やか・個性的</small></a>
         </div>
-
-        <!-- ② モード＆季節連動の検索ジャンプ -->
         <div class="ec-search-area">
           <div class="outer-head">
             <span class="outer-label" style="font-size:0.7rem;" id="ecSearchTitle">🔍 今のモード向け検索</span>
@@ -461,7 +561,7 @@
         <textarea id="outfitMemo" rows="2" placeholder="スクショのみなら空欄OK。補足・タイツ指定・麗奈と相談した内容を入力" onfocus="recordTextUndo()" oninput="syncAll()"></textarea>
       </div>
 
-      <!-- アウター強化：OFF / 登録 / 都度添付 / テキスト ＋ 前開き/前閉じ -->
+      <!-- アウター強化：OFF / 登録 / 都度添付 / テキスト -->
       <div class="outer-box">
         <div class="outer-head">
           <span class="outer-label">🧥 アウター</span>
@@ -613,7 +713,7 @@
       </div>
     </div>
 
-    <!-- STEP 3：9:8 連続2枚撮影パターン＆左右の役割 -->
+    <!-- STEP 3：9:8 連続2枚撮影パターン -->
     <div class="card">
       <div class="card-title">
         <span>③ 2枚撮影パターン（9:8 横並び2枚）</span>
@@ -639,7 +739,7 @@
       </div>
     </div>
 
-    <!-- プレビュー ＋ 微変化・髪型・メイク・表情の調整 -->
+    <!-- プレビュー -->
     <div class="card">
       <div class="card-title">
         <span>✨ 2枚のプレビュー（左：メイン ／ 右：変化）</span>
@@ -687,7 +787,85 @@
     </div>
   </div>
 
-  <!-- ================= タブ2：出力・設定 ================= -->
+  <!-- ================= タブ2：クローゼット管理＆着回し ================= -->
+  <div id="view-closet" class="panel">
+    <div class="sub-nav">
+      <button type="button" id="subBtn-wishlist" onclick="openClosetSub('wishlist')">🛒 購入候補</button>
+      <button type="button" id="subBtn-closet" class="active" onclick="openClosetSub('closet')">👗 クローゼット</button>
+      <button type="button" id="subBtn-coord" onclick="openClosetSub('coord')">✨ 着回し作成</button>
+    </div>
+
+    <!-- サブ1：購入候補 -->
+    <div id="sub-wishlist" class="sub-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>🛒 購入候補リスト（まだ未所有・撮影対象外）</span>
+          <button type="button" class="mini-btn" onclick="openWishlistModal()">＋ 候補を追加</button>
+        </div>
+        <div class="ec-links" style="margin-top:0; margin-bottom:9px;">
+          <a class="ec-link-btn primary-ec" href="https://www.grail.bz/" target="_blank" rel="noopener noreferrer">GRL<small>探す ↗</small></a>
+          <a class="ec-link-btn primary-ec" href="https://usagi-online.com/" target="_blank" rel="noopener noreferrer">USAGI<small>探す ↗</small></a>
+          <a class="ec-link-btn" href="https://usagi-online.com/brand/snidel/" target="_blank" rel="noopener noreferrer">SNIDEL<small>探す ↗</small></a>
+        </div>
+        <div id="wishlistGrid" class="item-grid"></div>
+      </div>
+    </div>
+
+    <!-- サブ2：クローゼット（所有済みアイテムのみ） -->
+    <div id="sub-closet" class="sub-panel active">
+      <div class="card">
+        <div class="card-title">
+          <span>👗 麗奈のクローゼット（<span id="closetCount">0</span>着）</span>
+          <button type="button" class="mini-btn" onclick="openClosetModal()">＋ 服を登録</button>
+        </div>
+        <div class="chips" id="closetFilterChips" style="margin-top:0;"></div>
+        <div id="closetGrid" class="item-grid"></div>
+      </div>
+    </div>
+
+    <!-- サブ3：着回し・コーディネート作成 -->
+    <div id="sub-coord" class="sub-panel">
+      <div class="card">
+        <div class="card-title">
+          <span>✨ 手持ち服で着回しコーデ作成</span>
+          <button type="button" class="mini-btn" onclick="randomizeCoord()">🎲 ランダム組合せ</button>
+        </div>
+        <p style="font-size:0.7rem; color:var(--sub); margin-bottom:8px;">
+          所有済みの服だけを組み合わせます。季節・お気に入り／定番・直近7日間の履歴を考慮します。
+        </p>
+
+        <div id="coordSlotsWrap"></div>
+
+        <div class="field" style="margin-top:8px;">
+          <input type="text" id="coordSaveName" placeholder="保存するときのコーデ名（任意：例 休日カフェコーデ）">
+        </div>
+        <div class="proposal-actions">
+          <button type="button" class="prop-btn primary" onclick="applyCoordToShoot()">📸 このコーデを撮影に反映</button>
+          <button type="button" class="prop-btn" onclick="saveCurrentCoord()">★ コーデ保存</button>
+        </div>
+      </div>
+
+      <!-- お気に入り保存済みコーデ -->
+      <div class="card">
+        <div class="card-title">
+          <span>⭐ 保存済みコーディネート</span>
+          <span style="font-size:0.72rem; color:var(--sub);" id="savedCoordCount">0件</span>
+        </div>
+        <div id="savedCoordList"></div>
+      </div>
+
+      <!-- 直近7日間のコーディネート履歴 -->
+      <div class="card">
+        <div class="card-title">
+          <span>📅 直近7日間の着回し履歴</span>
+          <span style="font-size:0.72rem; color:var(--sub);" id="historyCount">0件</span>
+        </div>
+        <div id="coordHistoryList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= タブ3：出力・設定 ================= -->
   <div id="view-output" class="panel">
     <div class="mode-bar-out" id="modeBarOut"></div>
 
@@ -721,6 +899,136 @@
   </div>
 </div>
 
+<!-- ================= モーダル：購入候補 登録/編集 ================= -->
+<div class="modal-bg" id="wishlistModal">
+  <div class="modal-card">
+    <div class="card-title">
+      <span id="wlModalTitle">🛒 購入候補を追加</span>
+      <button type="button" class="mini-btn" onclick="closeModal('wishlistModal')">✕ 閉じる</button>
+    </div>
+    <input type="hidden" id="wlEditId">
+    <div class="field">
+      <label>服の名称（必須）</label>
+      <input type="text" id="wlName" placeholder="例：白のオフショルリブニット">
+    </div>
+    <div class="row-2">
+      <div class="field">
+        <label>ブランド名</label>
+        <input type="text" id="wlBrand" placeholder="例：SNIDEL / GRL">
+      </div>
+      <div class="field">
+        <label>カテゴリー</label>
+        <select id="wlCategory"></select>
+      </div>
+    </div>
+    <div class="row-2">
+      <div class="field">
+        <label>価格（任意）</label>
+        <input type="text" id="wlPrice" placeholder="例：¥4,980">
+      </div>
+      <div class="field">
+        <label>商品ページURL（任意）</label>
+        <input type="url" id="wlUrl" placeholder="https://...">
+      </div>
+    </div>
+    <div class="field">
+      <label>商品画像（服そのものの画像・軽量保存）</label>
+      <input type="file" id="wlImgFile" accept="image/*" style="font-size:13px;">
+    </div>
+    <div class="field">
+      <label>メモ（任意）</label>
+      <textarea id="wlMemo" rows="2" placeholder="サイズ感や気になるポイントなど"></textarea>
+    </div>
+    <div class="proposal-actions">
+      <button type="button" class="prop-btn primary" onclick="saveWishlistItem()">保存する</button>
+      <button type="button" class="prop-btn" onclick="closeModal('wishlistModal')">キャンセル</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= モーダル：クローゼット 登録/編集 ================= -->
+<div class="modal-bg" id="closetModal">
+  <div class="modal-card">
+    <div class="card-title">
+      <span id="clModalTitle">👗 クローゼットに登録</span>
+      <button type="button" class="mini-btn" onclick="closeModal('closetModal')">✕ 閉じる</button>
+    </div>
+    <input type="hidden" id="clEditId">
+    <input type="hidden" id="clFromWishlistId">
+    <div class="field">
+      <label>服の名称（必須）</label>
+      <input type="text" id="clName" placeholder="例：白のリブニット">
+    </div>
+    <div class="row-2">
+      <div class="field">
+        <label>ブランド</label>
+        <input type="text" id="clBrand" placeholder="例：SNIDEL / GRL">
+      </div>
+      <div class="field">
+        <label>カテゴリー</label>
+        <select id="clCategory"></select>
+      </div>
+    </div>
+    <div class="row-2">
+      <div class="field">
+        <label>色</label>
+        <select id="clColor"></select>
+      </div>
+      <div class="field">
+        <label>季節</label>
+        <select id="clSeason"></select>
+      </div>
+    </div>
+    <div class="row-2">
+      <div class="field">
+        <label>購入価格（任意）</label>
+        <input type="text" id="clPrice" placeholder="例：¥8,900">
+      </div>
+      <div class="field">
+        <label>商品URL（任意）</label>
+        <input type="url" id="clUrl" placeholder="https://...">
+      </div>
+    </div>
+    <div class="field">
+      <label>A：服そのものの商品画像（デザイン・色・素材感の確認用）</label>
+      <input type="file" id="clProdImgFile" accept="image/*" style="font-size:13px;">
+    </div>
+    <div class="field">
+      <label>B：麗奈の着用参考画像（任意・着丈・袖丈・シルエット確認用）</label>
+      <input type="file" id="clWearImgFile" accept="image/*" style="font-size:13px;">
+    </div>
+    <div class="row-2" style="margin-bottom:8px;">
+      <label class="check-row" style="margin-bottom:0;">
+        <input type="checkbox" id="clFav"><span>⭐ お気に入り</span>
+      </label>
+      <label class="check-row" style="margin-bottom:0;">
+        <input type="checkbox" id="clStaple"><span>📌 定番アイテム</span>
+      </label>
+    </div>
+    <div class="field">
+      <label>メモ（素材・丈感・着こなしメモなど任意）</label>
+      <textarea id="clMemo" rows="2" placeholder="例：鎖骨がきれいに出る薄手リブ、黒ミニと相性◎"></textarea>
+    </div>
+    <div class="proposal-actions">
+      <button type="button" class="prop-btn primary" onclick="saveClosetItem()">保存する</button>
+      <button type="button" class="prop-btn" onclick="closeModal('closetModal')">キャンセル</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= モーダル：クローゼット詳細表示 ================= -->
+<div class="modal-bg" id="detailModal">
+  <div class="modal-card">
+    <div class="card-title">
+      <span id="dtTitle">アイテム詳細</span>
+      <button type="button" class="mini-btn" onclick="closeModal('detailModal')">✕ 閉じる</button>
+    </div>
+    <div class="img-dual-grid" id="dtImages"></div>
+    <div id="dtMeta" style="font-size:0.76rem; line-height:1.6; margin-bottom:10px;"></div>
+    <div class="proposal-actions" id="dtActions"></div>
+  </div>
+</div>
+
 <!-- 下部固定バー -->
 <div class="bottom-bar">
   <button class="action-btn btn-undo" id="btnUndo" onclick="undoState()" disabled>↩️ 戻す</button>
@@ -732,7 +1040,7 @@
 
 <script>
 /* =========================================================
-   安全なストレージ＆コピー（iOS Safari対応）
+   安全なストレージ＆IndexedDB（画像大容量保存）＆コピー
    ========================================================= */
 function lsGet(k, fb) { try { const v = localStorage.getItem(k); return v !== null ? v : fb; } catch (e) { return fb; } }
 function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
@@ -759,14 +1067,119 @@ function showToast(m) {
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const esc = s => String(s || "").replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 
+/* IndexedDB 画像ストア（既存localStorageを圧迫しない） */
+const IMG_CACHE = {};
+let imgDbPromise = null;
+function openImgDb() {
+  if (imgDbPromise) return imgDbPromise;
+  imgDbPromise = new Promise(resolve => {
+    if (!window.indexedDB) { resolve(null); return; }
+    try {
+      const req = indexedDB.open("reina_studio_images_db", 1);
+      req.onupgradeneeded = e => {
+        const db = e.target.result;
+        if (!db.objectStoreNames.contains("images")) db.createObjectStore("images");
+      };
+      req.onsuccess = e => resolve(e.target.result);
+      req.onerror = () => resolve(null);
+    } catch (e) { resolve(null); }
+  });
+  return imgDbPromise;
+}
+async function saveImageByKey(key, dataUrl) {
+  if (!key || !dataUrl) return;
+  IMG_CACHE[key] = dataUrl;
+  const db = await openImgDb();
+  if (!db) { lsSet("imgfb_" + key, dataUrl); return; }
+  return new Promise(resolve => {
+    try {
+      const tx = db.transaction("images", "readwrite");
+      tx.objectStore("images").put(dataUrl, key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    } catch (e) { resolve(false); }
+  });
+}
+async function deleteImageByKey(key) {
+  if (!key) return;
+  delete IMG_CACHE[key];
+  const db = await openImgDb();
+  if (!db) { try { localStorage.removeItem("imgfb_" + key); } catch (e) {} return; }
+  return new Promise(resolve => {
+    try {
+      const tx = db.transaction("images", "readwrite");
+      tx.objectStore("images").delete(key);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => resolve(false);
+    } catch (e) { resolve(false); }
+  });
+}
+async function preloadAllImages() {
+  const db = await openImgDb();
+  if (!db) return;
+  return new Promise(resolve => {
+    try {
+      const tx = db.transaction("images", "readonly");
+      const store = tx.objectStore("images");
+      const req = store.openCursor();
+      req.onsuccess = e => {
+        const cur = e.target.result;
+        if (cur) {
+          IMG_CACHE[cur.key] = cur.value;
+          cur.continue();
+        } else resolve();
+      };
+      req.onerror = () => resolve();
+    } catch (e) { resolve(); }
+  });
+}
+function getCachedImg(key) {
+  if (!key) return "";
+  return IMG_CACHE[key] || lsGet("imgfb_" + key, "") || "";
+}
+
+function compressImageToDataURL(file, cb, maxW = 420, quality = 0.72) {
+  if (!file) { cb(""); return; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxW / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(img.width * scale));
+      canvas.height = Math.max(1, Math.round(img.height * scale));
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      cb(canvas.toDataURL("image/jpeg", quality));
+    };
+    img.onerror = () => cb("");
+    img.src = e.target.result;
+  };
+  reader.onerror = () => cb("");
+  reader.readAsDataURL(file);
+}
+
 /* =========================================================
-   マスターデータ
+   マスターデータ（既存v3.6完全維持 ＋ クローゼット用定数）
    ========================================================= */
+const ITEM_CATEGORIES = ["トップス", "ボトムス", "ワンピース", "アウター", "靴", "バッグ", "アクセサリー", "その他"];
+const COORD_SLOTS = [
+  { key: "トップス", icon: "👚", label: "トップス" },
+  { key: "ボトムス", icon: "👖", label: "ボトムス" },
+  { key: "ワンピース", icon: "👗", label: "ワンピース（選択時は上下不要）" },
+  { key: "アウター", icon: "🧥", label: "アウター" },
+  { key: "靴", icon: "👠", label: "靴" },
+  { key: "バッグ", icon: "👜", label: "バッグ" },
+  { key: "アクセサリー", icon: "💍", label: "アクセサリー" }
+];
+const ITEM_COLORS = ["白", "アイボリー", "黒", "ベージュ", "ブラウン", "グレー", "ネイビー", "くすみピンク", "ボルドー", "ブルー", "その他"];
+const BASIC_COLORS = new Set(["白", "アイボリー", "黒", "ベージュ", "ブラウン", "グレー", "ネイビー"]);
+const ITEM_SEASONS = ["春", "夏", "秋", "冬", "通年"];
+
 const DEFAULT_IDENTITY_PROMPT = `生っぽく、ごく軽い手ブレ、加工なし。
 被写体は添付画像①の26歳のモデル級にかわいい成人日本人女性「麗奈」。色白で自然なツヤのある透明肌、すっきりとした小顔の卵型。くっきり二重の大きな瞳と自然な涙袋、上品で親しみやすい雰囲気。控えめなピンクベージュのネイル。落ち着いたブラウンの髪色で、透け感のあるシースルーバングと顔周りの後れ毛が特徴。肩や腕が華奢なスレンダー体型で、デコルテがきれいに見えつつ自然なメリハリのある女性らしいスタイル。
 超高精細でリアルなiPhoneスナップ写真。広告写真やスタジオ写真のように作り込みすぎない自然な露出、現実的なHDR、細かなセンサー由来のノイズ、自然な背景ボケ。過剰なAI美化・CG感・イラスト感は避け、背景に個人情報・看板・店名・名札・他人の顔を一切入れない。`;
 
-// モード×季節連動のECおすすめ検索キーワード（v3.6）
 const EC_KEYWORDS = {
   normal_aw: ["ニット ワンピース", "きれいめ カーディガン", "フレアスカート", "シャギーニット", "ショートダウン"],
   normal_ss: ["きれいめ ブラウス", "ロングワンピース", "マーメイドスカート", "シアー カーディガン", "リブニット"],
@@ -893,7 +1306,6 @@ const MICRO_VARIATIONS = {
 };
 
 const PLACES = [
-  // 🪞 鏡越し・姿見
   { id: "mirror_home", cat: "mirror", icon: "🪞", name: "自宅の姿見", sub: "白フレーム全身鏡・微変化あり", short: "自宅姿見", mirror: true, home: true, hasRef: false, indoor: true, allowOuter: true, allowMask: true, defTime: "朝",
     bgPrompt: "自宅のいつもの白い細フレーム全身鏡越し。白い壁と明るい木目床を背に、余計な生活感は抑えつつ全身ファッションと顔が綺麗に見える構図" },
   { id: "mirror_gym_locker", cat: "mirror", icon: "🏋️‍♀️", name: "ジム更衣室の姿見", sub: "清潔ロッカー・微変化あり", short: "ジム更衣室", mirror: true, home: false, hasRef: false, indoor: true, isGym: true, allowOuter: true, allowMask: true, defTime: "夜",
@@ -907,7 +1319,6 @@ const PLACES = [
   { id: "home_bath", cat: "mirror", icon: "🫧", name: "自宅・脱衣所", sub: "固定部屋・鏡越し", short: "脱衣所", mirror: true, home: true, hasRef: true, refLabel: "脱衣所", indoor: true, allowOuter: false, allowMask: false, defTime: "夜",
     bgPrompt: "自宅脱衣所の鏡越し寄り構図（左すりガラス扉・右白棚の気配だけを最小限に抑えて自然にボカす）" },
 
-  // 🏠 自宅の固定部屋
   { id: "home_living", cat: "home", icon: "🛋️", name: "自宅・リビング", sub: "固定・グレーソファ暖色", short: "リビング", mirror: false, home: true, hasRef: true, refLabel: "リビング", indoor: true, allowOuter: false, allowMask: false, defTime: "夜",
     bgPrompt: "自宅リビングのライトグレーソファ付近の寄り構図（背景は極力映さず、暖色光と白壁・ソファの質感だけがボケる）" },
   { id: "home_bed", cat: "home", icon: "🛏️", name: "自宅・寝室", sub: "固定・白シーツ暖色", short: "寝室", mirror: false, home: true, hasRef: true, refLabel: "寝室", indoor: true, allowOuter: false, allowMask: false, defTime: "夜",
@@ -917,7 +1328,6 @@ const PLACES = [
   { id: "home_kitchen", cat: "home", icon: "🍳", name: "自宅・キッチン", sub: "固定・白天板＆濃茶収納", short: "キッチン", mirror: false, home: true, hasRef: true, refLabel: "キッチン", indoor: true, allowOuter: false, allowMask: false, defTime: "夜",
     bgPrompt: "自宅キッチンの白壁・白天板前での寄り構図（設備の細部は極力映さず表情と手元中心）" },
 
-  // 🚃 通勤・外出・カフェ
   { id: "out_commute", cat: "out", icon: "🚃", name: "通勤のいつもの場所", sub: "通勤路・毎回微変化あり", short: "通勤のいつもの場所", mirror: false, home: false, hasRef: false, indoor: false, isOutdoor: true, allowOuter: true, allowMask: true, defTime: "朝",
     bgPrompt: "いつもの通勤ルートにある落ち着いたビル外壁や歩道脇の寄り構図。背景は極力映さず壁面・ガラス・街路樹の気配だけを大きくボカす（看板・駅名・通行人は一切入れない）" },
   { id: "out_car_day", cat: "out", icon: "🚗", name: "ドライブ車内(昼)", sub: "自然光・背景最小限", short: "ドライブ昼", mirror: false, home: false, hasRef: false, indoor: true, isCar: true, allowOuter: true, allowMask: true, defTime: "昼",
@@ -1083,7 +1493,7 @@ const MAKEUPS = [
 ];
 
 /* =========================================================
-   状態変数＆Undo履歴
+   状態変数
    ========================================================= */
 let appMode = "normal";
 let darkStyle = "gap";
@@ -1093,12 +1503,17 @@ let selectedSeqId = "front_back";
 let outerMode = "off";
 let outerFront = "open";
 let maskOn = false;
-let ecSearchSite = "usagi"; // usagi | grl
+let ecSearchSite = "usagi";
 let activeChips = new Set();
 let activeTextures = new Set();
 let undoStack = [];
 let proposalIdx = { normal: 0, gap: 0, mature: 0 };
 let lastTextUndoTime = 0;
+
+/* クローゼット・着回し関連の状態 */
+let closetFilterCat = "すべて";
+let draftCoord = {};       // コーデ作成中の選択 { カテゴリー: itemId }
+let activeClosetCoord = null; // 撮影に反映中のコーデ { カテゴリー: itemId }
 
 const placeById = id => PLACES.find(p => p.id === id) || PLACES[0];
 const outerById = id => OUTER_LIST.find(o => o.id === id) || OUTER_LIST[0];
@@ -1111,7 +1526,600 @@ function isFacelessMode() {
 }
 
 /* =========================================================
-   ECサイト検索ジャンプ機能（v3.6）
+   クローゼットデータ保存（既存キーと完全分離）
+   ========================================================= */
+function getWishlist() { try { return JSON.parse(lsGet("reina_v37_wishlist", "[]")); } catch (e) { return []; } }
+function saveWishlist(arr) { lsSet("reina_v37_wishlist", JSON.stringify(arr)); }
+
+function getCloset() { try { return JSON.parse(lsGet("reina_v37_closet", "[]")); } catch (e) { return []; } }
+function saveCloset(arr) { lsSet("reina_v37_closet", JSON.stringify(arr)); }
+
+function getSavedCoords() { try { return JSON.parse(lsGet("reina_v37_coords", "[]")); } catch (e) { return []; } }
+function saveSavedCoords(arr) { lsSet("reina_v37_coords", JSON.stringify(arr)); }
+
+function getCoordHistory() { try { return JSON.parse(lsGet("reina_v37_coord_history", "[]")); } catch (e) { return []; } }
+function saveCoordHistory(arr) { lsSet("reina_v37_coord_history", JSON.stringify(arr)); }
+
+function getRecent7DayHistory() {
+  const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+  return getCoordHistory().filter(h => (h.ts || 0) >= cutoff);
+}
+
+/* =========================================================
+   クローゼットUI：タブ・モーダル・購入候補・所有服
+   ========================================================= */
+function openClosetSub(name) {
+  ["wishlist", "closet", "coord"].forEach(s => {
+    document.getElementById(`sub-${s}`).classList.toggle("active", s === name);
+    document.getElementById(`subBtn-${s}`).classList.toggle("active", s === name);
+  });
+  if (name === "wishlist") renderWishlist();
+  if (name === "closet") renderCloset();
+  if (name === "coord") renderCoordBuilder();
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove("open");
+}
+
+/* --- 購入候補 --- */
+function openWishlistModal(editId) {
+  const item = editId ? getWishlist().find(x => x.id === editId) : null;
+  document.getElementById("wlModalTitle").textContent = item ? "🛒 購入候補を編集" : "🛒 購入候補を追加";
+  document.getElementById("wlEditId").value = item ? item.id : "";
+  document.getElementById("wlName").value = item ? item.name : "";
+  document.getElementById("wlBrand").value = item ? (item.brand || "") : "";
+  document.getElementById("wlCategory").value = item ? item.category : "トップス";
+  document.getElementById("wlPrice").value = item ? (item.price || "") : "";
+  document.getElementById("wlUrl").value = item ? (item.url || "") : "";
+  document.getElementById("wlMemo").value = item ? (item.memo || "") : "";
+  document.getElementById("wlImgFile").value = "";
+  document.getElementById("wishlistModal").classList.add("open");
+}
+function saveWishlistItem() {
+  const name = document.getElementById("wlName").value.trim();
+  if (!name) { showToast("服の名称を入力してください"); return; }
+  const editId = document.getElementById("wlEditId").value;
+  const list = getWishlist();
+  const existing = editId ? list.find(x => x.id === editId) : null;
+  const id = existing ? existing.id : ("wl_" + Date.now());
+  const file = document.getElementById("wlImgFile").files[0];
+
+  const finish = async imgKey => {
+    const record = {
+      id,
+      name,
+      brand: document.getElementById("wlBrand").value.trim(),
+      category: document.getElementById("wlCategory").value,
+      price: document.getElementById("wlPrice").value.trim(),
+      url: document.getElementById("wlUrl").value.trim(),
+      memo: document.getElementById("wlMemo").value.trim(),
+      prodImgKey: imgKey || (existing ? existing.prodImgKey : ""),
+      createdAt: existing ? existing.createdAt : new Date().toLocaleDateString("ja-JP")
+    };
+    const next = existing ? list.map(x => x.id === id ? record : x) : [record, ...list];
+    saveWishlist(next);
+    closeModal("wishlistModal");
+    renderWishlist();
+    showToast(existing ? "購入候補を更新しました" : "🛒 購入候補に追加しました");
+  };
+
+  if (file) {
+    compressImageToDataURL(file, async dataUrl => {
+      const key = "prod_" + id;
+      await saveImageByKey(key, dataUrl);
+      finish(key);
+    });
+  } else {
+    finish("");
+  }
+}
+async function deleteWishlistItem(id) {
+  if (!confirm("この購入候補を削除しますか？")) return;
+  const list = getWishlist();
+  const target = list.find(x => x.id === id);
+  if (target && target.prodImgKey) await deleteImageByKey(target.prodImgKey);
+  saveWishlist(list.filter(x => x.id !== id));
+  renderWishlist();
+  showToast("購入候補を削除しました");
+}
+function moveWishlistToCloset(id) {
+  const item = getWishlist().find(x => x.id === id);
+  if (!item) return;
+  openClosetModal(null, item);
+}
+function renderWishlist() {
+  const list = getWishlist();
+  const grid = document.getElementById("wishlistGrid");
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1; font-size:0.74rem; color:var(--sub); padding:10px 0;">まだ購入候補はありません。GRLやUSAGIで見つけた服を「＋ 候補を追加」から登録できます。</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(item => {
+    const src = getCachedImg(item.prodImgKey);
+    return `
+      <div class="item-card">
+        <div class="item-thumb-wrap">
+          ${src ? `<img src="${src}" alt="">` : `<span style="font-size:1.6rem;">🛍️</span>`}
+          <div class="item-top-badges"><span class="item-mini-tag">${esc(item.category)}</span></div>
+        </div>
+        <div class="item-body">
+          <div class="item-name">${esc(item.name)}</div>
+          <div class="item-meta">
+            ${item.brand ? esc(item.brand) : ""}${item.price ? " ／ " + esc(item.price) : ""}
+            ${item.url ? `<br><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">商品ページ ↗</a>` : ""}
+          </div>
+          <div class="item-actions">
+            <button type="button" class="primary" style="flex:1 1 100%;" onclick="moveWishlistToCloset('${item.id}')">👗 クローゼットへ移動</button>
+            <button type="button" onclick="openWishlistModal('${item.id}')">編集</button>
+            <button type="button" onclick="deleteWishlistItem('${item.id}')">削除</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* --- クローゼット（所有済みアイテム） --- */
+function openClosetModal(editId, fromWishlist) {
+  const item = editId ? getCloset().find(x => x.id === editId) : null;
+  document.getElementById("clModalTitle").textContent = fromWishlist
+    ? "👗 クローゼットへ移動（所有アイテム登録）"
+    : (item ? "👗 クローゼットの服を編集" : "👗 クローゼットに服を登録");
+  document.getElementById("clEditId").value = item ? item.id : "";
+  document.getElementById("clFromWishlistId").value = fromWishlist ? fromWishlist.id : "";
+
+  const src = item || fromWishlist || {};
+  document.getElementById("clName").value = src.name || "";
+  document.getElementById("clBrand").value = src.brand || "";
+  document.getElementById("clCategory").value = src.category || "トップス";
+  document.getElementById("clColor").value = src.color || "白";
+  document.getElementById("clSeason").value = src.season || (currentSeason === "aw" ? "冬" : "春");
+  document.getElementById("clPrice").value = src.price || "";
+  document.getElementById("clUrl").value = src.url || "";
+  document.getElementById("clMemo").value = src.memo || "";
+  document.getElementById("clFav").checked = !!src.fav;
+  document.getElementById("clStaple").checked = !!src.staple;
+  document.getElementById("clProdImgFile").value = "";
+  document.getElementById("clWearImgFile").value = "";
+  document.getElementById("closetModal").classList.add("open");
+}
+
+function readFileCompressed(file) {
+  return new Promise(resolve => {
+    if (!file) { resolve(""); return; }
+    compressImageToDataURL(file, url => resolve(url));
+  });
+}
+
+async function saveClosetItem() {
+  const name = document.getElementById("clName").value.trim();
+  if (!name) { showToast("服の名称を入力してください"); return; }
+
+  const editId = document.getElementById("clEditId").value;
+  const fromWlId = document.getElementById("clFromWishlistId").value;
+  const list = getCloset();
+  const existing = editId ? list.find(x => x.id === editId) : null;
+  const wlItem = fromWlId ? getWishlist().find(x => x.id === fromWlId) : null;
+  const id = existing ? existing.id : ("cl_" + Date.now());
+
+  let prodImgKey = existing ? (existing.prodImgKey || "") : (wlItem ? (wlItem.prodImgKey || "") : "");
+  let wearImgKey = existing ? (existing.wearImgKey || "") : "";
+
+  const prodFile = document.getElementById("clProdImgFile").files[0];
+  const wearFile = document.getElementById("clWearImgFile").files[0];
+
+  if (prodFile) {
+    const dataUrl = await readFileCompressed(prodFile);
+    if (dataUrl) {
+      prodImgKey = "cl_prod_" + id;
+      await saveImageByKey(prodImgKey, dataUrl);
+    }
+  }
+  if (wearFile) {
+    const dataUrl = await readFileCompressed(wearFile);
+    if (dataUrl) {
+      wearImgKey = "cl_wear_" + id;
+      await saveImageByKey(wearImgKey, dataUrl);
+    }
+  }
+
+  const record = {
+    id,
+    name,
+    brand: document.getElementById("clBrand").value.trim(),
+    category: document.getElementById("clCategory").value,
+    color: document.getElementById("clColor").value,
+    season: document.getElementById("clSeason").value,
+    price: document.getElementById("clPrice").value.trim(),
+    url: document.getElementById("clUrl").value.trim(),
+    memo: document.getElementById("clMemo").value.trim(),
+    fav: document.getElementById("clFav").checked,
+    staple: document.getElementById("clStaple").checked,
+    prodImgKey,
+    wearImgKey,
+    createdAt: existing ? existing.createdAt : new Date().toLocaleDateString("ja-JP")
+  };
+
+  const next = existing ? list.map(x => x.id === id ? record : x) : [record, ...list];
+  saveCloset(next);
+
+  // 購入候補からの移動時は候補リストから削除（商品画像は引き継ぐので消さない）
+  if (wlItem) {
+    saveWishlist(getWishlist().filter(x => x.id !== wlItem.id));
+    renderWishlist();
+  }
+
+  closeModal("closetModal");
+  renderCloset();
+  renderCoordBuilder();
+  syncAll();
+  showToast(wlItem ? "👗 クローゼットへ移動しました！" : (existing ? "服の情報を更新しました" : "👗 クローゼットに登録しました！"));
+}
+
+function toggleClosetFlag(id, flag) {
+  const next = getCloset().map(x => x.id === id ? { ...x, [flag]: !x[flag] } : x);
+  saveCloset(next);
+  renderCloset();
+  showToast(flag === "fav" ? "お気に入りを切り替えました" : "定番アイテムを切り替えました");
+}
+
+async function deleteClosetItem(id) {
+  if (!confirm("この服をクローゼットから削除しますか？")) return;
+  const list = getCloset();
+  const target = list.find(x => x.id === id);
+  if (target) {
+    if (target.prodImgKey) await deleteImageByKey(target.prodImgKey);
+    if (target.wearImgKey) await deleteImageByKey(target.wearImgKey);
+  }
+  saveCloset(list.filter(x => x.id !== id));
+
+  // コーデ選択中から外す
+  Object.keys(draftCoord).forEach(k => { if (draftCoord[k] === id) delete draftCoord[k]; });
+  if (activeClosetCoord) {
+    Object.keys(activeClosetCoord).forEach(k => { if (activeClosetCoord[k] === id) delete activeClosetCoord[k]; });
+    if (!Object.keys(activeClosetCoord).length) activeClosetCoord = null;
+  }
+  closeModal("detailModal");
+  renderCloset();
+  renderCoordBuilder();
+  syncAll();
+  showToast("クローゼットから削除しました");
+}
+
+function openItemDetail(id) {
+  const item = getCloset().find(x => x.id === id);
+  if (!item) return;
+  const prodSrc = getCachedImg(item.prodImgKey);
+  const wearSrc = getCachedImg(item.wearImgKey);
+  document.getElementById("dtTitle").textContent = `${item.name}`;
+  document.getElementById("dtImages").innerHTML = `
+    <div class="img-box">
+      <small>A：服そのものの商品画像</small>
+      ${prodSrc ? `<img src="${prodSrc}" alt="">` : `<div class="img-placeholder">未登録</div>`}
+    </div>
+    <div class="img-box">
+      <small>B：麗奈の着用参考画像</small>
+      ${wearSrc ? `<img src="${wearSrc}" alt="">` : `<div class="img-placeholder">未登録（任意）</div>`}
+    </div>
+  `;
+  document.getElementById("dtMeta").innerHTML = `
+    <b>カテゴリー：</b>${esc(item.category)} ／ <b>色：</b>${esc(item.color)} ／ <b>季節：</b>${esc(item.season)}<br>
+    <b>ブランド：</b>${esc(item.brand || "未入力")} ／ <b>価格：</b>${esc(item.price || "未入力")} ／ <b>登録日：</b>${esc(item.createdAt || "")}<br>
+    <b>タグ：</b>${item.fav ? "⭐お気に入り " : ""}${item.staple ? "📌定番アイテム" : ""}${!item.fav && !item.staple ? "なし" : ""}<br>
+    ${item.memo ? `<b>メモ：</b>${esc(item.memo)}<br>` : ""}
+    ${item.url ? `<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);">商品ページを開く ↗</a>` : ""}
+  `;
+  document.getElementById("dtActions").innerHTML = `
+    <button type="button" class="prop-btn primary" onclick="closeModal('detailModal'); openClosetModal('${item.id}')">編集する</button>
+    <button type="button" class="prop-btn" onclick="deleteClosetItem('${item.id}')">削除</button>
+  `;
+  document.getElementById("detailModal").classList.add("open");
+}
+
+function setClosetFilter(cat) {
+  closetFilterCat = cat;
+  renderCloset();
+}
+
+function renderCloset() {
+  const all = getCloset();
+  document.getElementById("closetCount").textContent = all.length;
+  const cats = ["すべて", ...ITEM_CATEGORIES];
+  document.getElementById("closetFilterChips").innerHTML = cats.map(c =>
+    `<button type="button" class="chip ${closetFilterCat === c ? "active" : ""}" onclick="setClosetFilter('${c}')">${c}</button>`
+  ).join("");
+
+  const list = closetFilterCat === "すべて" ? all : all.filter(x => x.category === closetFilterCat);
+  const grid = document.getElementById("closetGrid");
+  if (!list.length) {
+    grid.innerHTML = `<div style="grid-column:1/-1; font-size:0.74rem; color:var(--sub); padding:10px 0;">該当する服がまだありません。「＋ 服を登録」または購入候補から移動してください。</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(item => {
+    const prodSrc = getCachedImg(item.prodImgKey);
+    const hasWear = !!getCachedImg(item.wearImgKey);
+    return `
+      <div class="item-card">
+        <div class="item-thumb-wrap" onclick="openItemDetail('${item.id}')" style="cursor:pointer;">
+          ${prodSrc ? `<img src="${prodSrc}" alt="">` : `<span style="font-size:1.6rem;">👗</span>`}
+          <div class="item-top-badges">
+            <span class="item-mini-tag">${esc(item.category)}</span>
+            ${item.fav ? `<span class="item-mini-tag">⭐</span>` : ""}
+            ${item.staple ? `<span class="item-mini-tag">📌</span>` : ""}
+          </div>
+          ${hasWear ? `<span class="item-wear-badge">着用参考あり</span>` : ""}
+        </div>
+        <div class="item-body">
+          <div class="item-name">${esc(item.name)}</div>
+          <div class="item-meta">${esc(item.brand || "ブランド未設定")} ／ ${esc(item.color)}・${esc(item.season)}</div>
+          <div class="item-actions">
+            <button type="button" onclick="openItemDetail('${item.id}')">詳細</button>
+            <button type="button" onclick="openClosetModal('${item.id}')">編集</button>
+            <button type="button" onclick="toggleClosetFlag('${item.id}','fav')">${item.fav ? "★済" : "☆お気"}</button>
+            <button type="button" onclick="toggleClosetFlag('${item.id}','staple')">${item.staple ? "📌済" : "定番"}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* =========================================================
+   着回し・コーディネート作成＆ランダム組み合わせ
+   ========================================================= */
+function renderCoordBuilder() {
+  const closet = getCloset();
+  const wrap = document.getElementById("coordSlotsWrap");
+  if (!closet.length) {
+    wrap.innerHTML = `<div style="font-size:0.75rem; color:var(--sub); padding:8px 0;">まだクローゼットに所有アイテムがありません。先に「👗 クローゼット」へ服を登録してください。</div>`;
+  } else {
+    wrap.innerHTML = COORD_SLOTS.map(slot => {
+      const items = closet.filter(x => x.category === slot.key);
+      const selId = draftCoord[slot.key] || "";
+      const selItem = items.find(x => x.id === selId);
+      const src = selItem ? getCachedImg(selItem.prodImgKey) : "";
+      return `
+        <div class="coord-slot">
+          <div class="coord-slot-thumb">
+            ${src ? `<img src="${src}" alt="">` : slot.icon}
+          </div>
+          <div class="coord-slot-body">
+            <div class="coord-slot-label">${slot.label}（所有${items.length}点）</div>
+            <select onchange="onCoordSlotChange('${slot.key}', this.value)">
+              <option value="">— 選択なし —</option>
+              ${items.map(it => `<option value="${it.id}" ${it.id === selId ? "selected" : ""}>${esc(it.name)}（${esc(it.color)}・${esc(it.season)}${it.fav ? "⭐" : ""}${it.staple ? "📌" : ""}）</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+  renderSavedCoords();
+  renderCoordHistory();
+}
+
+function onCoordSlotChange(cat, val) {
+  if (val) {
+    draftCoord[cat] = val;
+    if (cat === "ワンピース") {
+      delete draftCoord["トップス"];
+      delete draftCoord["ボトムス"];
+    } else if (cat === "トップス" || cat === "ボトムス") {
+      delete draftCoord["ワンピース"];
+    }
+  } else {
+    delete draftCoord[cat];
+  }
+  renderCoordBuilder();
+}
+
+function matchesCurrentSeason(itemSeason) {
+  if (!itemSeason || itemSeason === "通年") return true;
+  if (currentSeason === "aw") return itemSeason === "秋" || itemSeason === "冬";
+  return itemSeason === "春" || itemSeason === "夏";
+}
+
+function coordSignature(coordObj) {
+  return COORD_SLOTS.map(s => `${s.key}:${coordObj[s.key] || ""}`).join("|");
+}
+
+function weightedPickItem(items, recentUsageMap, chosenColors) {
+  if (!items.length) return null;
+  const seasonal = items.filter(x => matchesCurrentSeason(x.season));
+  const pool = seasonal.length ? seasonal : items;
+
+  const weighted = pool.map(it => {
+    let w = 10;
+    if (it.fav) w += 6;
+    if (it.staple) w += 6;
+    const used = recentUsageMap[it.id] || 0;
+    if (used === 0) w += 4;          // 最近使っていない服を適度に採用
+    else if (used >= 3) w -= 3;      // 過度な偏りだけ軽く抑制
+    // 色の自然さ：すでにアクセントカラーがある場合はベーシックカラーを優先
+    const hasAccent = chosenColors.some(c => !BASIC_COLORS.has(c));
+    if (hasAccent && BASIC_COLORS.has(it.color)) w += 5;
+    return { item: it, weight: Math.max(1, w) };
+  });
+
+  const total = weighted.reduce((a, b) => a + b.weight, 0);
+  let r = Math.random() * total;
+  for (const w of weighted) {
+    r -= w.weight;
+    if (r <= 0) return w.item;
+  }
+  return weighted[0].item;
+}
+
+function randomizeCoord() {
+  const closet = getCloset();
+  if (!closet.length) { showToast("先にクローゼットへ服を登録してください"); return; }
+
+  const recent7 = getRecent7DayHistory();
+  const lastSig = recent7.length ? coordSignature(recent7[0].items || {}) : "";
+  const recentUsage = {};
+  recent7.forEach(h => Object.values(h.items || {}).forEach(id => { if (id) recentUsage[id] = (recentUsage[id] || 0) + 1; }));
+
+  let best = {};
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const c = {};
+    const chosenColors = [];
+    const byCat = cat => closet.filter(x => x.category === cat);
+
+    const tops = byCat("トップス");
+    const bottoms = byCat("ボトムス");
+    const ones = byCat("ワンピース");
+
+    const canOne = ones.length > 0;
+    const canTwo = tops.length > 0 || bottoms.length > 0;
+    const pickOne = canOne && (!canTwo || Math.random() < 0.35);
+
+    if (pickOne) {
+      const it = weightedPickItem(ones, recentUsage, chosenColors);
+      if (it) { c["ワンピース"] = it.id; chosenColors.push(it.color); }
+    } else {
+      const t = weightedPickItem(tops, recentUsage, chosenColors);
+      if (t) { c["トップス"] = t.id; chosenColors.push(t.color); }
+      const b = weightedPickItem(bottoms, recentUsage, chosenColors);
+      if (b) { c["ボトムス"] = b.id; chosenColors.push(b.color); }
+    }
+
+    // 秋冬または確率でアウターを追加
+    const outers = byCat("アウター");
+    if (outers.length && (currentSeason === "aw" || Math.random() < 0.3)) {
+      const o = weightedPickItem(outers, recentUsage, chosenColors);
+      if (o) { c["アウター"] = o.id; chosenColors.push(o.color); }
+    }
+
+    ["靴", "バッグ", "アクセサリー"].forEach(cat => {
+      const arr = byCat(cat);
+      if (arr.length) {
+        const it = weightedPickItem(arr, recentUsage, chosenColors);
+        if (it) { c[cat] = it.id; chosenColors.push(it.color); }
+      }
+    });
+
+    best = c;
+    if (!lastSig || coordSignature(c) !== lastSig) break;
+  }
+
+  draftCoord = best;
+  renderCoordBuilder();
+  showToast("🎲 季節・定番・履歴を考慮して組み合わせました！");
+}
+
+function summarizeCoordNames(coordObj) {
+  const closet = getCloset();
+  const parts = [];
+  COORD_SLOTS.forEach(s => {
+    const id = coordObj[s.key];
+    if (!id) return;
+    const it = closet.find(x => x.id === id);
+    if (it) parts.push(`${s.key}:${it.name}`);
+  });
+  return parts.join(" ／ ") || "（アイテムなし）";
+}
+
+function saveCurrentCoord() {
+  if (!Object.keys(draftCoord).length) { showToast("アイテムを1つ以上選んでください"); return; }
+  const name = document.getElementById("coordSaveName").value.trim() || `コーデ (${new Date().toLocaleDateString("ja-JP")})`;
+  const list = getSavedCoords();
+  list.unshift({ id: "crd_" + Date.now(), name, items: { ...draftCoord }, createdAt: new Date().toLocaleDateString("ja-JP") });
+  saveSavedCoords(list.slice(0, 30));
+  document.getElementById("coordSaveName").value = "";
+  renderSavedCoords();
+  showToast("⭐ お気に入りコーデを保存しました！");
+}
+function loadSavedCoord(id) {
+  const found = getSavedCoords().find(x => x.id === id);
+  if (!found) return;
+  draftCoord = { ...found.items };
+  renderCoordBuilder();
+  showToast("コーデを読み込みました");
+}
+function deleteSavedCoord(id) {
+  if (!confirm("この保存済みコーデを削除しますか？")) return;
+  saveSavedCoords(getSavedCoords().filter(x => x.id !== id));
+  renderSavedCoords();
+  showToast("削除しました");
+}
+function renderSavedCoords() {
+  const list = getSavedCoords();
+  document.getElementById("savedCoordCount").textContent = `${list.length}件`;
+  document.getElementById("savedCoordList").innerHTML = list.length ? list.map(c => `
+    <div class="fav-row">
+      <div style="flex:1; min-width:0;">
+        <b>${esc(c.name)}</b><br>
+        <span style="font-size:0.67rem; color:var(--sub);">${esc(summarizeCoordNames(c.items))}</span>
+      </div>
+      <div style="display:flex; gap:4px; flex-shrink:0;">
+        <button class="mini-btn" onclick="loadSavedCoord('${c.id}')">読込</button>
+        <button class="mini-btn" style="background:var(--undo-bg);color:var(--sub);" onclick="deleteSavedCoord('${c.id}')">削除</button>
+      </div>
+    </div>
+  `).join("") : `<div style="font-size:0.73rem; color:var(--sub);">気に入った組み合わせは「★ コーデ保存」で残せます。</div>`;
+}
+
+function renderCoordHistory() {
+  const recent = getRecent7DayHistory();
+  document.getElementById("historyCount").textContent = `${recent.length}件`;
+  document.getElementById("coordHistoryList").innerHTML = recent.length ? recent.map(h => `
+    <div class="fav-row">
+      <div style="flex:1; min-width:0;">
+        <b>${esc(h.date)}</b><br>
+        <span style="font-size:0.67rem; color:var(--sub);">${esc(summarizeCoordNames(h.items))}</span>
+      </div>
+      <button class="mini-btn" onclick="reuseHistoryCoord(${h.ts})">再利用</button>
+    </div>
+  `).join("") : `<div style="font-size:0.73rem; color:var(--sub);">「📸 撮影に反映」を押すと直近7日間の履歴が自動で記録されます。</div>`;
+}
+function reuseHistoryCoord(ts) {
+  const found = getCoordHistory().find(h => h.ts === ts);
+  if (!found) return;
+  draftCoord = { ...found.items };
+  renderCoordBuilder();
+  showToast("履歴のコーデを読み込みました");
+}
+
+function applyCoordToShoot() {
+  if (!Object.keys(draftCoord).length) { showToast("アイテムを1つ以上選んでください"); return; }
+  pushUndo();
+  activeClosetCoord = { ...draftCoord };
+
+  // 直近履歴へ記録（同一直近重複はまとめる）
+  const hist = getCoordHistory();
+  const sig = coordSignature(activeClosetCoord);
+  if (!hist.length || coordSignature(hist[0].items || {}) !== sig) {
+    hist.unshift({ ts: Date.now(), date: new Date().toLocaleDateString("ja-JP"), items: { ...activeClosetCoord } });
+    saveCoordHistory(hist.slice(0, 40));
+  }
+
+  openTab("create");
+  syncAll();
+  showToast("📸 クローゼットコーデを撮影画面に反映しました！");
+}
+
+function clearClosetCoord() {
+  pushUndo();
+  activeClosetCoord = null;
+  syncAll();
+  showToast("クローゼットコーデ適用を解除しました");
+}
+
+function getActiveClosetItems() {
+  if (!activeClosetCoord) return [];
+  const closet = getCloset();
+  const res = [];
+  COORD_SLOTS.forEach(s => {
+    const id = activeClosetCoord[s.key];
+    if (!id) return;
+    const it = closet.find(x => x.id === id);
+    if (it) res.push(it);
+  });
+  return res;
+}
+
+/* =========================================================
+   ECサイト検索ジャンプ機能
    ========================================================= */
 function setEcSearchSite(site) {
   ecSearchSite = site;
@@ -1165,6 +2173,7 @@ function snapshotState() {
   return {
     appMode, darkStyle, currentSeason, selectedPlaceId, selectedSeqId,
     outerMode, outerFront,
+    activeClosetCoord: activeClosetCoord ? { ...activeClosetCoord } : null,
     savedOuterSel: document.getElementById("savedOuterSel").value,
     outerSel: document.getElementById("outerSel").value,
     maskOn,
@@ -1209,6 +2218,7 @@ function undoState() {
   selectedSeqId = st.selectedSeqId;
   outerMode = st.outerMode;
   outerFront = st.outerFront;
+  activeClosetCoord = st.activeClosetCoord ? { ...st.activeClosetCoord } : null;
   maskOn = st.maskOn;
   activeChips = new Set(st.activeChips);
   activeTextures = new Set(st.activeTextures);
@@ -1251,7 +2261,7 @@ function undoState() {
 }
 
 /* =========================================================
-   モード切替
+   モード切替・タブ切替
    ========================================================= */
 function applyModeVisuals() {
   const isDark = appMode === "dark";
@@ -1315,10 +2325,15 @@ function setSeason(s) {
 }
 
 function openTab(name) {
-  ["create", "output"].forEach(t => {
+  ["create", "closet", "output"].forEach(t => {
     document.getElementById(`view-${t}`).classList.toggle("active", t === name);
     document.getElementById(`tab-${t}`).classList.toggle("active", t === name);
   });
+  if (name === "closet") {
+    renderWishlist();
+    renderCloset();
+    renderCoordBuilder();
+  }
   window.scrollTo(0, 0);
 }
 
@@ -1386,7 +2401,7 @@ function adoptProposal() {
 }
 
 /* =========================================================
-   登録アウター管理（軽量サムネ自動圧縮・最大10件）
+   既存：登録アウター管理（reina_v35_outers 完全維持）
    ========================================================= */
 function getSavedOuters() {
   try { return JSON.parse(lsGet("reina_v35_outers", "[]")); } catch (e) { return []; }
@@ -1430,27 +2445,6 @@ function toggleOuterRegForm(force) {
   const show = typeof force === "boolean" ? force : form.style.display !== "block";
   form.style.display = show ? "block" : "none";
 }
-function compressImageToDataURL(file, cb) {
-  if (!file) { cb(""); return; }
-  const reader = new FileReader();
-  reader.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      const maxW = 220;
-      const scale = Math.min(1, maxW / img.width);
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.max(1, Math.round(img.width * scale));
-      canvas.height = Math.max(1, Math.round(img.height * scale));
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      cb(canvas.toDataURL("image/jpeg", 0.65));
-    };
-    img.onerror = () => cb("");
-    img.src = e.target.result;
-  };
-  reader.onerror = () => cb("");
-  reader.readAsDataURL(file);
-}
 function registerNewOuter() {
   const name = document.getElementById("newOuterName").value.trim();
   if (!name) { showToast("アウターの名前を入力してください"); return; }
@@ -1470,7 +2464,7 @@ function registerNewOuter() {
     renderSavedOuterSelect(newItem.id);
     syncAll();
     showToast(`🧥「${name}」を登録しました！`);
-  });
+  }, 220, 0.65);
 }
 function deleteSavedOuter(id) {
   const list = getSavedOuters().filter(o => o.id !== id);
@@ -1573,6 +2567,7 @@ function toggleTexture(id) {
 function clearOutfit() {
   pushUndo();
   document.getElementById("outfitMemo").value = "";
+  activeClosetCoord = null;
   outerMode = "off";
   outerFront = "open";
   maskOn = false;
@@ -1583,7 +2578,7 @@ function clearOutfit() {
   renderChips();
   renderTextureChips();
   syncAll();
-  showToast("メモ・アウター・マスク・素材感をクリア（EC添付チェックは維持）");
+  showToast("メモ・コーデ・アウター・マスクをクリア（EC添付チェックは維持）");
 }
 
 function renderPlaces() {
@@ -1691,7 +2686,7 @@ function autoMakeupByContext() {
 }
 
 /* =========================================================
-   表情・ポーズ生成（マスクON時は目元表現優先）
+   表情・ポーズ生成
    ========================================================= */
 function buildPartsCutForPlace(p, time) {
   const isAW = currentSeason === "aw";
@@ -1854,7 +2849,7 @@ function rerollExpressionOnly() {
 }
 
 /* =========================================================
-   Geminiの「麗奈」へ無音テキスト相談文をコピー
+   Gemini「麗奈」への相談文コピー
    ========================================================= */
 function copyConsultPrompt() {
   const p = placeById(selectedPlaceId);
@@ -1864,6 +2859,7 @@ function copyConsultPrompt() {
   const texs = TEXTURE_CHIPS.filter(c => activeTextures.has(c.id)).map(c => c.label);
   const seasonTxt = currentSeason === "aw" ? "秋冬" : "春夏";
   const modeTxt = appMode === "dark" ? `AFTER DARK・${darkStyle === "gap" ? "GAP" : "MATURE"}雰囲気` : "通常コーデ";
+  const clItems = getActiveClosetItems();
 
   let outerTxt = "";
   if (outerMode === "saved") {
@@ -1879,15 +2875,16 @@ function copyConsultPrompt() {
     : "";
 
   const lines = [
-    `麗奈、今度【${seasonTxt}・${t}の${p.short}／${modeTxt}】で撮ろうと思ってるんだけど、この服どうかな？（ECスクショ添付）`,
+    `麗奈、今度【${seasonTxt}・${t}の${p.short}／${modeTxt}】で撮ろうと思ってるんだけど、このコーデどうかな？`,
+    ...(clItems.length ? [`クローゼット着回し候補：${clItems.map(i => `${i.category}「${i.name}(${i.color})」`).join("・")}`] : ["（ECスクショ添付）"]),
     ...(outerTxt ? [`アウター予定：${outerTxt}`] : []),
     ...(maskTxt ? [`マスク予定：${maskTxt}`] : []),
-    ...(memo ? [`今の候補メモ：${memo}`] : []),
+    ...(memo ? [`補足メモ：${memo}`] : []),
     ...(chips.length ? [`着こなし：${chips.join("・")}`] : []),
     ...(texs.length ? [`素材・シルエット：${texs.join("・")}`] : []),
     `麗奈の正直な感想と、もっと可愛くなる髪型・小物・着こなしアレンジがあったら教えて！`
   ];
-  copyText(lines.join("\n"), "麗奈への相談文をコピーしました！Geminiに貼って服スクショを送ってください");
+  copyText(lines.join("\n"), "麗奈への相談文をコピーしました！");
 }
 
 /* =========================================================
@@ -1908,7 +2905,7 @@ function checkConsistency(p, refCount) {
     warns.push("春夏設定ですが「冬イルミ遠景」が選択されています");
   }
   if (refCount >= 4) {
-    warns.push("参照画像が4枚です（混線しやすい場合は自宅背景チェックをOFFにすると安定します）");
+    warns.push("参照画像が4枚以上です（混線しやすい場合は自宅背景チェックをOFFにすると安定します）");
   }
   const el = document.getElementById("warnNote");
   if (warns.length) {
@@ -1920,12 +2917,17 @@ function checkConsistency(p, refCount) {
 }
 
 /* =========================================================
-   6ブロック構成プロンプト生成
+   6ブロック構成プロンプト生成（クローゼット着回し優先連携）
    ========================================================= */
 function buildPromptData() {
   const p = placeById(selectedPlaceId);
   const t = document.getElementById("timeSel").value;
-  const useOutfitImg = document.getElementById("useOutfitImg").checked;
+  const clItems = getActiveClosetItems();
+  const hasClosetCoord = clItems.length > 0;
+  const closetHasOuter = clItems.some(i => i.category === "アウター");
+  const closetHasWearRef = clItems.some(i => !!getCachedImg(i.wearImgKey));
+
+  const useOutfitImg = !hasClosetCoord && document.getElementById("useOutfitImg").checked;
   const useRoomRef = p.hasRef && document.getElementById("useRoomRef").checked;
   const usePov = !p.mirror && document.getElementById("usePovCheck").checked;
   const outfitMemo = document.getElementById("outfitMemo").value.trim();
@@ -1933,16 +2935,25 @@ function buildPromptData() {
   const isParts2 = appMode === "normal" && selectedSeqId === "face_parts";
   const facelessAll = isFacelessMode();
   const savedOuterItem = outerMode === "saved" ? getSavedOuters().find(o => o.id === document.getElementById("savedOuterSel").value) : null;
-  const useOuterImg = (outerMode === "saved" && !!savedOuterItem) || outerMode === "attach";
+  const useOuterImg = !closetHasOuter && ((outerMode === "saved" && !!savedOuterItem) || outerMode === "attach");
 
-  const nums = ["①","②","③","④"];
+  const nums = ["①","②","③","④","⑤"];
   const files = [{ num: "①", label: "麗奈の顔" }];
   const roleLines = [
     "・添付画像①（最優先・人物専用）：麗奈の顔立ち・輪郭・肌質・年齢感・体型の基準。添付画像①の服装やポーズは継承しない。"
   ];
 
   let outfitNum = null;
-  if (useOutfitImg) {
+  if (hasClosetCoord) {
+    outfitNum = nums[files.length];
+    files.push({ num: outfitNum, label: "クローゼット商品画像(任意)" });
+    roleLines.push(`・クローゼット指定衣装（最優先）：選択された所有アイテムの色・デザイン・丈・素材感をできる限り維持し、勝手に別の服へ変更しない。商品画像を添付する場合は、商品画像からデザイン・色・素材感・ディテールのみを抽出する。`);
+    if (closetHasWearRef) {
+      const wearNum = nums[files.length];
+      files.push({ num: wearNum, label: "着用参考画像(シルエット)" });
+      roleLines.push(`・着用参考画像（${wearNum}・商品画像と明確に区別）：麗奈が着たときの着丈・袖丈・シルエット・フィット感・着用時の雰囲気のみを参考にする。`);
+    }
+  } else if (useOutfitImg) {
     outfitNum = nums[files.length];
     files.push({ num: outfitNum, label: "ECベース衣装" });
     roleLines.push(`・添付画像${outfitNum}（ベース衣装専用）：服装のデザイン・色・素材・シルエット・丈・ディテールを忠実に抽出。元モデルの顔・髪型・体型・ポーズ・背景・ECサイトのUI文字や価格表示は一切継承しない。`);
@@ -1966,40 +2977,53 @@ function buildPromptData() {
   const blockB = [
     "【参照画像の役割と優先順位】",
     ...roleLines,
-    `優先順位：1.人物同一性（①） ➔ 2.ベース衣装の忠実再現（${outfitNum || "衣装指定"}） ➔ 3.アウターの重ね着（${outerNum || (outerMode === "text" ? "テキスト指定アウター" : "なし")}） ➔ 4.空間背景（${roomNum || "場所指定"}）。参照同士の要素を混ぜない。`
+    `優先順位：1.人物同一性（①） ➔ 2.${hasClosetCoord ? "クローゼット選択コーデの忠実維持" : `ベース衣装の忠実再現（${outfitNum || "衣装指定"}）`} ➔ 3.アウターの重ね着（${closetHasOuter ? "クローゼットアウター" : (outerNum || (outerMode === "text" ? "テキスト指定アウター" : "なし"))}） ➔ 4.空間背景（${roomNum || "場所指定"}）。参照同士の要素を混ぜない。`
   ].join("\n");
 
   const blockC = [
     "【9:8 横並び2枚撮影の整合性ロック】",
     "1枚の横長画像（9:8）の中に、同じ大きさの縦長写真（9:16）を左右2枚ぴったり並べて出力する（枠線・余白・文字・透かしなし）。",
-    `・左側（1枚目・メイン写真）：基準となる写真。麗奈の人物設定・髪型・メイク・ベース衣装・アウター・タイツ・${maskOn ? "マスク・" : ""}撮影場所・時間帯・照明・スマホ写真の質感を確定する。`,
+    `・左側（1枚目・メイン写真）：基準となる写真。麗奈の人物設定・髪型・メイク・衣装・アウター・タイツ・${maskOn ? "マスク・" : ""}撮影場所・時間帯・照明・スマホ写真の質感を確定する。`,
     isParts2
       ? "・右側（2枚目・顔なしパーツ専用ルール）：1枚目と同じ場所・同じ衣装・同じ照明を完全継承したまま、画角だけを手元・鎖骨・シルエット等の近距離パーツへ変更する。画角外の顔や新しい小物は描き足さない。"
       : (facelessAll
           ? "・右側（2枚目・顔なし別アングル）：1枚目と同じ人物（髪型・体格）・同じ衣装・同じタイツ・同じ場所・照明を完全統一したまま、画角やポーズだけを変えた顔なしファッション写真にする。2枚とも顔は映さない。"
-          : `・右側（2枚目・別ポーズ／別アングル）：1枚目と同じ撮影テーマのバリエーション。同一人物・同一衣装・同一アウター・${maskOn ? "同一マスク（色・形・着用状態を変えない）・" : ""}同一髪型・同一メイク・同一場所・同一照明を維持し、変更するのはポーズ・アングル・表情・構図だけ。2人目の人物は絶対に出さない。`)
+          : `・右側（2枚目・別ポーズ／別アングル）：1枚目と同じ日の撮影バリエーション。同一人物・同一コーディネート・${maskOn ? "同一マスク（色・形・着用状態を変えない）・" : ""}同一髪型・同一メイク・同一場所・同一照明を維持し（上着を脱ぐなどの自然な変化のみ許容）、勝手に別の服へ変更しない。2人目の人物は絶対に出さない。`)
   ].join("\n");
 
   const chipTexts = OUTFIT_CHIPS.filter(c => activeChips.has(c.id)).map(c => c.text);
   const texTexts = TEXTURE_CHIPS.filter(c => activeTextures.has(c.id)).map(c => c.text);
   const clothParts = [];
-  if (outfitNum) clothParts.push(`添付画像${outfitNum}のベース衣装を麗奈（添付画像①）に忠実に着用させる`);
-  if (outfitMemo) clothParts.push(outfitMemo);
-  if (!outfitNum && !outfitMemo) {
-    clothParts.push(p.isGym ? "フィットネス・ピラティス用の動きやすいウェア" : (p.home ? "リラックス感のある上品な部屋着" : "季節と場所に合った26歳の上品な私服"));
+
+  if (hasClosetCoord) {
+    const descList = clItems.map(it => {
+      const b = it.brand ? `/${it.brand}` : "";
+      const m = it.memo ? `(${it.memo})` : "";
+      const wearNote = getCachedImg(it.wearImgKey) ? "【着用参考シルエット準拠】" : "";
+      return `${it.category}：${it.color}の「${it.name}${b}」${m}${wearNote}`;
+    });
+    clothParts.push(`【クローゼット着回しコーデ最優先】以下の所有アイテムを忠実に組み合わせ、別の服へ改変しないこと：${descList.join("、")}`);
+  } else {
+    if (outfitNum) clothParts.push(`添付画像${outfitNum}のベース衣装を麗奈（添付画像①）に忠実に着用させる`);
+    if (!outfitNum && !outfitMemo) {
+      clothParts.push(p.isGym ? "フィットネス・ピラティス用の動きやすいウェア" : (p.home ? "リラックス感のある上品な部屋着" : "季節と場所に合った26歳の上品な私服"));
+    }
   }
+  if (outfitMemo) clothParts.push(outfitMemo);
 
   const frontDesc = outerFront === "open"
     ? "前は開けて羽織り、中のベース衣装（インナー・ボトムス）の色や形が綺麗に見えるようにする"
     : "前は自然に閉じてすっきり着こなす（襟元や裾からベース衣装を整合よく見せる）";
 
-  if (outerNum) {
-    clothParts.push(`アウター重ね着：添付画像${outerNum}のアウターをベース衣装の上に自然に重ねる。${frontDesc}。ベース衣装を別デザインへ変えない`);
-  } else if (outerMode === "text") {
-    const o = outerById(document.getElementById("outerSel").value);
-    clothParts.push(`アウター重ね着：${o.prompt}をベース衣装の上に自然に重ねる。${frontDesc}`);
-  } else {
-    clothParts.push("アウターなし：コート・ダウン等は羽織らずベース衣装のみ着用する");
+  if (!closetHasOuter) {
+    if (outerNum) {
+      clothParts.push(`アウター重ね着：添付画像${outerNum}のアウターをベース衣装の上に自然に重ねる。${frontDesc}。ベース衣装を別デザインへ変えない`);
+    } else if (outerMode === "text") {
+      const o = outerById(document.getElementById("outerSel").value);
+      clothParts.push(`アウター重ね着：${o.prompt}をベース衣装の上に自然に重ねる。${frontDesc}`);
+    } else if (!hasClosetCoord) {
+      clothParts.push("アウターなし：コート・ダウン等は羽織らずベース衣装のみ着用する");
+    }
   }
 
   if (chipTexts.length) clothParts.push(`着こなし補正：${chipTexts.join("／")}`);
@@ -2013,7 +3037,7 @@ function buildPromptData() {
   }
 
   const blockE = [
-    `【服装・アウター・素材感・${maskOn && !facelessAll ? "マスク・" : ""}髪型・メイク（左右2枚で完全統一）】`,
+    `【服装・アウター・素材感・${maskOn && !facelessAll ? "マスク・" : ""}髪型・メイク（左右2枚で統一）】`,
     `服装：${clothParts.join("。")}`,
     ...(maskLine ? [maskLine] : []),
     `髪型：${document.getElementById("hairSel").value}`,
@@ -2113,12 +3137,23 @@ function buildPromptData() {
     </div>
   `;
 
-  return { guideHtml, fullPrompt, p, t, expr1, expr2, microVar, isParts2, facelessAll, refCount: files.length };
+  return { guideHtml, fullPrompt, p, t, expr1, expr2, microVar, isParts2, facelessAll, refCount: files.length, clItems };
 }
 
 function syncAll() {
   const data = buildPromptData();
   checkConsistency(data.p, data.refCount);
+
+  // クローゼットコーデ適用バナーの表示更新
+  const box = document.getElementById("activeCoordBox");
+  if (data.clItems.length) {
+    box.style.display = "block";
+    document.getElementById("activeCoordList").innerHTML = data.clItems.map(it =>
+      `• <b>${esc(it.category)}</b>：${esc(it.name)}（${esc(it.color)}${it.brand ? "・" + esc(it.brand) : ""}）${getCachedImg(it.wearImgKey) ? " <span style='color:var(--accent);'>[着用参考あり]</span>" : ""}`
+    ).join("<br>");
+  } else {
+    box.style.display = "none";
+  }
 
   document.getElementById("attachGuideTop").innerHTML = data.guideHtml;
   document.getElementById("attachGuideOut").innerHTML = data.guideHtml;
@@ -2194,7 +3229,7 @@ function fillSelect(id, arr, isObj) {
 /* =========================================================
    初期化
    ========================================================= */
-function init() {
+async function init() {
   document.getElementById("identityPrompt").value = lsGet("reina_v31_identity", DEFAULT_IDENTITY_PROMPT);
   fillSelect("outerSel", OUTER_LIST, true);
   fillSelect("maskSel", MASK_LIST, true);
@@ -2204,6 +3239,11 @@ function init() {
   fillSelect("pairRoleSel", PAIR_ROLES, true);
   fillSelect("hairSel", HAIRS, false);
   fillSelect("makeupSel", MAKEUPS, false);
+
+  fillSelect("wlCategory", ITEM_CATEGORIES, false);
+  fillSelect("clCategory", ITEM_CATEGORIES, false);
+  fillSelect("clColor", ITEM_COLORS, false);
+  fillSelect("clSeason", ITEM_SEASONS, false);
 
   renderSavedOuterSelect();
   applyModeVisuals();
@@ -2220,6 +3260,12 @@ function init() {
   rollExpressionsForCurrentSeq();
   renderProposal();
   renderFavs();
+
+  // IndexedDBから画像を先読みしてからクローゼットと全体を最新描画
+  await preloadAllImages();
+  renderWishlist();
+  renderCloset();
+  renderCoordBuilder();
   syncAll();
 }
 
