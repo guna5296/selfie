@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>麗奈 Studio v3.7</title>
+<title>麗奈 Studio v3.8</title>
 <style>
   :root {
     --bg: #f6f4f1;
@@ -234,7 +234,6 @@
   }
   .seg-wide button.active { background: var(--accent-btn); color: #fff; }
 
-  /* 小物（眼鏡・Apple Watch・AirPods）グリッド */
   .acc-grid {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px;
   }
@@ -441,7 +440,7 @@
 
 <div class="top-bar">
   <div class="header-row">
-    <div class="brand">🎀 麗奈 Studio <small>v3.7</small></div>
+    <div class="brand">🎀 麗奈 Studio <small>v3.8</small></div>
     <div class="header-controls">
       <div class="seg">
         <button id="modeNormalBtn" class="active" onclick="setAppMode('normal')">通常</button>
@@ -504,10 +503,10 @@
       </div>
     </div>
 
-    <!-- STEP 1：服装＆小物 -->
+    <!-- STEP 1：服装・バッグ・アウター・小物 -->
     <div class="card">
       <div class="card-title">
-        <span>① 服装・アウター・小物</span>
+        <span>① 服装・バッグ・アウター・小物</span>
         <div style="display:flex; gap:5px;">
           <button type="button" class="mini-btn" onclick="openTab('closet'); openClosetSub('coord');">👗 着回しから選ぶ</button>
           <button type="button" class="mini-btn" onclick="clearOutfit()">クリア</button>
@@ -563,7 +562,43 @@
         <textarea id="outfitMemo" rows="2" placeholder="スクショのみなら空欄OK。補足・タイツ指定・麗奈と相談した内容を入力" onfocus="recordTextUndo()" oninput="syncAll()"></textarea>
       </div>
 
-      <!-- 小物（愛用の眼鏡／Apple Watch／AirPods：ランダム更新では不変） -->
+      <!-- バッグ選択（仕事用クリニック受付／お出かけ用複数／保存ブランドバッグ） -->
+      <div class="outer-box">
+        <div class="field" style="margin-bottom:4px;">
+          <label>
+            <span id="bagFieldLabel">👜 バッグ（歩行シチュでは必須・自宅は不要）</span>
+            <button type="button" class="mini-btn" onclick="toggleBagSaveForm()">＋ ブランド保存</button>
+          </label>
+          <select id="bagSel" onchange="pushUndo(); syncAll();"></select>
+        </div>
+        <div id="bagContextNote" style="font-size:0.65rem; color:var(--sub);"></div>
+
+        <div class="reg-form" id="bagSaveForm">
+          <div class="field">
+            <label>ブランドバッグ名（例：CELINE トリオンフ ミニ）</label>
+            <input type="text" id="newBagName" placeholder="バッグの名称">
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label>用途区分</label>
+              <select id="newBagPurpose">
+                <option value="outing">お出かけ用</option>
+                <option value="work">仕事用（クリニック受付）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>色・見た目（任意）</label>
+              <input type="text" id="newBagDesc" placeholder="例：ベージュレザーのミニショルダー">
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="prop-btn primary" onclick="registerCustomBag()">保存する</button>
+            <button type="button" class="prop-btn" onclick="toggleBagSaveForm(false)">キャンセル</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 小物（愛用の眼鏡／Apple Watch／AirPods：ランダム更新では変えない） -->
       <div class="outer-box">
         <div class="outer-head">
           <span class="outer-label">✨ 小物（ランダム更新では変わりません）</span>
@@ -699,13 +734,24 @@
       <div class="btn-grid" id="gridOut"></div>
 
       <div class="sub-opt-box">
-        <div id="fittingSubWrap" style="display:none; margin-bottom:7px;">
-          <div class="field" style="margin-bottom:0;">
+        <!-- 試着室専用：お店4種＋バッグ置き場＋着ていた服の置き方 -->
+        <div id="fittingSubWrap" style="display:none; margin-bottom:8px; padding-bottom:8px; border-bottom:1px dashed var(--border);">
+          <div class="field">
             <label>
               <span>試着室の雰囲気（お店4種）</span>
               <button type="button" class="mini-btn" onclick="rerollFittingRoom()">🎲 お店変更</button>
             </label>
             <select id="fittingType" onchange="pushUndo(); syncAll()"></select>
+          </div>
+          <div class="row-2">
+            <div class="field" style="margin-bottom:0;">
+              <label>👜 バッグの置き場</label>
+              <select id="fittingBagPlace" onchange="pushUndo(); syncAll()"></select>
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>👗 着ていた服の置き方</label>
+              <select id="fittingWornCloth" onchange="pushUndo(); syncAll()"></select>
+            </div>
           </div>
         </div>
 
@@ -1053,7 +1099,7 @@
   </div>
 </div>
 
-<!-- 下部固定バー（ランダム更新は表情・微変化のみ。眼鏡・Watch・AirPodsは触らない） -->
+<!-- 下部固定バー -->
 <div class="bottom-bar">
   <button class="action-btn btn-undo" id="btnUndo" onclick="undoState()" disabled>↩️ 戻す</button>
   <button class="action-btn btn-roll" onclick="rerollExpressionOnly()">🎲 表情・微変化更新</button>
@@ -1198,6 +1244,37 @@ const ITEM_COLORS = ["白", "アイボリー", "黒", "ベージュ", "ブラウ
 const BASIC_COLORS = new Set(["白", "アイボリー", "黒", "ベージュ", "ブラウン", "グレー", "ネイビー"]);
 const ITEM_SEASONS = ["春", "夏", "秋", "冬", "通年"];
 
+// 仕事用（クリニック受付）＋お出かけ用ブランドバッグの初期プリセット
+const DEFAULT_BAGS = [
+  { id: "bag_none", label: "なし（自宅のため不要／手ぶら）", purpose: "none",
+    prompt: "バッグは持たない" },
+  { id: "bag_work_clinic", label: "🏥【仕事用・クリニック受付】上品なグレージュ／黒レザートート", purpose: "work",
+    prompt: "クリニック受付の仕事用として使う、型崩れしない上品なグレージュ〜黒のきれいめレザートートバッグ（金具控えめ・清潔感がある大人デザイン）" },
+  { id: "bag_work_shoulder", label: "🏥【仕事用・クリニック受付】すっきりベージュショルダーバッグ", purpose: "work",
+    prompt: "クリニック受付の通勤・業務に合う、落ち着いたベージュのきれいめショルダーバッグ（上品で控えめな質感）" },
+  { id: "bag_out_mini_tote", label: "👜【お出かけ用】ハイブランド風 上品ミニハンドバッグ（アイボリー／黒）", purpose: "outing",
+    prompt: "お出かけ用のコンパクトで上品なブランド風ミニハンドバッグ（上質なスムースレザー、控えめな留め具でフェミニンコーデに合う）" },
+  { id: "bag_out_chain", label: "✨【お出かけ用】きれいめチェーン／レザーショルダーバッグ", purpose: "outing",
+    prompt: "お出かけ用の洗練された上品なショルダーバッグ（細身のチェーンまたはレザーストラップ、大人フェミニンな雰囲気）" },
+  { id: "bag_out_vanity", label: "🤎【お出かけ用】上品なブラウン／ベージュのミニバッグ", purpose: "outing",
+    prompt: "お出かけ用の落ち着いたブラウン〜ベージュの上品なミニバッグ（小ぶりながら存在感のあるきれいめデザイン）" }
+];
+
+// 試着室でのバッグ置き場＆着ていた服の置き方
+const FITTING_BAG_PLACES = [
+  { id: "bench", label: "試着室ベンチ・椅子の上に置いている", prompt: "試着室内のベンチまたは丸いスツールの上にバッグを丁寧に置いている" },
+  { id: "hook", label: "壁のフックに掛けている", prompt: "試着室壁面のフックにバッグを掛けている" },
+  { id: "floor_side", label: "足元・床の脇に置いている", prompt: "試着室の床の端・足元脇にバッグを邪魔にならないよう置いている" },
+  { id: "hand_hold", label: "手元に軽く持っている", prompt: "試着室でバッグを手元に軽く持っている" }
+];
+
+const FITTING_WORN_CLOTHS = [
+  { id: "folded_neat", label: "きっちりたたまれている", prompt: "脱いだ服はベンチや棚の上にきっちりきれいにたたんで置かれている" },
+  { id: "on_hanger", label: "ハンガーにかけている", prompt: "脱いだ服はハンガーにかけて試着室のフックに掛けられている" },
+  { id: "folded_bench", label: "たたんでベンチ端に置いている", prompt: "脱いだ服は小さくたたんでベンチの端に置かれている" },
+  { id: "hung_hook", label: "フックにかけている", prompt: "脱いだ服は壁のフックにかけられている" }
+];
+
 const DEFAULT_IDENTITY_PROMPT = `生っぽく、ごく軽い手ブレ、加工なし。
 被写体は添付画像①の26歳のモデル級にかわいい成人日本人女性「麗奈」。色白で自然なツヤのある透明肌、すっきりとした小顔の卵型。くっきり二重の大きな瞳と自然な涙袋、上品で親しみやすい雰囲気。控えめなピンクベージュのネイル。落ち着いたブラウンの髪色で、透け感のあるシースルーバングと顔周りの後れ毛が特徴。肩や腕が華奢なスレンダー体型で、デコルテがきれいに見えつつ自然なメリハリのある女性らしいスタイル。
 超高精細でリアルなiPhoneスナップ写真。広告写真やスタジオ写真のように作り込みすぎない自然な露出、現実的なHDR、細かなセンサー由来のノイズ、自然な背景ボケ。過剰なAI美化・CG感・イラスト感は避け、個人名や他人の顔・他人のプライバシー情報は入れない。`;
@@ -1262,7 +1339,7 @@ const TEXTURE_CHIPS = [
 ];
 
 const FITTING_ROOMS = [
-  { id: "fem", label: "きれいめフェミニン系（ベージュカーテン・暖色寄り光）", prompt: "きれいめブランドの試着室。淡いベージュの厚手遮光カーテン、真鍮風の小さなフックに脱いだ自分のコートとバッグが少しだけ掛かっている、肌が綺麗に見える柔らかい暖色寄りダウンライト" },
+  { id: "fem", label: "きれいめフェミニン系（ベージュカーテン・暖色寄り光）", prompt: "きれいめブランドの試着室。淡いベージュの厚手遮光カーテン、肌が綺麗に見える柔らかい暖色寄りダウンライト" },
   { id: "select", label: "大人セレクト系（木目壁・グレー床・上品な明るさ）", prompt: "大人セレクトショップの試着室。落ち着いた木目パネルの壁とグレーのカーペット床、端にほんのり丸いスツール、上品な明るさのダウンライト" },
   { id: "korean", label: "韓国・シンプル系（白壁・淡グレーカーテン・白寄り光）", prompt: "シンプルカジュアル店の試着室。すっきりした白い壁と淡いグレーのカーテン、明るく清潔感のある白寄り室内光" },
   { id: "dept", label: "百貨店・大人ブランド系（グレージュ壁・間接照明）", prompt: "百貨店の上品なブランドの試着室。グレージュの落ち着いた壁面、細身フレームの大きな鏡、間接照明が効いた少しリッチな空間" }
@@ -1279,8 +1356,8 @@ const HOME_ANCHORS = {
 const MICRO_VARIATIONS = {
   mirror_home: [
     "鏡に向かってやや左寄り立ち、窓からの柔らかい自然光が斜めに差し込む、足元はすっきり何もない状態",
-    "鏡から半歩だけ近い立ち位置、少し曇り空のフラットで優しい室内光、腕に通勤用の小ぶりなバッグを軽く掛ける",
-    "鏡に対してわずかに斜め立ち、スマホの角度が少しだけ傾いたラフなスナップ感、床の隅に小さなスリッパの端がわずかに映る",
+    "鏡から半歩だけ近い立ち位置、少し曇り空のフラットで優しい室内光、少しだけカメラが傾いたラフなスナップ感",
+    "鏡に対してわずかに斜め立ち、床の隅に小さなスリッパの端がわずかに映る、自然な光",
     "少しだけ引きの立ち位置、暖色寄りの室内灯がほんのり効いた落ち着いた明るさ、片手を自然に腰やポケット付近に添える",
     "鏡の中央よりやや右寄り立ち、朝の澄んだ明るい自然光、スマホをみぞおち付近で低めに構えた自然なアングル"
   ],
@@ -1292,21 +1369,21 @@ const MICRO_VARIATIONS = {
     "鏡の少し右寄り立ち、壁のポスター・広告や壁掛けハンガーの位置関係を変えずに、少し角度を変えた自然なスナップ感"
   ],
   mirror_ev: [
-    "エレベーター内の手すり近くに少し寄った立ち位置、天井ダウンライトが髪に軽くツヤを作る、小ぶりなバッグを肩掛け",
+    "エレベーター内の手すり近くに少し寄った立ち位置、天井ダウンライトが髪に軽くツヤを作る、バッグを肩掛けまたは腕掛け",
     "エレベーター中央よりやや後ろ立ち、少しだけ広角気味に収まるスナップ感、スマホを胸元やや低めに構える",
-    "エレベーターの角に軽く背を向けた斜めアングル、バッグを腕に掛けたお出かけ前の雰囲気、ごくわずかな手ブレ感",
+    "エレベーターの角に軽く背を向けた斜めアングル、お出かけ前の自然な雰囲気、ごくわずかな手ブレ感",
     "鏡に少し近づいた立ち位置、少し落ち着いた暖色寄りのエレベーター照明、手元のネイルとスマホケースが自然に映る",
-    "正面より少し右寄りに立って軽く首を傾げた自然な立ち位置、片手にミニトートやポーチを軽く持つ"
+    "正面より少し右寄りに立って軽く首を傾げた自然な立ち位置、バッグを軽く持つ"
   ],
   out_commute: [
-    "いつもの通勤路の落ち着いたグレー系ビル壁を背に、朝の澄んだ斜め日差しが髪に柔らかく当たる、少し下から見上げる自然な手持ち角度",
-    "いつもの通勤路のガラス面・柱の脇を背に、曇り空の柔らかい拡散光で肌が綺麗に見える、肩に通勤バッグのストラップが少し映る",
-    "いつもの駅へ向かう歩道脇（街路樹の緑や並木の気配が端にほんのりボケる）、少しだけカメラを左斜め上から構えた自然な距離感",
+    "いつもの通勤路を歩きながら〜壁脇で撮った寄り構図、朝の澄んだ斜め日差しが髪に柔らかく当たる、少し下から見上げる自然な手持ち角度",
+    "いつもの通勤路を歩く自然な流れの中で撮った構図、曇り空の柔らかい拡散光で肌が綺麗に見える、肩にバッグを掛けている",
+    "いつもの駅へ向かう歩道を歩きながら（街路樹の緑や並木の気配が端にほんのりボケる）、少しだけカメラを左斜め上から構えた自然な距離感",
     "いつもの通勤ルートの少し日陰になった壁際、夕方の柔らかな帰り道光が頬にうっすら当たる、ほんの少し風が前髪を揺らす感じ",
-    "いつもの通勤路の白〜ベージュ系エントランス外壁脇、片手にテイクアウトのホットドリンクを軽く持ち、少し角度を変えたスナップ感"
+    "いつもの通勤路の白〜ベージュ系エントランス脇、少し角度を変えた自然な通勤スナップ感"
   ],
   mirror_fitting: [
-    "試着室の鏡から半歩引いた立ち位置、フックに自分のバッグが少しだけ覗く、わずかに斜め向き",
+    "試着室の鏡から半歩引いた立ち位置、わずかに斜め向き、鏡に映る空間の奥行きを自然に活かす",
     "鏡に少し近づいた距離感、カーテンのドレープが端に柔らかく映る、スマホを胸元低めで自然に構える",
     "少し左寄りに立って片足に重心を乗せた自然な立ち姿、試着室のダウンライトが優しく当たる"
   ],
@@ -1328,40 +1405,40 @@ const MICRO_VARIATIONS = {
 };
 
 const PLACES = [
-  { id: "mirror_home", cat: "mirror", icon: "🪞", name: "自宅の姿見", sub: "白フレーム全身鏡・微変化あり", short: "自宅姿見", mirror: true, home: true, hasRef: false, isGymRef: false, isOuting: false, indoor: true, allowOuter: true, allowMask: true, defTime: "朝",
+  { id: "mirror_home", cat: "mirror", icon: "🪞", name: "自宅の姿見", sub: "白フレーム全身鏡・バッグ不要", short: "自宅姿見", mirror: true, home: true, hasRef: false, isGymRef: false, isOuting: false, isWalking: false, indoor: true, allowOuter: true, allowMask: true, defTime: "朝",
     bgPrompt: "自宅のいつもの白い細フレーム全身鏡越し。白い壁と明るい木目床を背に、余計な生活感は抑えつつ全身ファッションと顔が綺麗に見える構図" },
-  { id: "mirror_gym_locker", cat: "mirror", icon: "🏋️‍♀️", name: "ジム姿見（固定背景）", sub: "ポスター・ハンガー維持・微変化あり", short: "ジム姿見", mirror: true, home: false, hasRef: false, isGymRef: true, isOuting: true, indoor: true, isGym: true, allowOuter: true, allowMask: true, defTime: "夜",
+  { id: "mirror_gym_locker", cat: "mirror", icon: "🏋️‍♀️", name: "ジム姿見（固定背景）", sub: "ポスター・ハンガー維持・微変化あり", short: "ジム姿見", mirror: true, home: false, hasRef: false, isGymRef: true, isOuting: true, isWalking: false, indoor: true, isGym: true, allowOuter: true, allowMask: true, defTime: "夜",
     bgPrompt: "いつものジムの鏡越し。固定背景写真の空間・照明・壁に貼ってある広告やポスター・壁掛けハンガーなどはそのまま維持する（他客・個人名なし）" },
-  { id: "mirror_ev", cat: "mirror", icon: "🛗", name: "自宅エレベーター鏡", sub: "いつものマンション・微変化あり", short: "自宅エレベーター", mirror: true, home: false, hasRef: false, isGymRef: false, isOuting: false, indoor: true, allowOuter: true, allowMask: true, defTime: "朝",
+  { id: "mirror_ev", cat: "mirror", icon: "🛗", name: "自宅エレベーター鏡", sub: "いつものマンション・微変化あり", short: "自宅エレベーター", mirror: true, home: false, hasRef: false, isGymRef: false, isOuting: false, isWalking: false, indoor: true, allowOuter: true, allowMask: true, defTime: "朝",
     bgPrompt: "他に誰もいないいつもの綺麗な自宅マンションのエレベーター内の鏡越し。落ち着いた木目とシルバーの壁面・細い手すりだけ（階数表示や文字はボカす）" },
-  { id: "mirror_fitting", cat: "mirror", icon: "🛍️", name: "お店の試着室", sub: "4種ランダム・顔出し", short: "試着室", mirror: true, home: false, hasRef: false, isGymRef: false, isOuting: true, indoor: true, isFitting: true, allowOuter: true, allowMask: true, defTime: "昼",
+  { id: "mirror_fitting", cat: "mirror", icon: "🛍️", name: "お店の試着室", sub: "バッグ＆着ていた服の置き場指定", short: "試着室", mirror: true, home: false, hasRef: false, isGymRef: false, isOuting: true, isWalking: false, indoor: true, isFitting: true, allowOuter: true, allowMask: true, defTime: "昼",
     bgPrompt: "" },
-  { id: "mirror_pilates", cat: "mirror", icon: "🧘‍♀️", name: "ピラティス大鏡", sub: "白壁・自然光・顔出し", short: "ピラティス", mirror: true, home: false, hasRef: false, isGymRef: false, isOuting: true, indoor: true, isGym: true, allowOuter: false, allowMask: true, defTime: "昼",
+  { id: "mirror_pilates", cat: "mirror", icon: "🧘‍♀️", name: "ピラティス大鏡", sub: "白壁・自然光・顔出し", short: "ピラティス", mirror: true, home: false, hasRef: false, isGymRef: false, isOuting: true, isWalking: false, indoor: true, isGym: true, allowOuter: false, allowMask: true, defTime: "昼",
     bgPrompt: "清潔感のあるピラティススタジオの大きな姿見越し。白い壁と窓からの柔らかい自然光、端にほんのりマットやマシンが強くボケて映る程度（他利用者・ロゴ文字なし）" },
-  { id: "home_bath", cat: "mirror", icon: "🫧", name: "自宅・脱衣所", sub: "固定部屋・鏡越し", short: "脱衣所", mirror: true, home: true, hasRef: true, isGymRef: false, isOuting: false, refLabel: "脱衣所", indoor: true, allowOuter: false, allowMask: false, defTime: "夜",
+  { id: "home_bath", cat: "mirror", icon: "🫧", name: "自宅・脱衣所", sub: "固定部屋・バッグ不要", short: "脱衣所", mirror: true, home: true, hasRef: true, isGymRef: false, isOuting: false, isWalking: false, refLabel: "脱衣所", indoor: true, allowOuter: false, allowMask: false, defTime: "夜",
     bgPrompt: "自宅脱衣所の鏡越し寄り構図（左すりガラス扉・右白棚の気配だけを最小限に抑えて自然にボカす）" },
 
-  { id: "home_living", cat: "home", icon: "🛋️", name: "自宅・リビング", sub: "固定・グレーソファ暖色", short: "リビング", mirror: false, home: true, hasRef: true, isGymRef: false, isOuting: false, refLabel: "リビング", indoor: true, allowOuter: false, allowMask: false, defTime: "夜",
+  { id: "home_living", cat: "home", icon: "🛋️", name: "自宅・リビング", sub: "固定・バッグ不要", short: "リビング", mirror: false, home: true, hasRef: true, isGymRef: false, isOuting: false, isWalking: false, refLabel: "リビング", indoor: true, allowOuter: false, allowMask: false, defTime: "夜",
     bgPrompt: "自宅リビングのライトグレーソファ付近の寄り構図（背景は極力映さず、暖色光と白壁・ソファの質感だけがボケる）" },
-  { id: "home_bed", cat: "home", icon: "🛏️", name: "自宅・寝室", sub: "固定・白シーツ暖色", short: "寝室", mirror: false, home: true, hasRef: true, isGymRef: false, isOuting: false, refLabel: "寝室", indoor: true, allowOuter: false, allowMask: false, defTime: "夜",
+  { id: "home_bed", cat: "home", icon: "🛏️", name: "自宅・寝室", sub: "固定・バッグ不要", short: "寝室", mirror: false, home: true, hasRef: true, isGymRef: false, isOuting: false, isWalking: false, refLabel: "寝室", indoor: true, allowOuter: false, allowMask: false, defTime: "夜",
     bgPrompt: "自宅寝室の白シーツ・ダークブラウンヘッドボード付近の寄り構図（背景は極力映さず、暖色光の陰影だけが柔らかく広がる）" },
-  { id: "home_entrance", cat: "home", icon: "🚪", name: "自宅・玄関", sub: "固定・濃茶木目ドア", short: "玄関", mirror: false, home: true, hasRef: true, isGymRef: false, isOuting: false, refLabel: "玄関", indoor: false, allowOuter: true, allowMask: true, defTime: "朝",
+  { id: "home_entrance", cat: "home", icon: "🚪", name: "自宅・玄関", sub: "固定・濃茶木目ドア", short: "玄関", mirror: false, home: true, hasRef: true, isGymRef: false, isOuting: false, isWalking: false, refLabel: "玄関", indoor: false, allowOuter: true, allowMask: true, defTime: "朝",
     bgPrompt: "自宅玄関のダークブラウン横木目ドアと白壁をすぐ背にした寄り構図（背景は極力映さず大きくボカす）" },
-  { id: "home_kitchen", cat: "home", icon: "🍳", name: "自宅・キッチン", sub: "固定・白天板＆濃茶収納", short: "キッチン", mirror: false, home: true, hasRef: true, isGymRef: false, isOuting: false, refLabel: "キッチン", indoor: true, allowOuter: false, allowMask: false, defTime: "夜",
+  { id: "home_kitchen", cat: "home", icon: "🍳", name: "自宅・キッチン", sub: "固定・バッグ不要", short: "キッチン", mirror: false, home: true, hasRef: true, isGymRef: false, isOuting: false, isWalking: false, refLabel: "キッチン", indoor: true, allowOuter: false, allowMask: false, defTime: "夜",
     bgPrompt: "自宅キッチンの白壁・白天板前での寄り構図（設備の細部は極力映さず表情と手元中心）" },
 
-  { id: "out_commute", cat: "out", icon: "🚃", name: "通勤のいつもの場所", sub: "通勤路・毎回微変化あり", short: "通勤のいつもの場所", mirror: false, home: false, hasRef: false, isGymRef: false, isOuting: true, indoor: false, isOutdoor: true, allowOuter: true, allowMask: true, defTime: "朝",
-    bgPrompt: "いつもの通勤ルートにある落ち着いたビル外壁や歩道脇の寄り構図。背景は極力映さず壁面・ガラス・街路樹の気配だけを大きくボカす（看板・駅名・通行人は一切入れない）" },
-  { id: "out_car_day", cat: "out", icon: "🚗", name: "ドライブ車内(昼)", sub: "自然光・背景最小限", short: "ドライブ昼", mirror: false, home: false, hasRef: false, isGymRef: false, isOuting: true, indoor: true, isCar: true, allowOuter: true, allowMask: true, defTime: "昼",
+  { id: "out_commute", cat: "out", icon: "🚃", name: "通勤のいつもの場所", sub: "歩行シチュ・バッグ必須", short: "通勤のいつもの場所", mirror: false, home: false, hasRef: false, isGymRef: false, isOuting: true, isWalking: true, indoor: false, isOutdoor: true, allowOuter: true, allowMask: true, defTime: "朝",
+    bgPrompt: "いつもの通勤ルートを歩きながら〜ビル外壁・歩道脇で撮った寄り構図。背景は極力映さず壁面・ガラス・街路樹の気配だけを大きくボカす（看板・駅名・通行人は一切入れない）" },
+  { id: "out_car_day", cat: "out", icon: "🚗", name: "ドライブ車内(昼)", sub: "自然光・背景最小限", short: "ドライブ昼", mirror: false, home: false, hasRef: false, isGymRef: false, isOuting: true, isWalking: false, indoor: true, isCar: true, allowOuter: true, allowMask: true, defTime: "昼",
     bgPrompt: "ドライブ中の車内シートに座った寄り構図。背景は極力映さず、シート背もたれ・肩にかかるシートベルト・サイドウィンドウからの明るい自然光と強くボケた外の景色だけ。他の乗員・ハンドル・ナビ画面は一切映さない" },
-  { id: "out_car_night", cat: "out", icon: "🌃", name: "ドライブ車内(夜)", sub: "街明かり玉ボケ", short: "ドライブ夜", mirror: false, home: false, hasRef: false, isGymRef: false, isOuting: true, indoor: true, isCar: true, allowOuter: true, allowMask: true, defTime: "夜",
+  { id: "out_car_night", cat: "out", icon: "🌃", name: "ドライブ車内(夜)", sub: "街明かり玉ボケ", short: "ドライブ夜", mirror: false, home: false, hasRef: false, isGymRef: false, isOuting: true, isWalking: false, indoor: true, isCar: true, allowOuter: true, allowMask: true, defTime: "夜",
     bgPrompt: "夜のドライブ車内シートに座った寄り構図。背景は極力映さず、暗い車内シートと窓外の街灯の柔らかな玉ボケ、ほのかな光が顔に落ちる程度。他の乗員・ハンドル・ナビ画面は一切映さない" },
-  { id: "out_cafe", cat: "out", icon: "☕", name: "淡色カフェ角席", sub: "壁背負い・基本脱ぎ", short: "淡色カフェ", mirror: false, home: false, hasRef: false, isGymRef: false, isOuting: true, indoor: true, isShop: true, allowOuter: false, allowMask: false, defTime: "昼",
+  { id: "out_cafe", cat: "out", icon: "☕", name: "淡色カフェ角席", sub: "壁背負い・基本脱ぎ", short: "淡色カフェ", mirror: false, home: false, hasRef: false, isGymRef: false, isOuting: true, isWalking: false, indoor: true, isShop: true, allowOuter: false, allowMask: false, defTime: "昼",
     bgPrompt: "淡いベージュの塗り壁をすぐ背にしたカフェ角席の寄り構図。背景は極力映さず壁面と横からの柔らかな自然光、手前のカフェラテの縁が少し映る程度（店名・他客なし）" },
-  { id: "out_bistro", cat: "out", icon: "🍷", name: "夜ビストロ壁際", sub: "暖色照明・基本脱ぎ", short: "夜ビストロ", mirror: false, home: false, hasRef: false, isGymRef: false, isOuting: true, indoor: true, isShop: true, allowOuter: false, allowMask: false, defTime: "夜",
+  { id: "out_bistro", cat: "out", icon: "🍷", name: "夜ビストロ壁際", sub: "暖色照明・基本脱ぎ", short: "夜ビストロ", mirror: false, home: false, hasRef: false, isGymRef: false, isOuting: true, isWalking: false, indoor: true, isShop: true, allowOuter: false, allowMask: false, defTime: "夜",
     bgPrompt: "暗めの木目壁をすぐ背にしたビストロ席の寄り構図。背景は極力映さず控えめな暖色間接照明と強くボケた店の明かりだけ（他客なし）" },
-  { id: "out_ilumi", cat: "out", icon: "✨", name: "冬イルミ遠景", sub: "壁背負い・暖色玉ボケ", short: "冬イルミ", mirror: false, home: false, hasRef: false, isGymRef: false, isOuting: true, indoor: false, isOutdoor: true, allowOuter: true, allowMask: true, defTime: "夜",
-    bgPrompt: "夜の街中で建物の暗い壁面をすぐ背にした寄り構図。背景は極力映さず、端の方に暖色シャンパンゴールドのイルミネーションが丸い玉ボケでわずかに滲む程度" }
+  { id: "out_ilumi", cat: "out", icon: "✨", name: "冬イルミ遠景", sub: "歩行＆夜景・バッグ必須", short: "冬イルミ", mirror: false, home: false, hasRef: false, isGymRef: false, isOuting: true, isWalking: true, indoor: false, isOutdoor: true, allowOuter: true, allowMask: true, defTime: "夜",
+    bgPrompt: "夜の街中を歩きながら建物の暗い壁面を背にした寄り構図。背景は極力映さず、端の方に暖色シャンパンゴールドのイルミネーションが丸い玉ボケでわずかに滲む程度" }
 ];
 
 const BG_AMOUNTS = [
@@ -1421,28 +1498,28 @@ const PROPOSALS = {
     {
       talk: "「ねえ、今日はお出かけ前にいつもの姿見で撮らない？お気に入りの白アウターを前開きにして、中のニットが見えるようにしたら絶対かわいいと思うな！」",
       placeId: "mirror_home", seqId: "front_back", pairRole: "front_back_side", time: "朝",
-      outerMode: "text", outerId: "fav_white_down", outerFront: "open", mask: false,
+      outerMode: "text", outerId: "fav_white_down", outerFront: "open", mask: false, bagId: "bag_none",
       memo: "きれいめニット×スカート（白アウター前開きで中のコーデ見せ）",
       textures: ["thin_knit", "skirt_drape"]
     },
     {
-      talk: "「そろそろ通勤のいつもの場所でも撮りたい気分！秋冬っぽく血色ベージュの立体マスクにして、目元だけでふわっと笑う感じどうかな？」",
+      talk: "「そろそろ通勤のいつもの場所でも撮りたい気分！仕事用バッグと血色ベージュの立体マスクにして、歩きながら自然に撮るのどうかな？」",
       placeId: "out_commute", seqId: "expr_diff", pairRole: "auto", time: "朝",
-      outerMode: "text", outerId: "camel_chester", outerFront: "open", mask: true,
+      outerMode: "text", outerId: "camel_chester", outerFront: "open", mask: true, bagId: "bag_work_clinic",
       memo: "通勤きれいめオフィスフェミニン",
       textures: ["smooth_blouse"]
     },
     {
       talk: "「ジム姿見、ライトがきれいだから今日は運動後のツヤ肌っぽく撮ってみない？1枚目は全身、2枚目は髪を耳にかける仕草とか自然で良さそう！」",
       placeId: "mirror_gym_locker", seqId: "gesture", pairRole: "full_hair", time: "夜",
-      outerMode: "off", outerFront: "open", mask: false,
+      outerMode: "off", outerFront: "open", mask: false, bagId: "bag_out_mini_tote",
       memo: "すっきりシルエットのジム・ピラティスウェア",
       textures: ["stretch_top", "body_fit"]
     },
     {
-      talk: "「自宅エレベーターの鏡、ちょっとラフでおしゃれじゃない？今日はバッグ持って、1枚目はカメラ目線、2枚目はスマホ画面を見る伏し目でいこうよ！」",
+      talk: "「自宅エレベーターの鏡、ちょっとラフでおしゃれじゃない？1枚目はカメラ目線、2枚目はスマホ画面を見る伏し目でいこうよ！」",
       placeId: "mirror_ev", seqId: "gaze_diff", pairRole: "auto", time: "昼",
-      outerMode: "text", outerId: "tweed_short", outerFront: "open", mask: false,
+      outerMode: "text", outerId: "tweed_short", outerFront: "open", mask: false, bagId: "bag_none",
       memo: "休日のお出かけ上品フェミニンコーデ",
       textures: ["rib_mat", "skirt_drape"]
     }
@@ -1451,21 +1528,21 @@ const PROPOSALS = {
     {
       talk: "「今日はいつもの清楚な感じとちょっとギャップ出してみない？オフショル気味の薄手ニットで、自宅姿見の全身と上半身の2枚なんてどうかな？」",
       placeId: "mirror_home", seqId: "ad_mirror", pairRole: "full_upper", time: "夜",
-      outerMode: "off", outerFront: "open", mask: false,
+      outerMode: "off", outerFront: "open", mask: false, bagId: "bag_none",
       memo: "オフショルダー気味の薄手フィットニット×ミニスカート",
       textures: ["thin_knit", "body_fit"]
     },
     {
       talk: "「夜のリビングで、大きめのシャツをラフに羽織ったリラックス感って良くない？暖色ランプだけで、立ち姿とソファに座った姿の2枚撮ってみたいな。」",
       placeId: "home_living", seqId: "ad_sit", pairRole: "stand_sit", time: "夜",
-      outerMode: "off", outerFront: "open", mask: false,
+      outerMode: "off", outerFront: "open", mask: false, bagId: "bag_none",
       memo: "ゆったりめの大きめ白シャツ×フィット感のあるインナー・ショート丈ボトム",
       textures: ["smooth_blouse", "sit_wrinkle"]
     },
     {
       talk: "「撮影の合間っぽい自然なカットも好きかも！部屋着っぽいきれいめカーディガンで、全身と髪を整える仕草を撮ったらリアルじゃない？」",
       placeId: "home_bed", seqId: "ad_between", pairRole: "full_hair", time: "夜",
-      outerMode: "off", outerFront: "open", mask: false,
+      outerMode: "off", outerFront: "open", mask: false, bagId: "bag_none",
       memo: "柔らかい素材のきれいめルームウェア＋カーディガン",
       textures: ["thin_knit", "body_fit"]
     }
@@ -1474,28 +1551,27 @@ const PROPOSALS = {
     {
       talk: "「今日はちょっと大人っぽく雰囲気を変えてみたいな。黒のタイトニットにミニスカートとタイツを合わせて、シックな鏡越し写真なんてどうかな？」",
       placeId: "mirror_home", seqId: "ad_mirror", pairRole: "front_back_side", time: "夜",
-      outerMode: "off", outerFront: "open", mask: false,
+      outerMode: "off", outerFront: "open", mask: false, bagId: "bag_none",
       memo: "黒のタイトなリブニット×ミニスカート×程よい厚みの黒タイツ",
       textures: ["rib_mat", "tights_thick", "tights_sheen", "body_fit"]
     },
     {
       talk: "「あえて顔を写さない『脚元フォーカス』やってみない？ミニスカートと微光沢タイツのライン、2枚目は足元アップにしたらすごく大人っぽくなると思う！」",
       placeId: "mirror_home", seqId: "ad_faceless", pairRole: "skirt_foot", facelessId: "skirt_tights", time: "夜",
-      outerMode: "off", outerFront: "open", mask: false,
+      outerMode: "off", outerFront: "open", mask: false, bagId: "bag_none",
       memo: "黒〜ダークトーンのミニスカート×上品な光沢タイツ×きれいめブーツ",
       textures: ["tights_thick", "tights_sheen", "skirt_drape"]
     },
     {
       talk: "「夜の間接照明で、サテン系の滑らかなトップスを着て振り返りショット撮りたいな。1枚目は背面シルエット、2枚目は肩越しに落ち着いた表情で！」",
       placeId: "home_living", seqId: "ad_back", pairRole: "back_turn", time: "夜",
-      outerMode: "off", outerFront: "open", mask: false,
+      outerMode: "off", outerFront: "open", mask: false, bagId: "bag_none",
       memo: "落ち着いた色の滑らかなサテン系トップス×タイトスカート",
       textures: ["smooth_blouse", "opaque_thin", "body_fit"]
     }
   ]
 };
 
-// 髪型バリエーション拡充
 const HAIRS = [
   "ストレートセミロング（下ろし・自然な後れ毛）",
   "毛先ゆる巻きセミロング（大人フェミニン）",
@@ -1522,7 +1598,7 @@ const MAKEUPS = [
 ];
 
 /* =========================================================
-   状態変数（眼鏡・Watch・AirPodsはランダム更新で変えない）
+   状態変数
    ========================================================= */
 let appMode = "normal";
 let darkStyle = "gap";
@@ -1539,7 +1615,6 @@ let undoStack = [];
 let proposalIdx = { normal: 0, gap: 0, mature: 0 };
 let lastTextUndoTime = 0;
 
-// 小物状態（眼鏡は基本OFF、Watchは基本ON、AirPodsは基本OFF＝お出かけ時のみON）
 let accState = { glasses: false, watch: true, airpods: false };
 
 let closetFilterCat = "すべて";
@@ -1556,6 +1631,68 @@ function isFacelessMode() {
   return selectedSeqId === "ad_faceless" || selectedSeqId === "faceless_both";
 }
 
+/* =========================================================
+   バッグ保存＆ドロップダウン管理（v3.8）
+   ========================================================= */
+function getCustomBags() {
+  try { return JSON.parse(lsGet("reina_v38_custom_bags", "[]")); } catch (e) { return []; }
+}
+function saveCustomBags(arr) {
+  lsSet("reina_v38_custom_bags", JSON.stringify(arr));
+}
+function getAllBags() {
+  return [...DEFAULT_BAGS, ...getCustomBags()];
+}
+function bagById(id) {
+  return getAllBags().find(b => b.id === id) || DEFAULT_BAGS[0];
+}
+function renderBagSelect(selectId) {
+  const sel = document.getElementById("bagSel");
+  const cur = selectId || sel.value || "bag_none";
+  const all = getAllBags();
+  sel.innerHTML = all.map(b => `<option value="${esc(b.id)}">${esc(b.label)}</option>`).join("");
+  if (all.some(b => b.id === cur)) sel.value = cur;
+}
+function toggleBagSaveForm(force) {
+  const form = document.getElementById("bagSaveForm");
+  const show = typeof force === "boolean" ? force : form.style.display !== "block";
+  form.style.display = show ? "block" : "none";
+}
+function registerCustomBag() {
+  const name = document.getElementById("newBagName").value.trim();
+  if (!name) { showToast("バッグ名を入力してください"); return; }
+  const purpose = document.getElementById("newBagPurpose").value;
+  const desc = document.getElementById("newBagDesc").value.trim();
+  const prefix = purpose === "work" ? "🏥【仕事用】" : "👜【お出かけ用】";
+  const newBag = {
+    id: "cbag_" + Date.now(),
+    label: `${prefix}${name}`,
+    purpose,
+    prompt: `${purpose === "work" ? "クリニック受付の仕事用として使う" : "お出かけ用の"}ブランドバッグ「${name}」${desc ? "（" + desc + "）" : ""}`
+  };
+  const next = [...getCustomBags(), newBag];
+  saveCustomBags(next);
+  document.getElementById("newBagName").value = "";
+  document.getElementById("newBagDesc").value = "";
+  toggleBagSaveForm(false);
+  renderBagSelect(newBag.id);
+  syncAll();
+  showToast(`👜「${name}」を保存しました！`);
+}
+function applyDefaultBagForPlace(p) {
+  const sel = document.getElementById("bagSel");
+  if (p.home || p.id === "mirror_ev") {
+    sel.value = "bag_none";
+  } else if (p.id === "out_commute") {
+    sel.value = "bag_work_clinic";
+  } else if (p.isOuting && sel.value === "bag_none") {
+    sel.value = "bag_out_mini_tote";
+  }
+}
+
+/* =========================================================
+   小物（眼鏡・Watch・AirPods）
+   ========================================================= */
 function updateAccessoryUI() {
   const map = [
     ["glasses", "accGlassesBtn", "accGlassesSt"],
@@ -1568,18 +1705,14 @@ function updateAccessoryUI() {
     document.getElementById(stId).textContent = on ? "ON" : "OFF";
   });
 }
-
 function toggleAccessory(key) {
   pushUndo();
   accState[key] = !accState[key];
   updateAccessoryUI();
   syncAll();
 }
-
 function applyDefaultAccessoriesForPlace(p) {
-  // 部屋（home系・脱衣所・エレベーター）ではAirPodsはOFF（違和感防止）、お出かけはON
   accState.airpods = !!p.isOuting;
-  // お出かけではApple Watchも基本ON（自宅部屋でも必要なら維持／お出かけ時はON）
   if (p.isOuting) accState.watch = true;
   updateAccessoryUI();
 }
@@ -2176,6 +2309,9 @@ function snapshotState() {
   return {
     appMode, darkStyle, currentSeason, selectedPlaceId, selectedSeqId,
     outerMode, outerFront,
+    bagSel: document.getElementById("bagSel").value,
+    fittingBagPlace: document.getElementById("fittingBagPlace").value,
+    fittingWornCloth: document.getElementById("fittingWornCloth").value,
     accState: { ...accState },
     activeClosetCoord: activeClosetCoord ? { ...activeClosetCoord } : null,
     savedOuterSel: document.getElementById("savedOuterSel").value,
@@ -2234,6 +2370,9 @@ function undoState() {
   document.getElementById("btnAW").classList.toggle("active", currentSeason === "aw");
   document.getElementById("btnSS").classList.toggle("active", currentSeason === "ss");
 
+  document.getElementById("bagSel").value = st.bagSel;
+  document.getElementById("fittingBagPlace").value = st.fittingBagPlace;
+  document.getElementById("fittingWornCloth").value = st.fittingWornCloth;
   document.getElementById("savedOuterSel").value = st.savedOuterSel;
   document.getElementById("outerSel").value = st.outerSel;
   updateOuterUI();
@@ -2382,6 +2521,7 @@ function adoptProposal() {
   document.getElementById("pairRoleSel").value = item.pairRole || "auto";
   if (item.facelessId) document.getElementById("facelessSel").value = item.facelessId;
   document.getElementById("outfitMemo").value = item.memo || "";
+  if (item.bagId) document.getElementById("bagSel").value = item.bagId;
 
   outerMode = item.outerMode || "off";
   outerFront = item.outerFront || "open";
@@ -2609,6 +2749,7 @@ function selectPlace(id) {
   if (p.isGym) document.getElementById("hairSel").value = pick([HAIRS[4], HAIRS[9], HAIRS[13]]);
   else if (p.id === "home_bath") document.getElementById("hairSel").value = HAIRS[13];
 
+  applyDefaultBagForPlace(p);
   applyDefaultAccessoriesForPlace(p);
   renderPlaces();
   renderSeqGrid();
@@ -2627,6 +2768,17 @@ function updatePlaceSubUI() {
   document.getElementById("povWrap").style.display = !p.mirror ? "flex" : "none";
   document.getElementById("facelessSubWrap").style.display = isFacelessMode() ? "block" : "none";
   document.getElementById("phoneRuleBadge").textContent = p.mirror ? "📱 鏡越しスマホあり" : "🚫 スマホ画角外";
+
+  const noteEl = document.getElementById("bagContextNote");
+  if (p.home || p.id === "mirror_ev") {
+    noteEl.textContent = "🏠 自宅・室内：バッグなし（不要）が基本です。";
+  } else if (p.isWalking) {
+    noteEl.textContent = "🚶‍♀️ 歩行シチュエーション：バッグは必須です（通勤用またはお出かけ用を選択）。";
+  } else if (p.isFitting) {
+    noteEl.textContent = "🛍️ 試着室：バッグ置き場＆着ていた服の置き方を下で指定できます。";
+  } else {
+    noteEl.textContent = "👜 お出かけ・外出：用途に合ったバッグを選ぶと自然になります。";
+  }
 }
 
 function rerollFittingRoom(silent) {
@@ -2689,7 +2841,7 @@ function autoMakeupByContext() {
 }
 
 /* =========================================================
-   表情・ポーズ生成（眼鏡・Watch・AirPodsはランダム更新で変えない）
+   表情・ポーズ生成
    ========================================================= */
 function buildPartsCutForPlace(p, time) {
   const isAW = currentSeason === "aw";
@@ -2697,15 +2849,15 @@ function buildPartsCutForPlace(p, time) {
   const map = {
     mirror_home: `顔は映さない姿見パーツカット。白クリアケースiPhoneを持つピンクベージュネイルの手元${watchHint}と、1枚目と同じ服装のウエスト・シルエットを切り取る`,
     mirror_gym_locker: `顔は映さないジム姿見パーツカット。1枚目と同じウェアや服装のシルエットと白クリアケースiPhoneを持つ手元${watchHint}`,
-    mirror_ev: `顔は映さない自宅エレベーター鏡パーツカット。1枚目と同じ服装の袖口・バッグと白クリアケースiPhoneを持つ手元${watchHint}`,
+    mirror_ev: `顔は映さない自宅エレベーター鏡パーツカット。1枚目と同じ服装の袖口と白クリアケースiPhoneを持つ手元${watchHint}`,
     mirror_fitting: `顔は映さない試着室パーツカット。白クリアケースiPhoneを持つ手元${watchHint}と、1枚目と同じ試着アイテムの素材感・シルエットを切り取る`,
     mirror_pilates: `顔は映さないピラティス大鏡パーツカット。1枚目と同じウェアのウエストラインと白クリアケースiPhoneを持つ手元${watchHint}`,
     home_bath: "顔は映さない脱衣所パーツカット。1枚目と同じ室内着の襟元・鎖骨とピンクベージュネイルの手元",
     home_living: `顔は映さない自宅リビングの超寄りパーツカット。${time==="夜"?"暖色フロアランプ1灯のみの薄暗い空間で":""}1枚目と同じ服装の袖口と、温かいマグカップを包む手元${watchHint}`,
     home_bed: "顔は映さない寝室パーツカット。白いシーツの上で1枚目と同じ部屋着の裾と足元・手元",
-    home_entrance: `顔は映さない玄関パーツカット。1枚目と同じ服装の袖口とバッグを持つ手元${watchHint}`,
+    home_entrance: `顔は映さない玄関パーツカット。1枚目と同じ服装の袖口と手元${watchHint}`,
     home_kitchen: `顔は映さない自宅キッチン手元カット。1枚目と同じ服装の袖口と手元${watchHint}`,
-    out_commute: isAW ? `目元より上を画角外にした通勤カット。1枚目と同じ服装の襟元・通勤バッグを持つ手元${watchHint}（背景は壁のみ）` : `顔は映さない通勤手元カット。1枚目と同じ服装の袖口と通勤バッグを持つ手元${watchHint}`,
+    out_commute: isAW ? `目元より上を画角外にした通勤カット。1枚目と同じ服装の襟元・バッグを持つ手元${watchHint}（背景は壁のみ）` : `顔は映さない通勤手元カット。1枚目と同じ服装の袖口とバッグを持つ手元${watchHint}`,
     out_car_day: `顔は映さないドライブ車内パーツカット。肩にかかるシートベルトと1枚目と同じ服装の襟元・手元${watchHint}（窓外は強くボケ・他乗員なし）`,
     out_car_night: `顔は映さない夜ドライブ車内パーツカット。街明かりがわずかに滲む窓際、1枚目と同じ服装の袖口と手元${watchHint}`,
     out_cafe: `顔は映さないカフェ手元カット。ピンクベージュネイルの両手でカップを包む手元${watchHint}と1枚目と同じ服装の袖口`,
@@ -2828,7 +2980,6 @@ function rollExpressionsForCurrentSeq() {
   document.getElementById("expr2").value = e2;
 }
 
-// ランダム更新：表情・ポーズと微変化のみ更新。眼鏡・Apple Watch・AirPodsは維持
 function rerollExpressionOnly() {
   pushUndo();
   const p = placeById(selectedPlaceId);
@@ -2850,7 +3001,7 @@ function rerollExpressionOnly() {
     rollExpressionsForCurrentSeq();
   }
   syncAll();
-  showToast("表情・微変化を更新しました（小物・場所・服・髪型は維持）");
+  showToast("表情・微変化を更新しました（バッグ・小物・場所・服は維持）");
 }
 
 /* =========================================================
@@ -2865,8 +3016,10 @@ function copyConsultPrompt() {
   const seasonTxt = currentSeason === "aw" ? "秋冬" : "春夏";
   const modeTxt = appMode === "dark" ? `AFTER DARK・${darkStyle === "gap" ? "GAP" : "MATURE"}雰囲気` : "通常コーデ";
   const clItems = getActiveClosetItems();
+  const bag = bagById(document.getElementById("bagSel").value);
 
   const accList = [
+    ...(bag.purpose !== "none" ? [bag.label] : []),
     ...(accState.glasses ? ["愛用メガネ"] : []),
     ...(accState.watch ? ["Apple Watch"] : []),
     ...(accState.airpods ? ["AirPods"] : [])
@@ -2889,7 +3042,7 @@ function copyConsultPrompt() {
     `麗奈、今度【${seasonTxt}・${t}の${p.short}／${modeTxt}】で撮ろうと思ってるんだけど、このコーデどうかな？`,
     ...(clItems.length ? [`クローゼット着回し候補：${clItems.map(i => `${i.category}「${i.name}(${i.color})」`).join("・")}`] : ["（ECスクショ添付）"]),
     ...(outerTxt ? [`アウター予定：${outerTxt}`] : []),
-    ...(accList.length ? [`小物：${accList.join("・")}`] : []),
+    ...(accList.length ? [`バッグ・小物：${accList.join("・")}`] : []),
     ...(maskTxt ? [`マスク予定：${maskTxt}`] : []),
     ...(memo ? [`補足メモ：${memo}`] : []),
     ...(chips.length ? [`着こなし：${chips.join("・")}`] : []),
@@ -2900,10 +3053,18 @@ function copyConsultPrompt() {
 }
 
 /* =========================================================
-   軽い整合チェック
+   軽い整合チェック（歩行シチュのバッグ必須チェック含む）
    ========================================================= */
 function checkConsistency(p, refCount) {
   const warns = [];
+  const bag = bagById(document.getElementById("bagSel").value);
+
+  if (p.isWalking && bag.purpose === "none") {
+    warns.push(`${p.short}（歩行シチュ）ですがバッグが「なし」になっています（必須推奨）`);
+  }
+  if (p.home && bag.purpose !== "none") {
+    warns.push(`${p.short}（自宅）ですがバッグが選択されています（自宅は通常不要）`);
+  }
   if (currentSeason === "ss" && (activeChips.has("winter_item") || outerMode !== "off")) {
     warns.push("春夏設定ですが冬アウター／冬小物が選ばれています");
   }
@@ -2937,9 +3098,11 @@ function checkConsistency(p, refCount) {
 function buildPromptData() {
   const p = placeById(selectedPlaceId);
   const t = document.getElementById("timeSel").value;
+  const bag = bagById(document.getElementById("bagSel").value);
   const clItems = getActiveClosetItems();
   const hasClosetCoord = clItems.length > 0;
   const closetHasOuter = clItems.some(i => i.category === "アウター");
+  const closetHasBag = clItems.some(i => i.category === "バッグ");
   const closetHasWearRef = clItems.some(i => !!getCachedImg(i.wearImgKey));
 
   const useOutfitImg = !hasClosetCoord && document.getElementById("useOutfitImg").checked;
@@ -3003,12 +3166,12 @@ function buildPromptData() {
   const blockC = [
     "【9:8 横並び2枚撮影の整合性ロック】",
     "1枚の横長画像（9:8）の中に、同じ大きさの縦長写真（9:16）を左右2枚ぴったり並べて出力する（枠線・余白・文字・透かしなし）。",
-    `・左側（1枚目・メイン写真）：基準となる写真。麗奈の人物設定・髪型・メイク・衣装・アウター・小物・タイツ・${maskOn ? "マスク・" : ""}撮影場所・時間帯・照明・スマホ写真の質感を確定する。`,
+    `・左側（1枚目・メイン写真）：基準となる写真。麗奈の人物設定・髪型・メイク・衣装・アウター・バッグ・小物・タイツ・${maskOn ? "マスク・" : ""}撮影場所・時間帯・照明・スマホ写真の質感を確定する。`,
     isParts2
       ? "・右側（2枚目・顔なしパーツ専用ルール）：1枚目と同じ場所・同じ衣装・同じ照明を完全継承したまま、画角だけを手元・鎖骨・シルエット等の近距離パーツへ変更する。画角外の顔や新しい小物は描き足さない。"
       : (facelessAll
           ? "・右側（2枚目・顔なし別アングル）：1枚目と同じ人物（髪型・体格）・同じ衣装・同じタイツ・同じ場所・照明を完全統一したまま、画角やポーズだけを変えた顔なしファッション写真にする。2枚とも顔は映さない。"
-          : `・右側（2枚目・別ポーズ／別アングル）：1枚目と同じ日の撮影バリエーション。同一人物・同一コーディネート・同一小物・${maskOn ? "同一マスク（色・形・着用状態を変えない）・" : ""}同一髪型・同一メイク・同一場所・同一照明を維持し（上着を脱ぐなどの自然な変化のみ許容）、勝手に別の服へ変更しない。2人目の人物は絶対に出さない。`)
+          : `・右側（2枚目・別ポーズ／別アングル）：1枚目と同じ日の撮影バリエーション。同一人物・同一コーディネート・同一バッグ・同一小物・${maskOn ? "同一マスク（色・形・着用状態を変えない）・" : ""}同一髪型・同一メイク・同一場所・同一照明を維持し（上着を脱ぐなどの自然な変化のみ許容）、勝手に別の服へ変更しない。2人目の人物は絶対に出さない。`)
   ].join("\n");
 
   const chipTexts = OUTFIT_CHIPS.filter(c => activeChips.has(c.id)).map(c => c.text);
@@ -3049,8 +3212,24 @@ function buildPromptData() {
   if (chipTexts.length) clothParts.push(`着こなし補正：${chipTexts.join("／")}`);
   if (texTexts.length) clothParts.push(`素材感・シルエット：${texTexts.join("／")}`);
 
-  // 小物（眼鏡・Apple Watch・AirPods）
+  // バッグ＆小物（眼鏡・Watch・AirPods）
   const accParts = [];
+  if (!closetHasBag) {
+    if (p.isFitting) {
+      const fb = FITTING_BAG_PLACES.find(x => x.id === document.getElementById("fittingBagPlace").value) || FITTING_BAG_PLACES[0];
+      if (bag.purpose !== "none") {
+        accParts.push(`${bag.prompt}。試着室内の配置：${fb.prompt}`);
+      } else {
+        accParts.push(`試着室内のバッグ配置：${fb.prompt}`);
+      }
+    } else if (bag.purpose !== "none") {
+      const carryHint = p.isWalking ? "歩いている自然な姿に合わせて肩掛けまたは手持ちで持っている" : "自然に持っている";
+      accParts.push(`${bag.prompt}を${carryHint}`);
+    } else if (p.home || p.id === "mirror_ev") {
+      accParts.push("バッグは持たない（自宅・室内につき不要）");
+    }
+  }
+
   if (accState.glasses && !facelessAll) {
     accParts.push("愛用の細フレーム・上品な女性用メガネを自然にかけている");
   }
@@ -3071,9 +3250,9 @@ function buildPromptData() {
   }
 
   const blockE = [
-    `【服装・アウター・小物・${maskOn && !facelessAll ? "マスク・" : ""}髪型・メイク（左右2枚で統一）】`,
+    `【服装・アウター・バッグ・小物・${maskOn && !facelessAll ? "マスク・" : ""}髪型・メイク（左右2枚で統一）】`,
     `服装：${clothParts.join("。")}`,
-    ...(accParts.length ? [`小物：${accParts.join("。")}。`] : []),
+    ...(accParts.length ? [`バッグ・小物：${accParts.join("。")}。`] : []),
     ...(maskLine ? [maskLine] : []),
     `髪型：${document.getElementById("hairSel").value}`,
     `メイク：${document.getElementById("makeupSel").value}`
@@ -3082,7 +3261,8 @@ function buildPromptData() {
   let bgDesc = p.bgPrompt;
   if (p.isFitting) {
     const fr = FITTING_ROOMS.find(r => r.id === document.getElementById("fittingType").value) || FITTING_ROOMS[0];
-    bgDesc = fr.prompt;
+    const fw = FITTING_WORN_CLOTHS.find(x => x.id === document.getElementById("fittingWornCloth").value) || FITTING_WORN_CLOTHS[0];
+    bgDesc = `${fr.prompt}。着ていた服の状態：${fw.prompt}`;
   }
   const envRules = [
     "【場所・環境・撮影ルール（条件適合のみ適用）】",
@@ -3177,7 +3357,7 @@ function buildPromptData() {
     </div>
   `;
 
-  return { guideHtml, fullPrompt, p, t, expr1, expr2, microVar, isParts2, facelessAll, refCount: files.length, clItems };
+  return { guideHtml, fullPrompt, p, t, bag, expr1, expr2, microVar, isParts2, facelessAll, refCount: files.length, clItems };
 }
 
 function syncAll() {
@@ -3203,6 +3383,7 @@ function syncAll() {
     : `<span>🌐 通常モード（清楚・日常ファッション）</span><span>9:8 横並び2枚</span>`;
 
   const accTags = [
+    ...(data.bag.purpose !== "none" ? ["👜バッグ"] : []),
     ...(accState.glasses && !data.facelessAll ? ["👓メガネ"] : []),
     ...(accState.watch ? ["⌚Watch"] : []),
     ...(accState.airpods ? ["🎧AirPods"] : []),
@@ -3278,6 +3459,8 @@ async function init() {
   fillSelect("outerSel", OUTER_LIST, true);
   fillSelect("maskSel", MASK_LIST, true);
   fillSelect("fittingType", FITTING_ROOMS, true);
+  fillSelect("fittingBagPlace", FITTING_BAG_PLACES, true);
+  fillSelect("fittingWornCloth", FITTING_WORN_CLOTHS, true);
   fillSelect("bgAmount", BG_AMOUNTS, false);
   fillSelect("facelessSel", FACELESS_FOCUS_LIST, true);
   fillSelect("pairRoleSel", PAIR_ROLES, true);
@@ -3289,6 +3472,8 @@ async function init() {
   fillSelect("clColor", ITEM_COLORS, false);
   fillSelect("clSeason", ITEM_SEASONS, false);
 
+  renderBagSelect("bag_none");
+  applyDefaultBagForPlace(placeById(selectedPlaceId));
   applyDefaultAccessoriesForPlace(placeById(selectedPlaceId));
   renderSavedOuterSelect();
   applyModeVisuals();
