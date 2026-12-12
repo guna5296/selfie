@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>麗奈 Studio v3.9</title>
+<title>麗奈 Studio v3.10</title>
 <style>
   :root {
     --bg: #f6f4f1;
@@ -440,7 +440,7 @@
 
 <div class="top-bar">
   <div class="header-row">
-    <div class="brand">🎀 麗奈 Studio <small>v3.9</small></div>
+    <div class="brand">🎀 麗奈 Studio <small>v3.10</small></div>
     <div class="header-controls">
       <div class="seg">
         <button id="modeNormalBtn" class="active" onclick="setAppMode('normal')">通常</button>
@@ -531,23 +531,24 @@
 
       <details class="ec-box">
         <summary class="ec-summary">
-          <span>🛍️ GRL・USAGI ONLINE・Darichで服を探す</span>
+          <span>🛍️ GRL・USAGI ONLINE・anuans・Darichで服を探す</span>
           <span style="font-size:0.66rem; color:var(--sub);">開く ▾</span>
         </summary>
         <div class="ec-links">
           <a class="ec-link-btn primary-ec" href="https://www.grail.bz/" target="_blank" rel="noopener noreferrer">GRL<small>韓国・トレンド</small></a>
           <a class="ec-link-btn primary-ec" href="https://usagi-online.com/" target="_blank" rel="noopener noreferrer">USAGI<small>上品フェミニン</small></a>
+          <a class="ec-link-btn primary-ec" href="https://anuans.com/" target="_blank" rel="noopener noreferrer">anuans<small>上品・きれいめ</small></a>
           <a class="ec-link-btn primary-ec" href="https://www.darich.shop/" target="_blank" rel="noopener noreferrer">Darich<small>甘め・大人フェミ</small></a>
           <a class="ec-link-btn" href="https://usagi-online.com/brand/snidel/" target="_blank" rel="noopener noreferrer">SNIDEL<small>王道きれいめ</small></a>
           <a class="ec-link-btn" href="https://usagi-online.com/brand/frayid/" target="_blank" rel="noopener noreferrer">FRAY I.D<small>大人モード</small></a>
           <a class="ec-link-btn" href="https://usagi-online.com/brand/celford/" target="_blank" rel="noopener noreferrer">CELFORD<small>清楚・上品</small></a>
-          <a class="ec-link-btn" href="https://usagi-online.com/brand/lilybrown/" target="_blank" rel="noopener noreferrer">LILY BROWN<small>華やか・個性的</small></a>
         </div>
         <div class="ec-search-area">
           <div class="outer-head">
             <span class="outer-label" style="font-size:0.7rem;" id="ecSearchTitle">🔍 今のモード向け検索</span>
             <div class="seg-wide">
               <button type="button" id="ecSiteUsagi" class="active" onclick="setEcSearchSite('usagi')">USAGI系</button>
+              <button type="button" id="ecSiteAnuans" onclick="setEcSearchSite('anuans')">anuans</button>
               <button type="button" id="ecSiteGrl" onclick="setEcSearchSite('grl')">GRL</button>
               <button type="button" id="ecSiteDarich" onclick="setEcSearchSite('darich')">Darich</button>
             </div>
@@ -880,6 +881,7 @@
         <div class="ec-links" style="margin-top:0; margin-bottom:9px;">
           <a class="ec-link-btn primary-ec" href="https://www.grail.bz/" target="_blank" rel="noopener noreferrer">GRL<small>探す ↗</small></a>
           <a class="ec-link-btn primary-ec" href="https://usagi-online.com/" target="_blank" rel="noopener noreferrer">USAGI<small>探す ↗</small></a>
+          <a class="ec-link-btn primary-ec" href="https://anuans.com/" target="_blank" rel="noopener noreferrer">anuans<small>探す ↗</small></a>
           <a class="ec-link-btn primary-ec" href="https://www.darich.shop/" target="_blank" rel="noopener noreferrer">Darich<small>探す ↗</small></a>
           <a class="ec-link-btn" href="https://usagi-online.com/brand/snidel/" target="_blank" rel="noopener noreferrer">SNIDEL<small>探す ↗</small></a>
         </div>
@@ -986,7 +988,7 @@
     <div class="row-2">
       <div class="field">
         <label>ブランド名</label>
-        <input type="text" id="wlBrand" placeholder="例：Darich / SNIDEL / GRL">
+        <input type="text" id="wlBrand" placeholder="例：anuans / Darich / SNIDEL / GRL">
       </div>
       <div class="field">
         <label>カテゴリー</label>
@@ -1034,7 +1036,7 @@
     <div class="row-2">
       <div class="field">
         <label>ブランド</label>
-        <input type="text" id="clBrand" placeholder="例：Darich / SNIDEL / GRL">
+        <input type="text" id="clBrand" placeholder="例：anuans / Darich / SNIDEL / GRL">
       </div>
       <div class="field">
         <label>カテゴリー</label>
@@ -1608,7 +1610,7 @@ let selectedSeqId = "front_back";
 let outerMode = "off";
 let outerFront = "open";
 let maskOn = false;
-let ecSearchSite = "usagi"; // usagi | grl | darich
+let ecSearchSite = "usagi"; // usagi | anuans | grl | darich
 let activeChips = new Set();
 let activeTextures = new Set();
 let undoStack = [];
@@ -1821,7 +1823,7 @@ function renderWishlist() {
   const list = getWishlist();
   const grid = document.getElementById("wishlistGrid");
   if (!list.length) {
-    grid.innerHTML = `<div style="grid-column:1/-1; font-size:0.74rem; color:var(--sub); padding:10px 0;">まだ購入候補はありません。GRL・USAGI・Darichで見つけた服を「＋ 候補を追加」から登録できます。</div>`;
+    grid.innerHTML = `<div style="grid-column:1/-1; font-size:0.74rem; color:var(--sub); padding:10px 0;">まだ購入候補はありません。GRL・USAGI・anuans・Darichで見つけた服を「＋ 候補を追加」から登録できます。</div>`;
     return;
   }
   grid.innerHTML = list.map(item => {
@@ -2264,6 +2266,7 @@ function getActiveClosetItems() {
 function setEcSearchSite(site) {
   ecSearchSite = site;
   document.getElementById("ecSiteUsagi").classList.toggle("active", site === "usagi");
+  document.getElementById("ecSiteAnuans").classList.toggle("active", site === "anuans");
   document.getElementById("ecSiteGrl").classList.toggle("active", site === "grl");
   document.getElementById("ecSiteDarich").classList.toggle("active", site === "darich");
 }
@@ -2280,7 +2283,7 @@ function renderEcKeywords() {
 function openEcSearch(keyword) {
   const kw = String(keyword || "").trim();
   if (!kw) return;
-  const domainMap = { grl: "grail.bz", darich: "darich.shop", usagi: "usagi-online.com" };
+  const domainMap = { grl: "grail.bz", anuans: "anuans.com", darich: "darich.shop", usagi: "usagi-online.com" };
   const domain = domainMap[ecSearchSite] || "usagi-online.com";
   window.open(`https://www.google.com/search?q=${encodeURIComponent(`site:${domain} ${kw}`)}`, "_blank", "noopener,noreferrer");
 }
