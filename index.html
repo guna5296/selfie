@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>麗奈 Studio v3.8</title>
+<title>麗奈 Studio v3.9</title>
 <style>
   :root {
     --bg: #f6f4f1;
@@ -440,7 +440,7 @@
 
 <div class="top-bar">
   <div class="header-row">
-    <div class="brand">🎀 麗奈 Studio <small>v3.8</small></div>
+    <div class="brand">🎀 麗奈 Studio <small>v3.9</small></div>
     <div class="header-controls">
       <div class="seg">
         <button id="modeNormalBtn" class="active" onclick="setAppMode('normal')">通常</button>
@@ -531,12 +531,13 @@
 
       <details class="ec-box">
         <summary class="ec-summary">
-          <span>🛍️ GRL・USAGI ONLINEで服を探す</span>
+          <span>🛍️ GRL・USAGI ONLINE・Darichで服を探す</span>
           <span style="font-size:0.66rem; color:var(--sub);">開く ▾</span>
         </summary>
         <div class="ec-links">
           <a class="ec-link-btn primary-ec" href="https://www.grail.bz/" target="_blank" rel="noopener noreferrer">GRL<small>韓国・トレンド</small></a>
           <a class="ec-link-btn primary-ec" href="https://usagi-online.com/" target="_blank" rel="noopener noreferrer">USAGI<small>上品フェミニン</small></a>
+          <a class="ec-link-btn primary-ec" href="https://www.darich.shop/" target="_blank" rel="noopener noreferrer">Darich<small>甘め・大人フェミ</small></a>
           <a class="ec-link-btn" href="https://usagi-online.com/brand/snidel/" target="_blank" rel="noopener noreferrer">SNIDEL<small>王道きれいめ</small></a>
           <a class="ec-link-btn" href="https://usagi-online.com/brand/frayid/" target="_blank" rel="noopener noreferrer">FRAY I.D<small>大人モード</small></a>
           <a class="ec-link-btn" href="https://usagi-online.com/brand/celford/" target="_blank" rel="noopener noreferrer">CELFORD<small>清楚・上品</small></a>
@@ -548,6 +549,7 @@
             <div class="seg-wide">
               <button type="button" id="ecSiteUsagi" class="active" onclick="setEcSearchSite('usagi')">USAGI系</button>
               <button type="button" id="ecSiteGrl" onclick="setEcSearchSite('grl')">GRL</button>
+              <button type="button" id="ecSiteDarich" onclick="setEcSearchSite('darich')">Darich</button>
             </div>
           </div>
           <div class="chips" id="ecKeywordChips" style="margin-top:6px;"></div>
@@ -562,7 +564,7 @@
         <textarea id="outfitMemo" rows="2" placeholder="スクショのみなら空欄OK。補足・タイツ指定・麗奈と相談した内容を入力" onfocus="recordTextUndo()" oninput="syncAll()"></textarea>
       </div>
 
-      <!-- バッグ選択（仕事用クリニック受付／お出かけ用複数／保存ブランドバッグ） -->
+      <!-- バッグ選択 -->
       <div class="outer-box">
         <div class="field" style="margin-bottom:4px;">
           <label>
@@ -734,7 +736,6 @@
       <div class="btn-grid" id="gridOut"></div>
 
       <div class="sub-opt-box">
-        <!-- 試着室専用：お店4種＋バッグ置き場＋着ていた服の置き方 -->
         <div id="fittingSubWrap" style="display:none; margin-bottom:8px; padding-bottom:8px; border-bottom:1px dashed var(--border);">
           <div class="field">
             <label>
@@ -879,6 +880,7 @@
         <div class="ec-links" style="margin-top:0; margin-bottom:9px;">
           <a class="ec-link-btn primary-ec" href="https://www.grail.bz/" target="_blank" rel="noopener noreferrer">GRL<small>探す ↗</small></a>
           <a class="ec-link-btn primary-ec" href="https://usagi-online.com/" target="_blank" rel="noopener noreferrer">USAGI<small>探す ↗</small></a>
+          <a class="ec-link-btn primary-ec" href="https://www.darich.shop/" target="_blank" rel="noopener noreferrer">Darich<small>探す ↗</small></a>
           <a class="ec-link-btn" href="https://usagi-online.com/brand/snidel/" target="_blank" rel="noopener noreferrer">SNIDEL<small>探す ↗</small></a>
         </div>
         <div id="wishlistGrid" class="item-grid"></div>
@@ -984,7 +986,7 @@
     <div class="row-2">
       <div class="field">
         <label>ブランド名</label>
-        <input type="text" id="wlBrand" placeholder="例：SNIDEL / GRL">
+        <input type="text" id="wlBrand" placeholder="例：Darich / SNIDEL / GRL">
       </div>
       <div class="field">
         <label>カテゴリー</label>
@@ -1032,7 +1034,7 @@
     <div class="row-2">
       <div class="field">
         <label>ブランド</label>
-        <input type="text" id="clBrand" placeholder="例：SNIDEL / GRL">
+        <input type="text" id="clBrand" placeholder="例：Darich / SNIDEL / GRL">
       </div>
       <div class="field">
         <label>カテゴリー</label>
@@ -1244,7 +1246,6 @@ const ITEM_COLORS = ["白", "アイボリー", "黒", "ベージュ", "ブラウ
 const BASIC_COLORS = new Set(["白", "アイボリー", "黒", "ベージュ", "ブラウン", "グレー", "ネイビー"]);
 const ITEM_SEASONS = ["春", "夏", "秋", "冬", "通年"];
 
-// 仕事用（クリニック受付）＋お出かけ用ブランドバッグの初期プリセット
 const DEFAULT_BAGS = [
   { id: "bag_none", label: "なし（自宅のため不要／手ぶら）", purpose: "none",
     prompt: "バッグは持たない" },
@@ -1260,7 +1261,6 @@ const DEFAULT_BAGS = [
     prompt: "お出かけ用の落ち着いたブラウン〜ベージュの上品なミニバッグ（小ぶりながら存在感のあるきれいめデザイン）" }
 ];
 
-// 試着室でのバッグ置き場＆着ていた服の置き方
 const FITTING_BAG_PLACES = [
   { id: "bench", label: "試着室ベンチ・椅子の上に置いている", prompt: "試着室内のベンチまたは丸いスツールの上にバッグを丁寧に置いている" },
   { id: "hook", label: "壁のフックに掛けている", prompt: "試着室壁面のフックにバッグを掛けている" },
@@ -1424,7 +1424,7 @@ const PLACES = [
     bgPrompt: "自宅寝室の白シーツ・ダークブラウンヘッドボード付近の寄り構図（背景は極力映さず、暖色光の陰影だけが柔らかく広がる）" },
   { id: "home_entrance", cat: "home", icon: "🚪", name: "自宅・玄関", sub: "固定・濃茶木目ドア", short: "玄関", mirror: false, home: true, hasRef: true, isGymRef: false, isOuting: false, isWalking: false, refLabel: "玄関", indoor: false, allowOuter: true, allowMask: true, defTime: "朝",
     bgPrompt: "自宅玄関のダークブラウン横木目ドアと白壁をすぐ背にした寄り構図（背景は極力映さず大きくボカす）" },
-  { id: "home_kitchen", cat: "home", icon: "🍳", name: "自宅・キッチン", sub: "固定・バッグ不要", short: "キッチン", mirror: false, home: true, hasRef: true, isGymRef: false, isOuting: false, isWalking: false, refLabel: "キッチン", indoor: true, allowOuter: false, allowMask: false, defTime: "夜",
+  { id: "home_kitchen", cat: "home", icon: "🍳", name: "自宅・キッチン", sub: "固定・白天板＆濃茶収納", short: "キッチン", mirror: false, home: true, hasRef: true, isGymRef: false, isOuting: false, isWalking: false, refLabel: "キッチン", indoor: true, allowOuter: false, allowMask: false, defTime: "夜",
     bgPrompt: "自宅キッチンの白壁・白天板前での寄り構図（設備の細部は極力映さず表情と手元中心）" },
 
   { id: "out_commute", cat: "out", icon: "🚃", name: "通勤のいつもの場所", sub: "歩行シチュ・バッグ必須", short: "通勤のいつもの場所", mirror: false, home: false, hasRef: false, isGymRef: false, isOuting: true, isWalking: true, indoor: false, isOutdoor: true, allowOuter: true, allowMask: true, defTime: "朝",
@@ -1608,7 +1608,7 @@ let selectedSeqId = "front_back";
 let outerMode = "off";
 let outerFront = "open";
 let maskOn = false;
-let ecSearchSite = "usagi";
+let ecSearchSite = "usagi"; // usagi | grl | darich
 let activeChips = new Set();
 let activeTextures = new Set();
 let undoStack = [];
@@ -1632,7 +1632,7 @@ function isFacelessMode() {
 }
 
 /* =========================================================
-   バッグ保存＆ドロップダウン管理（v3.8）
+   バッグ保存＆ドロップダウン管理
    ========================================================= */
 function getCustomBags() {
   try { return JSON.parse(lsGet("reina_v38_custom_bags", "[]")); } catch (e) { return []; }
@@ -1821,7 +1821,7 @@ function renderWishlist() {
   const list = getWishlist();
   const grid = document.getElementById("wishlistGrid");
   if (!list.length) {
-    grid.innerHTML = `<div style="grid-column:1/-1; font-size:0.74rem; color:var(--sub); padding:10px 0;">まだ購入候補はありません。GRLやUSAGIで見つけた服を「＋ 候補を追加」から登録できます。</div>`;
+    grid.innerHTML = `<div style="grid-column:1/-1; font-size:0.74rem; color:var(--sub); padding:10px 0;">まだ購入候補はありません。GRL・USAGI・Darichで見つけた服を「＋ 候補を追加」から登録できます。</div>`;
     return;
   }
   grid.innerHTML = list.map(item => {
@@ -2265,6 +2265,7 @@ function setEcSearchSite(site) {
   ecSearchSite = site;
   document.getElementById("ecSiteUsagi").classList.toggle("active", site === "usagi");
   document.getElementById("ecSiteGrl").classList.toggle("active", site === "grl");
+  document.getElementById("ecSiteDarich").classList.toggle("active", site === "darich");
 }
 function renderEcKeywords() {
   const bucket = appMode === "normal" ? "normal" : darkStyle;
@@ -2279,7 +2280,8 @@ function renderEcKeywords() {
 function openEcSearch(keyword) {
   const kw = String(keyword || "").trim();
   if (!kw) return;
-  const domain = ecSearchSite === "grl" ? "grail.bz" : "usagi-online.com";
+  const domainMap = { grl: "grail.bz", darich: "darich.shop", usagi: "usagi-online.com" };
+  const domain = domainMap[ecSearchSite] || "usagi-online.com";
   window.open(`https://www.google.com/search?q=${encodeURIComponent(`site:${domain} ${kw}`)}`, "_blank", "noopener,noreferrer");
 }
 function searchEcCustom() {
@@ -2428,7 +2430,7 @@ function setAppMode(mode) {
     document.getElementById("timeSel").value = "夜";
     maskOn = false;
     updateMaskUI();
-    setEcSearchSite(darkStyle === "gap" ? "grl" : "usagi");
+    setEcSearchSite(darkStyle === "gap" ? "darich" : "usagi");
   } else {
     selectedSeqId = placeById(selectedPlaceId).mirror ? "front_back" : "expr_diff";
     setEcSearchSite("usagi");
@@ -2448,7 +2450,7 @@ function setDarkStyle(st) {
   if (st === darkStyle) return;
   pushUndo();
   darkStyle = st;
-  setEcSearchSite(st === "gap" ? "grl" : "usagi");
+  setEcSearchSite(st === "gap" ? "darich" : "usagi");
   applyModeVisuals();
   renderEcKeywords();
   autoMakeupByContext();
@@ -3053,7 +3055,7 @@ function copyConsultPrompt() {
 }
 
 /* =========================================================
-   軽い整合チェック（歩行シチュのバッグ必須チェック含む）
+   軽い整合チェック
    ========================================================= */
 function checkConsistency(p, refCount) {
   const warns = [];
@@ -3212,7 +3214,6 @@ function buildPromptData() {
   if (chipTexts.length) clothParts.push(`着こなし補正：${chipTexts.join("／")}`);
   if (texTexts.length) clothParts.push(`素材感・シルエット：${texTexts.join("／")}`);
 
-  // バッグ＆小物（眼鏡・Watch・AirPods）
   const accParts = [];
   if (!closetHasBag) {
     if (p.isFitting) {
