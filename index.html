@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>麗奈 Studio v3.13</title>
+<title>麗奈 Studio v3.14</title>
 <style>
   :root {
     --bg: #f6f4f1;
@@ -465,7 +465,7 @@
 
 <div class="top-bar">
   <div class="header-row">
-    <div class="brand">🎀 麗奈 Studio <small>v3.13</small></div>
+    <div class="brand">🎀 麗奈 Studio <small>v3.14</small></div>
     <div class="header-controls">
       <div class="seg">
         <button id="modeNormalBtn" class="active" onclick="setAppMode('normal')">通常</button>
@@ -495,8 +495,8 @@
     <!-- 人物ベース切替バー -->
     <div class="subject-bar" id="subjectBar">
       <div class="subject-bar-label">
-        <span id="subjectBarTitle">👤 人物ベース：麗奈（固定）</span>
-        <small id="subjectBarSub">麗奈の設定をそのまま使います</small>
+        <span id="subjectBarTitle">👤 人物ベース：麗奈（165cm・Eカップ）</span>
+        <small id="subjectBarSub">スタイルの良さを活かす画角＆立ち姿で出力</small>
       </div>
       <div class="seg-wide">
         <button type="button" id="subReinaBtn" class="active" onclick="setSubjectMode('reina')">👤 麗奈</button>
@@ -775,10 +775,10 @@
     <div class="card">
       <div class="card-title">
         <span>② どこで撮る？（毎回さりげない微変化を自動付与）</span>
-        <span class="tag-pill" id="phoneRuleBadge">📱 鏡越しスマホあり</span>
+        <span class="tag-pill" id="phoneRuleBadge">📱 鏡越し・美スタイル画角</span>
       </div>
 
-      <div class="cat-label">🪞 鏡越し・姿見（主役枠・固定バレ防止の微変化あり）</div>
+      <div class="cat-label">🪞 鏡越し・姿見（頭上余白カット＆スタイル映え構図自動適用）</div>
       <div class="btn-grid" id="gridMirror"></div>
 
       <div class="cat-label">🏠 自宅の固定部屋（背景最小限・間取り固定）</div>
@@ -1023,7 +1023,7 @@
           </div>
         </div>
         <p style="font-size:0.69rem; color:var(--sub); margin-top:6px;">
-          ※麗奈用と別人物用はそれぞれ独立して保存されます。別人物用では麗奈固有の描写を外し、添付画像①を優先します。
+          ※麗奈用と別人物用はそれぞれ独立して保存されます。麗奈用は165cm・Eカップの美スタイル仕様です。
         </p>
         <textarea id="identityPrompt" rows="6" style="margin-top:6px; font-size:13px;" oninput="saveIdentity(); syncAll();"></textarea>
         <button type="button" class="mini-btn" style="margin-top:6px;" onclick="resetIdentity()">選択中のベースを初期値に戻す</button>
@@ -1336,9 +1336,16 @@ const FITTING_WORN_CLOTHS = [
   { id: "hung_hook", label: "フックにかけている", prompt: "脱いだ服は壁のフックにかけられている" }
 ];
 
+// v3.14：165cm・Eカップの美スタイル＆写り方へのこだわりを反映
 const DEFAULT_IDENTITY_PROMPT = `生っぽく、ごく軽い手ブレ、加工なし。
-被写体は添付画像①の26歳のモデル級にかわいい成人日本人女性「麗奈」。顔立ち・目鼻立ち・輪郭・肌質は必ず添付画像①のみから100%忠実に再現し、他の参照画像に写る人物の顔特徴は一切混ぜない。色白で自然なツヤのある透明肌、すっきりとした小顔の卵型。くっきり二重の大きな瞳と自然な涙袋、上品で親しみやすい雰囲気。控えめなピンクベージュのネイル。落ち着いたブラウンの髪色で、透け感のあるシースルーバングと顔周りの後れ毛が特徴。肩や腕が華奢なスレンダー体型で、デコルテがきれいに見えつつ自然なメリハリのある女性らしいスタイル。
+被写体は添付画像①の26歳のモデル級にかわいい成人日本人女性「麗奈」。顔立ち・目鼻立ち・輪郭・肌質は必ず添付画像①のみから100%忠実に再現し、他の参照画像に写る人物の顔特徴は一切混ぜない。色白で自然なツヤのある透明肌、すっきりとした小顔の卵型。くっきり二重の大きな瞳と自然な涙袋、上品で親しみやすい雰囲気。控えめなピンクベージュのネイル。落ち着いたブラウンの髪色で、透け感のあるシースルーバングと顔周りの後れ毛が特徴。
+身長165cm・Eカップの抜群のスタイル。小顔で手足が長く、肩や腕は華奢でウエストがすっきりくびれつつ、Eカップの自然な立体感とメリハリがある高身長グラマー・スレンダー体型。自身のスタイルの良さを自覚しており、姿勢や立ち角度・写り方にこだわって美しく写る。
 超高精細でリアルなiPhoneスナップ写真。広告写真やスタジオ写真のように作り込みすぎない自然な露出、現実的なHDR、細かなセンサー由来のノイズ、自然な背景ボケ。過剰なAI美化・CG感・イラスト感は避け、個人名や他人の顔・他人のプライバシー情報は入れない。`;
+
+// 旧デフォルト判定用（未編集ユーザーのみ新デフォルトへ自動アップグレード）
+const LEGACY_IDENTITY_PREFIXES = [
+  "肩や腕が華奢なスレンダー体型で、デコルテがきれいに見えつつ自然なメリハリのある女性らしいスタイル。"
+];
 
 const DEFAULT_OTHER_IDENTITY_PROMPT = `生っぽく、ごく軽い手ブレ、加工なし。
 被写体は添付画像①の人物。顔立ち・目鼻立ち・輪郭・年齢感・肌質・髪型・体格は必ず添付画像①のみから100%忠実に再現し、衣装参照画像に写るモデルなど別人の顔特徴は1%も混ぜない。
@@ -1422,25 +1429,25 @@ const HOME_ANCHORS = {
 
 const MICRO_VARIATIONS = {
   mirror_home: [
-    "鏡に向かってやや左寄り立ち、窓からの柔らかい自然光が斜めに差し込む、足元はすっきり何もない状態",
-    "鏡から半歩だけ近い立ち位置、少し曇り空のフラットで優しい室内光、少しだけカメラが傾いたラフなスナップ感",
-    "鏡に対してわずかに斜め立ち、床の隅に小さなスリッパの端がわずかに映る、自然な光",
-    "少しだけ引きの立ち位置、暖色寄りの室内灯がほんのり効いた落ち着いた明るさ、片手を自然に腰やポケット付近に添える",
-    "鏡の中央よりやや右寄り立ち、朝の澄んだ明るい自然光、スマホをみぞおち付近で低めに構えた自然なアングル"
+    "鏡に向かってやや左寄り立ち、片足をわずかに前に出して脚長ラインを見せる、頭上余白は狭く窓からの柔らかい自然光が斜めに差し込む",
+    "鏡から半歩だけ近い立ち位置、背筋を伸ばしてウエストラインを綺麗に見せる、曇り空のフラットで優しい室内光、頭上余白最小限",
+    "鏡に対してわずかに斜め立ち、くびれと立体感が綺麗に見える角度、頭頂部をフレーム上部近くに収めたバランスの良い構図",
+    "全身シルエットが縦にすらっと収まる立ち位置、暖色寄りの室内灯がほんのり効いた落ち着いた明るさ、片手を自然に腰付近へ添える",
+    "鏡の中央よりやや右寄り立ち、朝の澄んだ明るい自然光、スマホをみぞおち付近で鏡と平行〜やや上向きに構えてスタイル良く写す"
   ],
   mirror_gym_locker: [
-    "固定ジム背景の鏡から少し距離をとった立ち位置、壁のポスターや壁掛けハンガーの配置はそのまま維持、清潔な照明",
-    "鏡に向かってやや斜め立ち、壁に貼られたポスター・広告や壁掛けハンガーはそのまま残しつつ、少しだけカメラが傾いたラフさ",
-    "鏡に半歩近づいた立ち位置、壁のポスター・壁掛けハンガーはそのまま維持し、手首にヘアゴムをつけたリアルな雰囲気",
-    "鏡の少し左寄り立ち、壁掛けハンガーや壁のポスターはそのまま残し、落ち着いた照明で全身シルエットすっきり",
-    "鏡の少し右寄り立ち、壁のポスター・広告や壁掛けハンガーの位置関係を変えずに、少し角度を変えた自然なスナップ感"
+    "固定ジム背景の鏡で頭上余白を少なく収めた立ち位置、片足に重心を乗せて脚を長く見せる、壁のポスターや壁掛けハンガーの配置はそのまま維持",
+    "鏡に向かってやや斜め立ち、引き締まったウエストとメリハリが映える角度、壁に貼られたポスター・広告や壁掛けハンガーはそのまま維持",
+    "鏡に半歩近づいた立ち位置、頭頂部をフレーム上部近くに収め、壁のポスター・壁掛けハンガーはそのまま維持、手首にヘアゴム",
+    "鏡の少し左寄り立ち、壁掛けハンガーや壁のポスターはそのまま残し、背筋を伸ばして全身シルエットをすらっと見せる",
+    "鏡の少し右寄り立ち、壁のポスター・広告や壁掛けハンガーの位置関係を変えずに、スタイルが美しく映る鏡越しアングル"
   ],
   mirror_ev: [
-    "エレベーター内の手すり近くに少し寄った立ち位置、天井ダウンライトが髪に軽くツヤを作る、バッグを肩掛けまたは腕掛け",
-    "エレベーター中央よりやや後ろ立ち、少しだけ広角気味に収まるスナップ感、スマホを胸元やや低めに構える",
-    "エレベーターの角に軽く背を向けた斜めアングル、お出かけ前の自然な雰囲気、ごくわずかな手ブレ感",
-    "鏡に少し近づいた立ち位置、少し落ち着いた暖色寄りのエレベーター照明、手元のネイルとスマホケースが自然に映る",
-    "正面より少し右寄りに立って軽く首を傾げた自然な立ち位置、バッグを軽く持つ"
+    "エレベーター内の手すり近くに少し寄った立ち位置、頭上余白を狭くし縦長にスタイル良く収める、天井ダウンライトが髪に軽くツヤを作る",
+    "エレベーター中央よりやや後ろ立ち、スマホを胸元やや低めに構えて脚長に見えるバランス、頭上を空けすぎない構図",
+    "エレベーターの角に軽く背を向けた斜めアングル、くびれとシルエットが美しく見える立ち姿、ごくわずかな自然な手ブレ感",
+    "鏡に少し近づいた立ち位置、落ち着いた暖色寄りのエレベーター照明、頭頂部がフレーム上部近くに収まる綺麗な比率",
+    "正面より少し右寄りに立って軽く首を傾げ、片足をわずかに前に出したスタイル映えする立ち位置"
   ],
   out_commute: [
     "いつもの通勤路を歩きながら〜壁脇で撮った寄り構図、朝の澄んだ斜め日差しが髪に柔らかく当たる、少し下から見上げる自然な手持ち角度",
@@ -1450,14 +1457,14 @@ const MICRO_VARIATIONS = {
     "いつもの通勤路の白〜ベージュ系エントランス脇、少し角度を変えた自然な通勤スナップ感"
   ],
   mirror_fitting: [
-    "試着室の鏡から半歩引いた立ち位置、わずかに斜め向き、鏡に映る空間の奥行きを自然に活かす",
-    "鏡に少し近づいた距離感、カーテンのドレープが端に柔らかく映る、スマホを胸元低めで自然に構える",
-    "少し左寄りに立って片足に重心を乗せた自然な立ち姿、試着室のダウンライトが優しく当たる"
+    "試着室の鏡で頭上余白を最小限に抑えた立ち位置、わずかに斜め向きでウエストと脚のラインが綺麗に見える角度",
+    "鏡に少し近づいた距離感、スマホをみぞおち付近で平行に構えてすらっと見せる、カーテンのドレープが端に柔らかく映る",
+    "少し左寄りに立って片足をわずかに前に出したスタイル映えする立ち姿、試着室のダウンライトが立体感を綺麗に出す"
   ],
   mirror_pilates: [
-    "スタジオの大きな鏡に対してやや斜め立ち、窓からの明るい自然光が横に広がる、手首にヘアゴム",
-    "鏡から少し距離をとった全身寄り、端にマットの気配が強くボケる、清潔感のあるフラットな自然光",
-    "鏡に半歩近づいた立ち位置、片手に小さなドリンクボトルを軽く持つ、自然な運動後のツヤ肌"
+    "スタジオの大きな鏡に対してやや斜め立ち、頭上余白を抑えて縦長シルエットを強調、窓からの明るい自然光が横に広がる",
+    "鏡から全身〜膝上が縦いっぱいに収まる立ち位置、端にマットの気配が強くボケる、背筋の伸びた美しい姿勢",
+    "鏡に半歩近づいた立ち位置、片手に小さなドリンクボトルを軽く持つ、引き締まったラインが映える自然な運動後のツヤ肌"
   ],
   default_home: [
     "いつもより半歩だけカメラが近い自然な距離感、わずかにカメラが傾いたラフなスナップ感",
@@ -1472,18 +1479,18 @@ const MICRO_VARIATIONS = {
 };
 
 const PLACES = [
-  { id: "mirror_home", cat: "mirror", icon: "🪞", name: "自宅の姿見", sub: "白フレーム全身鏡・バッグ不要", short: "自宅姿見", mirror: true, home: true, hasRef: false, isGymRef: false, isOuting: false, isWalking: false, indoor: true, allowOuter: true, allowMask: true, defTime: "朝",
-    bgPrompt: "自宅のいつもの白い細フレーム全身鏡越し。白い壁と明るい木目床を背に、余計な生活感は抑えつつ全身ファッションと顔が綺麗に見える構図" },
-  { id: "mirror_gym_locker", cat: "mirror", icon: "🏋️‍♀️", name: "ジム姿見（固定背景）", sub: "ポスター・ハンガー維持・微変化あり", short: "ジム姿見", mirror: true, home: false, hasRef: false, isGymRef: true, isOuting: true, isWalking: false, indoor: true, isGym: true, allowOuter: true, allowMask: true, defTime: "夜",
-    bgPrompt: "いつものジムの鏡越し。固定背景写真の空間・照明・壁に貼ってある広告やポスター・壁掛けハンガーなどはそのまま維持する（他客・個人名なし）" },
-  { id: "mirror_ev", cat: "mirror", icon: "🛗", name: "自宅エレベーター鏡", sub: "いつものマンション・微変化あり", short: "自宅エレベーター", mirror: true, home: false, hasRef: false, isGymRef: false, isOuting: false, isWalking: false, indoor: true, allowOuter: true, allowMask: true, defTime: "朝",
-    bgPrompt: "他に誰もいないいつもの綺麗な自宅マンションのエレベーター内の鏡越し。落ち着いた木目とシルバーの壁面・細い手すりだけ（階数表示や文字はボカす）" },
+  { id: "mirror_home", cat: "mirror", icon: "🪞", name: "自宅の姿見", sub: "白フレーム全身鏡・美スタイル画角", short: "自宅姿見", mirror: true, home: true, hasRef: false, isGymRef: false, isOuting: false, isWalking: false, indoor: true, allowOuter: true, allowMask: true, defTime: "朝",
+    bgPrompt: "自宅のいつもの白い細フレーム全身鏡越し。白い壁と明るい木目床を背に、頭上の余白を空けすぎず全身のスタイルと顔が縦長に美しく収まる構図" },
+  { id: "mirror_gym_locker", cat: "mirror", icon: "🏋️‍♀️", name: "ジム姿見（固定背景）", sub: "ポスター・ハンガー維持・美スタイル画角", short: "ジム姿見", mirror: true, home: false, hasRef: false, isGymRef: true, isOuting: true, isWalking: false, indoor: true, isGym: true, allowOuter: true, allowMask: true, defTime: "夜",
+    bgPrompt: "いつものジムの鏡越し。固定背景写真の空間・照明・壁に貼ってある広告やポスター・壁掛けハンガーなどはそのまま維持しつつ、頭上の余白を狭くしてスタイル良く写す（他客・個人名なし）" },
+  { id: "mirror_ev", cat: "mirror", icon: "🛗", name: "自宅エレベーター鏡", sub: "いつものマンション・美スタイル画角", short: "自宅エレベーター", mirror: true, home: false, hasRef: false, isGymRef: false, isOuting: false, isWalking: false, indoor: true, allowOuter: true, allowMask: true, defTime: "朝",
+    bgPrompt: "他に誰もいないいつもの綺麗な自宅マンションのエレベーター内の鏡越し。落ち着いた木目とシルバーの壁面・細い手すりだけ、頭上余白を空けすぎず縦長にすっきり収める（階数表示や文字はボカす）" },
   { id: "mirror_fitting", cat: "mirror", icon: "🛍️", name: "お店の試着室", sub: "バッグ＆着ていた服の置き場指定", short: "試着室", mirror: true, home: false, hasRef: false, isGymRef: false, isOuting: true, isWalking: false, indoor: true, isFitting: true, allowOuter: true, allowMask: true, defTime: "昼",
     bgPrompt: "" },
-  { id: "mirror_pilates", cat: "mirror", icon: "🧘‍♀️", name: "ピラティス大鏡", sub: "白壁・自然光・顔出し", short: "ピラティス", mirror: true, home: false, hasRef: false, isGymRef: false, isOuting: true, isWalking: false, indoor: true, isGym: true, allowOuter: false, allowMask: true, defTime: "昼",
-    bgPrompt: "清潔感のあるピラティススタジオの大きな姿見越し。白い壁と窓からの柔らかい自然光、端にほんのりマットやマシンが強くボケて映る程度（他利用者・ロゴ文字なし）" },
-  { id: "home_bath", cat: "mirror", icon: "🫧", name: "自宅・脱衣所", sub: "固定部屋・バッグ不要", short: "脱衣所", mirror: true, home: true, hasRef: true, isGymRef: false, isOuting: false, isWalking: false, refLabel: "脱衣所", indoor: true, allowOuter: false, allowMask: false, defTime: "夜",
-    bgPrompt: "自宅脱衣所の鏡越し寄り構図（左すりガラス扉・右白棚の気配だけを最小限に抑えて自然にボカす）" },
+  { id: "mirror_pilates", cat: "mirror", icon: "🧘‍♀️", name: "ピラティス大鏡", sub: "白壁・自然光・美スタイル画角", short: "ピラティス", mirror: true, home: false, hasRef: false, isGymRef: false, isOuting: true, isWalking: false, indoor: true, isGym: true, allowOuter: false, allowMask: true, defTime: "昼",
+    bgPrompt: "清潔感のあるピラティススタジオの大きな姿見越し。白い壁と窓からの柔らかい自然光、頭上の空間を空けすぎず引き締まった全身ラインが縦長に美しく映る構図（他利用者・ロゴ文字なし）" },
+  { id: "home_bath", cat: "mirror", icon: "🫧", name: "自宅・脱衣所", sub: "固定部屋・鏡越し", short: "脱衣所", mirror: true, home: true, hasRef: true, isGymRef: false, isOuting: false, isWalking: false, refLabel: "脱衣所", indoor: true, allowOuter: false, allowMask: false, defTime: "夜",
+    bgPrompt: "自宅脱衣所の鏡越し寄り構図（左すりガラス扉・右白棚の気配だけを最小限に抑えて自然にボカし、頭上余白は少なく収める）" },
 
   { id: "home_living", cat: "home", icon: "🛋️", name: "自宅・リビング", sub: "固定・バッグ不要", short: "リビング", mirror: false, home: true, hasRef: true, isGymRef: false, isOuting: false, isWalking: false, refLabel: "リビング", indoor: true, allowOuter: false, allowMask: false, defTime: "夜",
     bgPrompt: "自宅リビングのライトグレーソファ付近の寄り構図（背景は極力映さず、暖色光と白壁・ソファの質感だけがボケる）" },
@@ -1509,8 +1516,8 @@ const PLACES = [
 ];
 
 const BG_AMOUNTS = [
-  "背景は極力映さない（被写体を大きく寄り、背景は壁や光の色味だけが強くボケる）",
-  "背景は最小限（場所の雰囲気や全身コーデがわかる最低限だけ映してボカす）"
+  "背景は極力映さない（被写体を大きく寄り、頭上の余白を空けず、背景は壁や光の色味だけが強くボケる）",
+  "背景は最小限（頭上の余白は狭く保ち、場所の雰囲気や全身コーデが縦長に美しく収まる最低限だけ映してボカす）"
 ];
 
 const NORMAL_SEQS = [
@@ -1552,12 +1559,12 @@ const FACELESS_FOCUS_LIST = [
 
 const PAIR_ROLES = [
   { id: "auto", label: "✨ パターンにおまかせ（標準）", f1: "", f2: "" },
-  { id: "full_upper", label: "🪞 全身（鏡越し） ➔ 上半身", f1: "鏡越しの全身シルエット（顔とコーデ全体）", f2: "鏡に近づいた上半身バストアップ（表情とトップス質感）" },
-  { id: "stand_sit", label: "🌙 立ち姿 ➔ 座り姿（夜の部屋）", f1: "リラックスした自然な立ち姿（全身〜膝上）", f2: "ソファやベッドに腰掛けた自然な座り姿" },
+  { id: "full_upper", label: "🪞 全身（鏡越し） ➔ 上半身", f1: "鏡越しの全身シルエット（頭上余白は狭く、165cmの脚長とコーデ全体が縦長に美しく収まる構図）", f2: "鏡に近づいた上半身バストアップ（頭上余白は狭く、表情とデコルテ・トップスの立体感が映える構図）" },
+  { id: "stand_sit", label: "🌙 立ち姿 ➔ 座り姿（夜の部屋）", f1: "リラックスした自然な立ち姿（全身〜膝上・頭上余白は狭く）", f2: "ソファやベッドに腰掛けた自然な座り姿" },
   { id: "skirt_foot", label: "👠 スカート・タイツ ➔ 足元（顔なし）", f1: "顔なし・ウエストから下のスカートとタイツのシルエット", f2: "顔なし・膝下から足元と靴の組み合わせフォーカス" },
-  { id: "back_turn", label: "✨ 背面 ➔ 振り返り", f1: "服の背面シルエットと後ろ姿を見せるカット", f2: "斜め後ろから肩越しにこちらへ振り返るカット" },
-  { id: "full_hair", label: "💄 全身 ➔ 髪を整える仕草", f1: "コーデ全体がわかる自然な立ち姿・全身〜膝上", f2: "片手で髪をそっと整える自然な合間の仕草アップ" },
-  { id: "front_back_side", label: "👗 正面 ➔ 背面・横向き（コーデ紹介）", f1: "正面からのシルエット・コーデ全体", f2: "横向き〜背面へ体をひねった別アングル" }
+  { id: "back_turn", label: "✨ 背面 ➔ 振り返り", f1: "服の背面シルエットと後ろ姿を見せるカット（頭上余白は狭く縦長バランス重視）", f2: "斜め後ろから肩越しにこちらへ振り返るカット" },
+  { id: "full_hair", label: "💄 全身 ➔ 髪を整える仕草", f1: "コーデ全体とスタイルの良さがわかる立ち姿・全身〜膝上（頭上余白は狭く）", f2: "片手で髪をそっと整える自然な合間の仕草アップ" },
+  { id: "front_back_side", label: "👗 正面 ➔ 背面・横向き（コーデ紹介）", f1: "正面からの全身〜膝上シルエット（頭上余白を空けず縦長バランス重視）", f2: "横向き〜背面へ体をひねった美シルエットの別アングル" }
 ];
 
 const PROPOSALS = {
@@ -1730,7 +1737,14 @@ function updateEcImgModeUI() {
    ========================================================= */
 function getIdentityByMode(mode) {
   if (mode === "other") return lsGet("reina_v311_other_identity", DEFAULT_OTHER_IDENTITY_PROMPT);
-  return lsGet("reina_v31_identity", DEFAULT_IDENTITY_PROMPT);
+  const saved = lsGet("reina_v31_identity", "");
+  if (!saved) return DEFAULT_IDENTITY_PROMPT;
+  // 旧デフォルトそのままの場合のみ、165cm・Eカップ仕様へ自動アップグレード
+  if (LEGACY_IDENTITY_PREFIXES.some(txt => saved.includes(txt)) && !saved.includes("165cm")) {
+    lsSet("reina_v31_identity", DEFAULT_IDENTITY_PROMPT);
+    return DEFAULT_IDENTITY_PROMPT;
+  }
+  return saved;
 }
 function saveIdentity() {
   const val = document.getElementById("identityPrompt").value;
@@ -1742,7 +1756,7 @@ function resetIdentity() {
   document.getElementById("identityPrompt").value = defVal;
   saveIdentity();
   syncAll();
-  showToast(subjectMode === "other" ? "別人物（汎用）ベースを初期値に戻しました" : "麗奈ベースを初期値に戻しました");
+  showToast(subjectMode === "other" ? "別人物（汎用）ベースを初期値に戻しました" : "麗奈ベース（165cm・Eカップ仕様）に戻しました");
 }
 function applySubjectUI() {
   const isOther = subjectMode === "other";
@@ -1753,13 +1767,13 @@ function applySubjectUI() {
   document.getElementById("outSubOtherBtn").classList.toggle("active", isOther);
   document.getElementById("subjectBarTitle").textContent = isOther
     ? "🎭 人物ベース：別人物（汎用・画像①準拠）"
-    : "👤 人物ベース：麗奈（固定）";
+    : "👤 人物ベース：麗奈（165cm・Eカップ）";
   document.getElementById("subjectBarSub").textContent = isOther
     ? "麗奈固有の顔・年齢・体型指定を自動解除して画像①を優先します"
-    : "麗奈の設定をそのまま使います";
+    : "スタイルの良さを活かす画角＆立ち姿で出力します";
   document.getElementById("identityEditLabel").textContent = isOther
     ? "編集中：🎭 別人物（汎用）ベース"
-    : "編集中：👤 麗奈ベース";
+    : "編集中：👤 麗奈ベース（165cm・Eカップ）";
   document.getElementById("identityPrompt").value = getIdentityByMode(subjectMode);
 }
 function setSubjectMode(mode) {
@@ -1774,7 +1788,7 @@ function setSubjectMode(mode) {
   applySubjectUI();
   rollExpressionsForCurrentSeq();
   syncAll();
-  showToast(mode === "other" ? "🎭 別人物（汎用）ベースへ切り替えました" : "👤 麗奈ベースへ戻しました");
+  showToast(mode === "other" ? "🎭 別人物（汎用）ベースへ切り替えました" : "👤 麗奈ベース（165cm・Eカップ）へ戻しました");
 }
 
 /* =========================================================
@@ -2931,7 +2945,7 @@ function updatePlaceSubUI() {
   document.getElementById("roomRefWrap").style.display = p.hasRef ? "flex" : "none";
   document.getElementById("povWrap").style.display = !p.mirror ? "flex" : "none";
   document.getElementById("facelessSubWrap").style.display = isFacelessMode() ? "block" : "none";
-  document.getElementById("phoneRuleBadge").textContent = p.mirror ? "📱 鏡越しスマホあり" : "🚫 スマホ画角外";
+  document.getElementById("phoneRuleBadge").textContent = p.mirror ? "📱 鏡越し・美スタイル画角" : "🚫 スマホ画角外";
 
   const noteEl = document.getElementById("bagContextNote");
   if (p.home || p.id === "mirror_ev") {
@@ -3005,15 +3019,15 @@ function autoMakeupByContext() {
 }
 
 /* =========================================================
-   表情・ポーズ生成
+   表情・ポーズ生成（鏡越し美スタイル立ち姿反映）
    ========================================================= */
 function buildPartsCutForPlace(p, time) {
   const isAW = currentSeason === "aw";
   const nailHint = subjectMode === "other" ? "自然なネイルの" : "ピンクベージュネイルの";
   const watchHint = accState.watch ? "（手首にApple Watchを着用）" : "";
   const map = {
-    mirror_home: `顔は映さない姿見パーツカット。白クリアケースiPhoneを持つ${nailHint}手元${watchHint}と、1枚目と同じ服装のウエスト・シルエットを切り取る`,
-    mirror_gym_locker: `顔は映さないジム姿見パーツカット。1枚目と同じウェアや服装のシルエットと白クリアケースiPhoneを持つ手元${watchHint}`,
+    mirror_home: `顔は映さない姿見パーツカット。白クリアケースiPhoneを持つ${nailHint}手元${watchHint}と、1枚目と同じ服装のくびれ・シルエットを切り取る`,
+    mirror_gym_locker: `顔は映さないジム姿見パーツカット。1枚目と同じウェアや服装のメリハリあるシルエットと白クリアケースiPhoneを持つ手元${watchHint}`,
     mirror_ev: `顔は映さない自宅エレベーター鏡パーツカット。1枚目と同じ服装の袖口と白クリアケースiPhoneを持つ手元${watchHint}`,
     mirror_fitting: `顔は映さない試着室パーツカット。白クリアケースiPhoneを持つ手元${watchHint}と、1枚目と同じ試着アイテムの素材感・シルエットを切り取る`,
     mirror_pilates: `顔は映さないピラティス大鏡パーツカット。1枚目と同じウェアのウエストラインと白クリアケースiPhoneを持つ手元${watchHint}`,
@@ -3049,17 +3063,17 @@ function rollExpressionsForCurrentSeq() {
     if (selectedSeqId === "ad_mirror") {
       e1 = isMature
         ? pick([
-            "鏡越しに全身シルエットを見せる落ち着いた立ち姿、大人っぽい涼しげな視線で鏡を見つめる",
-            "少し重心を片足に乗せた鏡越しの立ち姿、白クリアケースiPhoneを胸元で構え上品で落ち着いた表情"
+            "鏡越しに片足をわずかに前へ出して背筋を伸ばした美しい立ち姿、くびれとシルエットが映える角度で大人っぽく鏡を見つめる",
+            "鏡の前で自分のスタイルが一番綺麗に見える斜め角度、白クリアケースiPhoneをみぞおち付近で構え上品で落ち着いた表情"
           ])
         : pick([
-            "鏡越しに全身コーデを見せる自然な立ち姿、少し肩の力を抜いた可愛らしさと大人っぽさのギャップがある微笑み",
-            "鏡にやや近づき、スマホを顎〜口元あたりで軽く構えた少し雰囲気のあるおしゃれな鏡越し自撮り"
+            "鏡越しに片足へ重心を乗せて脚長に見せる美しい立ち姿、少し肩の力を抜いた可愛らしさと大人っぽさのギャップがある微笑み",
+            "鏡にやや近づき、ウエストとデコルテのラインが映える角度でスマホを胸元〜顎下付近に構えたおしゃれな鏡越し自撮り"
           ]);
       e2 = isMature
         ? pick([
-            "鏡に一歩近づいた上半身カット、少し斜めを向きデコルテと大人っぽい視線を見せる",
-            "鏡に対して横向き〜斜め後ろに体をひねり、シルエットと振り返る落ち着いた表情を見せる"
+            "鏡に一歩近づいた上半身カット、少し斜めを向きデコルテの立体感と大人っぽい視線を見せる",
+            "鏡に対して横向き〜斜め後ろに体をひねり、くびれ・背面シルエットと振り返る落ち着いた表情を見せる"
           ])
         : pick([
             "鏡に一歩近づき、少し首を傾げて柔らかく微笑む上半身カット",
@@ -3073,7 +3087,7 @@ function rollExpressionsForCurrentSeq() {
         ? "少し体を斜めにして肘をつき、カメラへじっと視線を向ける艶のある落ち着いた表情"
         : "膝を軽く寄せて髪をそっと払いながら、少し甘くこちらを見る自然な表情";
     } else if (selectedSeqId === "ad_back") {
-      e1 = "服の背面シルエットと美しい後ろ姿全体を見せる立ち姿";
+      e1 = "服の背面シルエットと美しい後ろ姿全体を見せる立ち姿（背筋を伸ばし脚長ラインを意識）";
       e2 = isMature
         ? "斜め後ろから肩越しにゆっくり振り返り、落ち着いた大人っぽい視線を送るカット"
         : "肩越しにふっと振り返り、少し照れつつも大人っぽい微笑みを見せるカット";
@@ -3094,22 +3108,22 @@ function rollExpressionsForCurrentSeq() {
     if (selectedSeqId === "front_back") {
       if (p.mirror) {
         e1 = maskOn
-          ? "鏡にまっすぐ向き合い、白クリアケースiPhoneを胸元〜みぞおちで構え、マスク越しに目元を柔らかく細めた自然な笑顔"
+          ? "鏡の前で片足をわずかに前に出し背筋を伸ばしたスタイル映えする立ち姿、白クリアケースiPhoneをみぞおち付近で構えマスク越しに目元を柔らかく細めた笑顔"
           : pick([
-              "鏡にまっすぐ向き合い、白クリアケースiPhoneを胸元〜みぞおち付近で構えて顔をしっかり見せた自然な微笑み",
-              "少し片足に重心を乗せた自然な立ち姿、胸元で白クリアケースiPhoneを構えて顔をしっかり見せた明るい笑顔"
+              "鏡の前で片足をわずかに前に出して背筋を伸ばしたスタイル映えする立ち姿、白クリアケースiPhoneをみぞおち付近で構えて顔をしっかり見せた自然な微笑み",
+              "ウエストと脚長ラインが綺麗に見えるわずかな斜め立ち、みぞおち付近で白クリアケースiPhoneを構えて顔をしっかり見せた明るい笑顔"
             ]);
-        e2 = "鏡に対して斜め後ろに体をひねり、肩越しに鏡へ視線を向けながら体の横〜胸元で白クリアケースiPhoneを自然に構え、背面シルエットと顔の両方を綺麗に見せる";
+        e2 = "鏡に対して斜め後ろに体をひねり、背筋を伸ばして肩越しに鏡へ視線を向けながら体の横〜胸元で白クリアケースiPhoneを自然に構え、美しい背面シルエットと顔の両方を見せる";
       } else {
         e1 = maskOn ? "正面寄り、マスク越しに優しい目元と柔らかな眉で微笑む自然体" : "正面寄りの自然な柔らかい微笑み";
         e2 = "少し体を斜めに向けて肩越しに振り返る自然な笑顔（横顔〜斜め顔のライン）";
       }
     } else if (selectedSeqId === "pull_zoom") {
       e1 = p.mirror
-        ? "鏡から少し距離をとった全身シルエット、白クリアケースiPhoneを胸元で構えて顔をしっかり見せた微笑み"
+        ? "鏡の前で片足を軽く前に出し背筋を伸ばした全身シルエット、白クリアケースiPhoneをみぞおち付近で構えてスタイル良く写した微笑み"
         : "服装の雰囲気と表情がバランスよく収まるバストアップの自然な笑顔";
       e2 = p.mirror
-        ? "鏡に一歩近づいたウエストアップ〜バストアップ、トップスの質感と可愛らしい表情がよく見える微笑み"
+        ? "鏡に一歩近づいたウエストアップ〜バストアップ、トップスの立体感と可愛らしい表情がよく見える微笑み"
         : "顔とデコルテへぐっと寄った近距離アップ、少し上目遣いの親しみやすい笑顔";
     } else if (selectedSeqId === "expr_diff") {
       if (maskOn) {
@@ -3135,7 +3149,7 @@ function rollExpressionsForCurrentSeq() {
           ]);
     } else {
       e1 = p.mirror
-        ? "鏡越しに白クリアケースiPhoneを胸元で構え、顔をしっかり見せた自然な微笑み"
+        ? "鏡越しに片足をわずかに前へ出した美しい立ち姿、白クリアケースiPhoneをみぞおち付近で構えて顔をしっかり見せた自然な微笑み"
         : "自然なカメラ目線での親しみやすい微笑み";
       e2 = buildPartsCutForPlace(p, t);
     }
@@ -3259,7 +3273,7 @@ function checkConsistency(p, refCount) {
 }
 
 /* =========================================================
-   6ブロック構成プロンプト生成
+   6ブロック構成プロンプト生成（v3.14：鏡越し美スタイル＆頭上余白カット強化）
    ========================================================= */
 function buildPromptData() {
   const isOther = subjectMode === "other";
@@ -3290,7 +3304,7 @@ function buildPromptData() {
   const roleLines = [
     isOther
       ? "・添付画像①（絶対最優先・顔と人物の唯一の基準）：被写体の顔立ち・目鼻立ち・輪郭・年齢感・肌質・髪型・体格は必ず添付画像①のみから100%そっくりに再現する。添付画像①の服装やポーズは継承しない。"
-      : "・添付画像①（絶対最優先・顔と人物の唯一の基準）：麗奈の顔立ち・目鼻立ち・輪郭・肌質・年齢感・体型は必ず添付画像①のみから100%そっくりに再現する。添付画像①の服装やポーズは継承しない。"
+      : "・添付画像①（絶対最優先・顔と人物の唯一の基準）：麗奈の顔立ち・目鼻立ち・輪郭・肌質・年齢感・体型（165cm・Eカップの美スタイル）は必ず添付画像①のみから100%そっくりに再現する。添付画像①の服装やポーズは継承しない。"
   ];
 
   let outfitNum = null;
@@ -3362,7 +3376,7 @@ function buildPromptData() {
   const blockC = [
     "【9:8 横並び2枚撮影の整合性ロック】",
     "1枚の横長画像（9:8）の中に、同じ大きさの縦長写真（9:16）を左右2枚ぴったり並べて出力する（枠線・余白・文字・透かしなし）。",
-    `・左側（1枚目・メイン写真）：基準となる写真。${isOther ? "添付画像①の" : "麗奈（添付画像①）の"}顔・人物設定・髪型・メイク・衣装・アウター・バッグ・小物・タイツ・${maskOn ? "マスク・" : ""}撮影場所・時間帯・照明・スマホ写真の質感を確定する。`,
+    `・左側（1枚目・メイン写真）：基準となる写真。${isOther ? "添付画像①の" : "麗奈（添付画像①・165cm・Eカップ）の"}顔・人物設定・髪型・メイク・衣装・アウター・バッグ・小物・タイツ・${maskOn ? "マスク・" : ""}撮影場所・時間帯・照明・スマホ写真の質感を確定する。`,
     isParts2
       ? "・右側（2枚目・顔なしパーツ専用ルール）：1枚目と同じ場所・同じ衣装・同じ照明を完全継承したまま、画角だけを手元・鎖骨・シルエット等の近距離パーツへ変更する。画角外の顔や新しい小物は描き足さない。"
       : (facelessAll
@@ -3487,13 +3501,16 @@ function buildPromptData() {
   if (facelessAll) {
     envRules.push(isOther
       ? "顔なしフォーカス専用ルール：左右2枚とも顔は画角外にして一切映さない。顔が映らなくても、添付画像①に準拠した髪型・体格・手元・衣装シルエットで同一人物らしさを維持する。"
-      : "顔なしフォーカス専用ルール：左右2枚とも顔は画角外にして一切映さない。顔が映らなくても、指定の髪型・華奢な体格・ピンクベージュネイルの手元・衣装シルエットで麗奈らしさを維持する。");
+      : "顔なしフォーカス専用ルール：左右2枚とも顔は画角外にして一切映さない。顔が映らなくても、指定の髪型・165cmのスレンダーでメリハリのある体格・ピンクベージュネイルの手元・衣装シルエットで麗奈らしさを維持する。");
   } else if (p.mirror) {
-    envRules.push("撮影ルール（鏡越し専用）：白〜クリーム色（スターライト系）の対角線2眼レンズiPhoneに透明クリアケースを付けたものを胸元〜みぞおち付近で構える（スマホ顔隠し指定時以外は顔を隠さない）。鏡に映る人物と手前は同一人物であり、反射として物理的に破綻させない（スマホ2台出現・別ポーズ禁止）。");
+    envRules.push("撮影ルール（鏡越し・美スタイル画角ロック）：白〜クリーム色（スターライト系）の対角線2眼レンズiPhoneに透明クリアケースを付けたものを胸元〜みぞおち付近で鏡と平行〜ごくわずかに上向きに構える（スマホ顔隠し指定時以外は顔を隠さない）。頭頂部はフレーム上端の近く（頭上の余白は画面全体の約10%以下の最小限）に収め、上の空間が空きすぎて頭身が低く・ずんぐりむっくりに見える構図や見下ろし角度を厳禁にする。鏡に映る人物と手前は同一人物であり、反射として物理的に破綻させない（スマホ2台出現・別ポーズ禁止）。");
+    envRules.push(isOther
+      ? "写り方のこだわり：棒立ちを避け、片足をわずかに前に出して背筋を伸ばし、ウエストラインと脚がすらっと長く見えるバランスの良い立ち姿にする。"
+      : "写り方のこだわり（165cm・Eカップの美スタイル表現）：自身のスタイルの良さを自覚して写り方にこだわる。棒立ちや猫背を避け、背筋を伸ばして片足をわずかに前へ出し、小顔・長い手足・引き締まったウエスト・Eカップの自然な立体感が服越しに美しく映える立ち角度と全身プロポーションで写す。");
   } else if (usePov) {
-    envRules.push("撮影ルール（他撮りPOV・スマホ画角外）：スマホは絶対に画角に入れない。すぐ隣や向かいからカメラを向けられた自然な距離感だが、相手は一切映さず空白にする。");
+    envRules.push("撮影ルール（他撮りPOV・スマホ画角外）：スマホは絶対に画角に入れない。頭上余白を空けすぎず、すぐ隣や向かいからカメラを向けられた自然な距離感だが、相手は一切映さず空白にする。");
   } else {
-    envRules.push("撮影ルール（手持ち自撮り・スマホ画角外）：スマホは絶対に画角に入れない。");
+    envRules.push("撮影ルール（手持ち自撮り・スマホ画角外）：スマホは絶対に画角に入れない。頭上余白を空けすぎず、小顔とスタイルが綺麗に見える自然な画角にする。");
   }
 
   if ((p.isOutdoor || p.isShop) && !usePov && !p.mirror) {
@@ -3509,18 +3526,22 @@ function buildPromptData() {
   const blockD = envRules.join("\n");
 
   const pr = pairRoleById(document.getElementById("pairRoleSel").value);
-  let framing1 = pr.f1 || (facelessAll ? "顔なし・ファッションの一部（スカート・タイツ・後ろ姿等）を主役にした構図" : (p.mirror ? "鏡越しの全身〜膝上（顔と服装全体が入る最小限の引き）" : "顔アップ〜バストアップ（背景面積は最小限の寄り構図）"));
+  let framing1 = pr.f1 || (facelessAll
+    ? "顔なし・ファッションの一部（スカート・タイツ・後ろ姿等）を主役にした構図"
+    : (p.mirror
+        ? "鏡越しの全身〜膝上（頭頂部はフレーム上部近く・頭上余白10%以下で上の空間を空けず、縦長にすらっとスタイル良く収める美脚画角）"
+        : "顔アップ〜バストアップ（頭上余白を空けすぎず、背景面積は最小限の寄り構図）"));
   let framing2 = pr.f2 || framing1;
 
   if (pr.id === "auto") {
     if (selectedSeqId === "pull_zoom") {
-      framing1 = p.mirror ? "鏡越しの全身シルエット" : "バストアップ";
-      framing2 = p.mirror ? "鏡に一歩近づいたウエストアップ〜バストアップ" : "顔〜デコルテの近距離アップ";
+      framing1 = p.mirror ? "鏡越しの全身シルエット（頭上余白10%以下・足元まで縦いっぱいにすらっと収める）" : "バストアップ";
+      framing2 = p.mirror ? "鏡に一歩近づいたウエストアップ〜バストアップ（頭上余白狭め・くびれと立体感が映える構図）" : "顔〜デコルテの近距離アップ";
     } else if (isParts2) {
       framing2 = "顔は一切映さない手元・鎖骨・シルエット等の近距離パーツカット";
     } else if (selectedSeqId === "ad_mirror") {
-      framing1 = "鏡越しの全身〜膝上シルエット";
-      framing2 = "鏡に一歩近づいた上半身〜ウエストアップ";
+      framing1 = "鏡越しの全身〜膝上シルエット（頭上余白10%以下・縦長にすらっとスタイル良く見せる構図）";
+      framing2 = "鏡に一歩近づいた上半身〜ウエストアップ（頭上余白狭め・デコルテと立体感が映える構図）";
     } else if (selectedSeqId === "ad_sit") {
       framing1 = "座り姿の全体バランス（膝下・スカートのドレープまで）";
       framing2 = "座り姿の上半身寄り・大人っぽい表情";
@@ -3577,7 +3598,7 @@ function syncAll() {
   document.getElementById("attachGuideOut").innerHTML = data.guideHtml;
   document.getElementById("promptOutput").textContent = data.fullPrompt;
 
-  const subTag = subjectMode === "other" ? "🎭別人物(汎用)" : "👤麗奈";
+  const subTag = subjectMode === "other" ? "🎭別人物(汎用)" : "👤麗奈(165cm/E)";
   document.getElementById("modeBarOut").innerHTML = appMode === "dark"
     ? `<span>${subTag} ／ 🌙 AFTER DARK（${darkStyle === "gap" ? "GAP" : "MATURE"}）</span><span>9:8 横並び2枚</span>`
     : `<span>${subTag} ／ 🌐 通常モード</span><span>9:8 横並び2枚</span>`;
