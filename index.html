@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>麗奈 Studio v3.16</title>
+<title>麗奈 Studio v3.17</title>
 <style>
   :root {
     --bg:#f6f4f1; --card:#fff; --surface:#faf8f6; --text:#2a2826; --sub:#7a746e;
@@ -174,7 +174,7 @@
 
 <div class="top-bar">
   <div class="header-row">
-    <div class="brand">🎀 麗奈 Studio <small>v3.16</small></div>
+    <div class="brand">🎀 麗奈 Studio <small>v3.17</small></div>
     <div class="header-controls">
       <div class="seg">
         <button id="modeNormalBtn" class="active" onclick="setAppMode('normal')">通常</button>
@@ -203,8 +203,8 @@
   <div id="view-create" class="panel active">
     <div class="subject-bar" id="subjectBar">
       <div class="subject-bar-label">
-        <span id="subjectBarTitle">👤 人物ベース：麗奈（165cm・Eカップ）</span>
-        <small id="subjectBarSub">スタイルの良さを活かす画角＆立ち姿で出力</small>
+        <span id="subjectBarTitle">👤 ①＝顔＋体型マスター：麗奈（165cm・Eカップ）</span>
+        <small id="subjectBarSub">①の顔とプロポーションを100%固定し服だけ着替え</small>
       </div>
       <div class="seg-wide">
         <button type="button" id="subReinaBtn" class="active" onclick="setSubjectMode('reina')">👤 麗奈</button>
@@ -214,7 +214,7 @@
 
     <div class="subject-bar" id="bustStyleBar">
       <div class="subject-bar-label">
-        <span>✨ ボディシルエット造形</span>
+        <span>✨ ボディシルエット造形（縮小防止ロック付）</span>
         <small id="bustStyleSub">🇰🇷 韓国ブラ：丸み＋サイドボリューム＋くびれ対比</small>
       </div>
       <div class="seg-wide">
@@ -389,7 +389,7 @@
     <!-- STEP 2 -->
     <div class="card">
       <div class="card-title"><span>② どこで撮る？（毎回さりげない微変化を自動付与）</span><span class="tag-pill" id="phoneRuleBadge">📱 鏡越し・顔出し</span></div>
-      <div class="cat-label">🪞 鏡越し・姿見（頭上余白カット＆顔出し／口元隠し2パターン）</div>
+      <div class="cat-label">🪞 鏡越し・姿見（頭上余白カット＆標準画角＆顔出し／口元隠し）</div>
       <div class="btn-grid" id="gridMirror"></div>
       <div class="cat-label">🏠 自宅の固定部屋（背景最小限・間取り固定）</div>
       <div class="btn-grid" id="gridHome"></div>
@@ -397,7 +397,6 @@
       <div class="btn-grid" id="gridOut"></div>
 
       <div class="sub-opt-box">
-        <!-- 自由入力（ハンド入力）の場所設定（v3.16新機能） -->
         <div id="customPlaceWrap" style="display:none;margin-bottom:8px;padding-bottom:8px;border-bottom:1px dashed var(--border);">
           <div class="field">
             <label><span>✏️ 撮影場所を自由に入力</span><button type="button" class="mini-btn" onclick="clearCustomPlace()">クリア</button></label>
@@ -527,7 +526,7 @@
           <span class="outer-label" id="identityEditLabel">編集中：👤 麗奈ベース</span>
           <div class="seg-wide"><button type="button" id="outSubReinaBtn" class="active" onclick="setSubjectMode('reina')">👤 麗奈用</button><button type="button" id="outSubOtherBtn" onclick="setSubjectMode('other')">🎭 別人物（汎用）</button></div>
         </div>
-        <p style="font-size:.69rem;color:var(--sub);margin-top:6px;">※麗奈用と別人物用はそれぞれ独立して保存されます。韓国／日本ブラ造形は麗奈モード時に自動反映されます。</p>
+        <p style="font-size:.69rem;color:var(--sub);margin-top:6px;">※添付画像①を「顔＋体型マスター」として固定します。韓国／日本ブラ造形は麗奈モード時に自動反映されます。</p>
         <textarea id="identityPrompt" rows="6" style="margin-top:6px;font-size:13px;" oninput="saveIdentity();syncAll();"></textarea>
         <button type="button" class="mini-btn" style="margin-top:6px;" onclick="resetIdentity()">選択中のベースを初期値に戻す</button>
       </details>
@@ -644,26 +643,27 @@ const ITEM_COLORS=["白","アイボリー","黒","ベージュ","ブラウン","
 const BASIC_COLORS=new Set(["白","アイボリー","黒","ベージュ","ブラウン","グレー","ネイビー"]);
 const ITEM_SEASONS=["春","夏","秋","冬","通年"];
 
+/* v3.17：服の上からのバスト縮小防止・立体生地表現を統合 */
 const BUST_STYLES={
   korean:{
     short:"🇰🇷韓国ブラ",
-    sub:"🇰🇷 韓国ブラ：丸み＋サイドボリューム＋外側から脇の滑らかな曲線",
-    prompt:`【BODY SILHOUETTE：Korean Lingerie Inspired（韓国系ランジェリー造形）】
-麗奈のバストシルエットは韓国系ランジェリーの造形美を参考にする。
+    sub:"🇰🇷 韓国ブラ：丸み＋サイドボリューム＋服越し立体感維持",
+    prompt:`【BODY SILHOUETTE：Korean Lingerie Inspired（韓国系ランジェリー造形・縮小防止）】
+麗奈のバストシルエットは添付画像①のEカップのボリュームを100%維持しつつ、韓国系ランジェリーの造形美を参考にする。
 ・バストに自然で豊かな丸みを持たせ、前方向だけでなくサイド方向にも適度なボリュームを持たせる。
-・バストの外側から脇にかけて滑らかな曲線を形成し、横から見ても立体感のあるふっくらとしたシルエットにする。
-・バスト下からウエストに向かう自然な曲線を大切にし、ウエストとの幅のコントラストによって女性らしいメリハリのあるボディラインを表現する。
-・注意：不自然な巨大化や極端な誇張は避け、人体構造・左右のバランス・重力を考慮する。衣服やランジェリーの素材に応じた自然なフィット感で、正面・斜め・側面のいずれでも自然な立体感を維持し、韓国ランジェリー広告のように丸み・サイドボリューム・ウエストのメリハリが調和したリアルなシルエットにする。`
+・バストの外側から脇にかけて滑らかな曲線を形成し、正面・斜め・横のどの角度から見ても立体感のあるふっくらとしたシルエットを維持する。
+・バスト下から引き締まったウエストに向かう明確な曲線を大切にし、細い肩・華奢な肋骨幅・細ウエストとのコントラストで女性らしいメリハリを表現する。
+・服の上からの再現（縮小防止）：ニット・ブラウス・ワンピース等の衣服越しでも胸を小さく平坦に潰さず、Eカップのボリュームによる生地の自然な張り出し、アンダーバストに落ちる柔らかな陰影、胸の頂点から裾へ落ちる立体ドレープを人体構造と重力に沿ってリアルに描写する。`
   },
   japanese:{
     short:"🇯🇵日本ブラ",
-    sub:"🇯🇵 日本ブラ：脇すっきり中央寄せ＋高めの丸み＋着痩せメリハリ",
-    prompt:`【BODY SILHOUETTE：Japanese Lingerie Inspired（日本系ランジェリー造形）】
-麗奈のバストシルエットは日本系ランジェリーの繊細な造形美を参考にする。
+    sub:"🇯🇵 日本ブラ：脇すっきり中央寄せ＋高めの丸み＋服越し立体感維持",
+    prompt:`【BODY SILHOUETTE：Japanese Lingerie Inspired（日本系ランジェリー造形・縮小防止）】
+麗奈のバストシルエットは添付画像①のEカップのボリュームを100%維持しつつ、日本系ランジェリーの繊細な造形美を参考にする。
 ・脇から中央へすっきり寄せて整える上品な立体感と、バストトップの位置が高く丸みのある美しいカップシルエットを形成する。
-・横への広がりを抑えて脇周りをすっきり見せることで、正面から見たときに上半身が華奢かつスマートに映える着痩せバランスにする。
-・デコルテ（上胸）に自然なふっくら感を持たせつつ、バスト下から引き締まったウエストへの明確なメリハリで清楚かつ女性らしい曲線を描く。
-・注意：不自然な巨大化や極端な誇張は避け、人体構造・左右のバランス・重力を考慮する。衣服やランジェリーの素材に応じた自然なフィット感で、正面・斜め・側面のいずれでも着膨れせず上品に立体感を維持する。`
+・横への広がりを抑えて脇周りをすっきり見せることで、正面から見たときに上半身が華奢かつスマートに映えつつも十分な立体感が伝わる着痩せバランスにする。
+・デコルテ（上胸）の自然なふっくら感と、バスト下から引き締まったウエストへの明確なメリハリで清楚かつ女性らしい曲線を描く。
+・服の上からの再現（縮小防止）：衣服越しでも胸を小さく平坦に潰さず、Eカップのボリュームによる生地の自然な張り出しとアンダーバストの陰影・ウエストのくびれ落差を人体構造と重力に沿ってリアルに描写する。`
   }
 };
 
@@ -688,13 +688,17 @@ const FITTING_WORN_CLOTHS=[
   {id:"hung_hook",label:"フックにかけている",prompt:"脱いだ服は壁のフックにかけられている"}
 ];
 
+/* v3.17：①＝顔＋体型マスター固定・7.5〜8頭身＆Eカップ基準 */
 const DEFAULT_IDENTITY_PROMPT=`生っぽく、ごく軽い手ブレ、加工なし。
-被写体は添付画像①の26歳のモデル級にかわいい成人日本人女性「麗奈」。顔立ち・目鼻立ち・輪郭・肌質は必ず添付画像①のみから100%忠実に再現し、他の参照画像に写る人物の顔特徴は一切混ぜない。色白で自然なツヤのある透明肌、すっきりとした小顔の卵型。くっきり二重の大きな瞳と自然な涙袋、上品で親しみやすい雰囲気。控えめなピンクベージュのネイル。落ち着いたブラウンの髪色で、透け感のあるシースルーバングと顔周りの後れ毛が特徴。
-身長165cm・Eカップの抜群のスタイル。小顔で手足が長く、肩や腕は華奢でウエストがすっきりくびれつつ、Eカップの自然な立体感とメリハリがある高身長グラマー・スレンダー体型。自身のスタイルの良さを自覚しており、姿勢や立ち角度・写り方にこだわって美しく写る。
+被写体は添付画像①（顔＋体型マスター）の26歳のモデル級にかわいい成人日本人女性「麗奈」。顔立ち・目鼻立ち・輪郭・肌質に加え、頭身バランス・肩幅・バストのボリュームと位置・ウエストの細さ・脚の長さも必ず添付画像①から100%忠実に再現し、他の参照画像に写る元モデルの顔や体型は1%も混ぜない。色白で自然なツヤのある透明肌、すっきりとした小顔の卵型。くっきり二重の大きな瞳と自然な涙袋、上品で親しみやすい雰囲気。控えめなピンクベージュのネイル。落ち着いたブラウンの髪色で、透け感のあるシースルーバングと顔周りの後れ毛が特徴。
+身長165cm・Eカップ・7.5〜8頭身の抜群のプロポーション。小顔で首と手足が長く、華奢な肩・肋骨幅と引き締まった細ウエストに対して、Eカップの豊かな立体感とメリハリが際立つ高身長グラマー・スレンダー体型。自身のスタイルの良さを自覚し、姿勢や立ち角度にこだわって美しく写る。
 超高精細でリアルなiPhoneスナップ写真。広告写真やスタジオ写真のように作り込みすぎない自然な露出、現実的なHDR、細かなセンサー由来のノイズ、自然な背景ボケ。過剰なAI美化・CG感・イラスト感は避け、個人名や他人の顔・他人のプライバシー情報は入れない。`;
-const LEGACY_IDENTITY_PREFIXES=["肩や腕が華奢なスレンダー体型で、デコルテがきれいに見えつつ自然なメリハリのある女性らしいスタイル。"];
+const LEGACY_IDENTITY_PREFIXES=[
+  "肩や腕が華奢なスレンダー体型で、デコルテがきれいに見えつつ自然なメリハリのある女性らしいスタイル。",
+  "身長165cm・Eカップの抜群のスタイル。小顔で手足が長く、肩や腕は華奢でウエストがすっきりくびれつつ"
+];
 const DEFAULT_OTHER_IDENTITY_PROMPT=`生っぽく、ごく軽い手ブレ、加工なし。
-被写体は添付画像①の人物。顔立ち・目鼻立ち・輪郭・年齢感・肌質・髪型・体格は必ず添付画像①のみから100%忠実に再現し、衣装参照画像に写るモデルなど別人の顔特徴は1%も混ぜない。
+被写体は添付画像①（顔＋体型マスター）の人物。顔立ち・目鼻立ち・輪郭・年齢感・肌質・髪型・体格・プロポーションは必ず添付画像①のみから100%忠実に再現し、衣装参照画像に写るモデルなど別人の顔や体型は1%も混ぜない。
 超高精細でリアルなiPhoneスナップ写真。広告写真やスタジオ写真のように作り込みすぎない自然な露出、現実的なHDR、細かなセンサー由来のノイズ、自然な背景ボケ。過剰なAI美化・CG感・イラスト感は避け、個人名や他人の顔・他人のプライバシー情報は入れない。`;
 
 const EC_KEYWORDS={
@@ -730,20 +734,20 @@ const OUTFIT_CHIPS=[
   {id:"off_shoulder",label:"肩落とし・鎖骨見せ",text:"羽織りや襟元を片肩少し落とし気味にして鎖骨と肩のラインを上品に見せる"},
   {id:"tops_only",label:"トップスのみ(ボトムおまかせ)",text:"スクショの上半身トップスを忠実に再現し、ボトムスは全体バランスに合うきれいめなアイテムを自然に合わせる"},
   {id:"winter_item",label:"冬小物プラス",text:"季節感の冬小物（屋外ならベージュマフラー、自宅ならアイボリーのもこもこルームソックス）を自然に合わせる"},
-  {id:"front_open",label:"前開き抜け感",text:"カーディガンやシャツの前を少し開けて抜け感を出す"}
+  {id:"front_open",label:"前開き抜け感",text:"カーディガンやシャツの前を少し開けて抜け感を出し、中のトップス越しにバストとウエストの立体感が綺麗に見えるようにする"}
 ];
 
 const TEXTURE_CHIPS=[
-  {id:"thin_knit",label:"薄手ニット",text:"柔らかく体に沿う薄手ニットの編み目と自然な質感"},
-  {id:"rib_mat",label:"リブ素材",text:"縦ラインがきれいに見える細身リブ素材のフィット感"},
-  {id:"stretch_top",label:"伸縮トップス",text:"体の動きに自然に馴染む伸縮性のあるトップス素材"},
-  {id:"smooth_blouse",label:"滑らかブラウス",text:"落ち感と光沢が上品な滑らかなブラウス・サテン風素材"},
+  {id:"thin_knit",label:"薄手ニット",text:"バストの丸みとウエストのくびれに沿って自然にフィットする薄手ニットの編み目と立体陰影"},
+  {id:"rib_mat",label:"リブ素材",text:"バスト部分で縦リブが自然に広がりウエストで引き締まる細身リブ素材のリアルなフィット感"},
+  {id:"stretch_top",label:"伸縮トップス",text:"体の曲線に滑らかに沿う伸縮性のあるトップス素材"},
+  {id:"smooth_blouse",label:"滑らかブラウス",text:"バストの頂点から裾へ落ちる立体ドレープと上品な光沢のある滑らかなブラウス・サテン風素材"},
   {id:"opaque_thin",label:"透けない薄手",text:"透け感のない上品な薄手生地（下着が透けない自然な厚み）"},
   {id:"tights_thick",label:"タイツの厚み",text:"脚のラインをきれいに見せる40〜60デニール前後の程よい厚みのタイツ"},
   {id:"tights_sheen",label:"タイツの光沢",text:"光が当たったときに上品な質感が出る微光沢タイツ"},
   {id:"skirt_drape",label:"スカートドレープ",text:"動きや立ち姿に合わせて揺れるスカートの自然なドレープ"},
   {id:"sit_wrinkle",label:"座りジワ",text:"座った姿勢に伴う膝周り・ウエストの自然な生地のシワとたるみ"},
-  {id:"body_fit",label:"自然なフィット感",text:"過度な誇張をしない上品で女性らしいシルエットのフィット感"}
+  {id:"body_fit",label:"美フィット感",text:"バストの立体感・アンダーバストの陰影・引き締まったウエストのメリハリが美しく出る上品なフィット感"}
 ];
 
 const FITTING_ROOMS=[
@@ -765,7 +769,7 @@ const MICRO_VARIATIONS={
   mirror_home:[
     "鏡に向かってやや左寄り立ち、片足をわずかに前に出して脚長ラインを見せる、頭上余白は狭く窓からの柔らかい自然光が斜めに差し込む",
     "鏡から半歩だけ近い立ち位置、背筋を伸ばしてウエストラインを綺麗に見せる、曇り空のフラットで優しい室内光、頭上余白最小限",
-    "鏡に対してわずかに斜め立ち、くびれと立体感が綺麗に見える角度、頭頂部をフレーム上部近くに収めたバランスの良い構図",
+    "鏡に対してわずかに斜め立ち、くびれとバストの立体感が綺麗に見える角度、頭頂部をフレーム上部近くに収めたバランスの良い構図",
     "全身シルエットが縦にすらっと収まる立ち位置、暖色寄りの室内灯がほんのり効いた落ち着いた明るさ、片手を自然に腰付近へ添える",
     "鏡の中央よりやや右寄り立ち、朝の澄んだ明るい自然光、鏡と平行〜やや上向きに構えてスタイル良く写す"
   ],
@@ -854,7 +858,7 @@ const FACELESS_FOCUS_LIST=[
 ];
 const PAIR_ROLES=[
   {id:"auto",label:"✨ パターンにおまかせ（標準）",f1:"",f2:""},
-  {id:"full_upper",label:"🪞 全身（鏡越し） ➔ 上半身",f1:"鏡越しの全身シルエット（頭上余白は狭く、165cmの脚長とコーデ全体が縦長に美しく収まる構図）",f2:"鏡に近づいた上半身バストアップ（頭上余白は狭く、表情とデコルテ・トップスの立体感が映える構図）"},
+  {id:"full_upper",label:"🪞 全身（鏡越し） ➔ 上半身",f1:"鏡越しの全身シルエット（頭上余白10%以下・7.5〜8頭身の脚長とコーデ全体が縦長に収まる構図）",f2:"鏡に近づいた上半身バストアップ（頭上余白狭め・表情とデコルテ・バストの立体感が映える構図）"},
   {id:"stand_sit",label:"🌙 立ち姿 ➔ 座り姿（夜の部屋）",f1:"リラックスした自然な立ち姿（全身〜膝上・頭上余白は狭く）",f2:"ソファやベッドに腰掛けた自然な座り姿"},
   {id:"skirt_foot",label:"👠 スカート・タイツ ➔ 足元（顔なし）",f1:"顔なし・ウエストから下のスカートとタイツのシルエット",f2:"顔なし・膝下から足元と靴の組み合わせフォーカス"},
   {id:"back_turn",label:"✨ 背面 ➔ 振り返り",f1:"服の背面シルエットと後ろ姿を見せるカット（頭上余白は狭く縦長バランス重視）",f2:"斜め後ろから肩越しにこちらへ振り返るカット"},
@@ -880,7 +884,6 @@ const PROPOSALS={
   ]
 };
 
-/* 髪型リスト（既存15種＋v3.16ヘアアクセサリー付き7種） */
 const HAIRS=[
   "添付画像①の髪型をそのまま維持",
   "ストレートセミロング（下ろし・自然な後れ毛）",
@@ -941,23 +944,10 @@ const facelessById=id=>FACELESS_FOCUS_LIST.find(f=>f.id===id)||FACELESS_FOCUS_LI
 const pairRoleById=id=>PAIR_ROLES.find(r=>r.id===id)||PAIR_ROLES[0];
 const isFacelessMode=()=>selectedSeqId==="ad_faceless"||selectedSeqId==="faceless_both";
 
-/* 自由入力場所の動的判定ヘルパー */
-function isPlaceMirror(p){
-  return p.isCustom ? !!document.getElementById("customPlaceMirror").checked : !!p.mirror;
-}
-function getPlaceShortName(p){
-  if(!p.isCustom)return p.short;
-  const v=document.getElementById("customPlaceInput").value.trim();
-  return v ? (v.length>14 ? v.slice(0,14)+"…" : v) : "自由指定の場所";
-}
-function clearCustomPlace(){
-  pushUndo();
-  document.getElementById("customPlaceInput").value="";
-  syncAll();
-  showToast("自由入力の場所をクリアしました");
-}
+function isPlaceMirror(p){return p.isCustom?!!document.getElementById("customPlaceMirror").checked:!!p.mirror;}
+function getPlaceShortName(p){if(!p.isCustom)return p.short;const v=document.getElementById("customPlaceInput").value.trim();return v?(v.length>14?v.slice(0,14)+"…":v):"自由指定の場所";}
+function clearCustomPlace(){pushUndo();document.getElementById("customPlaceInput").value="";syncAll();showToast("自由入力の場所をクリアしました");}
 
-/* ボディシルエット2パターン＆鏡越し2パターン切替 */
 function setBustStyle(st){
   if(st===bustStyle)return;
   pushUndo();bustStyle=st;updateBustStyleUI();syncAll();
@@ -991,21 +981,24 @@ function updateEcImgModeUI(){
   document.getElementById("ecOneBtn").classList.toggle("active",ecImgMode==="one");
   document.getElementById("ecTwoBtn").classList.toggle("active",ecImgMode==="two");
   document.getElementById("ecModeNote").textContent=ecImgMode==="two"
-    ?"② トップス画像 ➔ ③ ボトムス画像（背景写真は自動で④へ繰り下がり／両画像のモデル顔は完全無視）"
-    :(ecImgMode==="one"?"② 衣装写真（背景写真があれば③／元モデルの顔・髪・UI文字は完全無視し①の顔のみ再現）":"服装スクショなし（メモ・テキスト指定のみ／背景写真があれば②）");
+    ?"② トップス画像 ➔ ③ ボトムス画像（背景は④／元モデルの顔＆体型は完全無視し①の体型へリフィット）"
+    :(ecImgMode==="one"?"② 衣装写真（背景があれば③／元モデルの顔＆体型は完全無視し①の顔とEカップ体型へリフィット）":"服装スクショなし（メモ・テキスト指定のみ／背景があれば②）");
 }
 
 function getIdentityByMode(mode){
   if(mode==="other")return lsGet("reina_v311_other_identity",DEFAULT_OTHER_IDENTITY_PROMPT);
   const saved=lsGet("reina_v31_identity","");
   if(!saved)return DEFAULT_IDENTITY_PROMPT;
-  if(LEGACY_IDENTITY_PREFIXES.some(t=>saved.includes(t))&&!saved.includes("165cm")){lsSet("reina_v31_identity",DEFAULT_IDENTITY_PROMPT);return DEFAULT_IDENTITY_PROMPT;}
+  if(LEGACY_IDENTITY_PREFIXES.some(t=>saved.includes(t))&&!saved.includes("顔＋体型マスター")){
+    lsSet("reina_v31_identity",DEFAULT_IDENTITY_PROMPT);
+    return DEFAULT_IDENTITY_PROMPT;
+  }
   return saved;
 }
 function saveIdentity(){const v=document.getElementById("identityPrompt").value;if(subjectMode==="other")lsSet("reina_v311_other_identity",v);else lsSet("reina_v31_identity",v);}
 function resetIdentity(){
   document.getElementById("identityPrompt").value=subjectMode==="other"?DEFAULT_OTHER_IDENTITY_PROMPT:DEFAULT_IDENTITY_PROMPT;
-  saveIdentity();syncAll();showToast(subjectMode==="other"?"別人物ベースを初期値に戻しました":"麗奈ベース（165cm・Eカップ）に戻しました");
+  saveIdentity();syncAll();showToast(subjectMode==="other"?"別人物ベースを初期値に戻しました":"麗奈ベース（①＝顔＋体型マスター仕様）に戻しました");
 }
 function applySubjectUI(){
   const isOther=subjectMode==="other";
@@ -1014,9 +1007,9 @@ function applySubjectUI(){
   document.getElementById("subOtherBtn").classList.toggle("active",isOther);
   document.getElementById("outSubReinaBtn").classList.toggle("active",!isOther);
   document.getElementById("outSubOtherBtn").classList.toggle("active",isOther);
-  document.getElementById("subjectBarTitle").textContent=isOther?"🎭 人物ベース：別人物（汎用・画像①準拠）":"👤 人物ベース：麗奈（165cm・Eカップ）";
-  document.getElementById("subjectBarSub").textContent=isOther?"麗奈固有の顔・年齢・体型指定を自動解除して画像①を優先します":"スタイルの良さを活かす画角＆立ち姿で出力します";
-  document.getElementById("identityEditLabel").textContent=isOther?"編集中：🎭 別人物（汎用）ベース":"編集中：👤 麗奈ベース（165cm・Eカップ）";
+  document.getElementById("subjectBarTitle").textContent=isOther?"🎭 ①＝顔＋体型マスター：別人物（汎用）":"👤 ①＝顔＋体型マスター：麗奈（165cm・Eカップ）";
+  document.getElementById("subjectBarSub").textContent=isOther?"麗奈固有指定を外し、①の顔と体型を100%継承します":"①の顔とプロポーションを100%固定し服だけ着替え";
+  document.getElementById("identityEditLabel").textContent=isOther?"編集中：🎭 別人物（①＝顔＋体型マスター）":"編集中：👤 麗奈（①＝顔＋体型マスター）";
   document.getElementById("identityPrompt").value=getIdentityByMode(subjectMode);
   updateBustStyleUI();
 }
@@ -1026,7 +1019,7 @@ function setSubjectMode(mode){
   if(mode==="other"&&document.getElementById("hairSel").value===HAIRS[1])document.getElementById("hairSel").value=HAIRS[0];
   else if(mode==="reina"&&document.getElementById("hairSel").value===HAIRS[0])document.getElementById("hairSel").value=HAIRS[1];
   applySubjectUI();rollExpressionsForCurrentSeq();syncAll();
-  showToast(mode==="other"?"🎭 別人物（汎用）ベースへ切替":"👤 麗奈ベースへ戻しました");
+  showToast(mode==="other"?"🎭 別人物ベースへ切替":"👤 麗奈ベースへ戻しました");
 }
 
 /* バッグ・小物 */
@@ -1542,7 +1535,7 @@ function checkConsistency(p,refCount){
   if(w.length){el.style.display="block";el.textContent="💡 確認メモ："+w.join(" ／ ");}else el.style.display="none";
 }
 
-/* ================= 6ブロック構成プロンプト生成 ================= */
+/* ================= 6ブロック構成プロンプト生成（v3.17：①＝顔＋体型マスター＆リフィット強化） ================= */
 function buildPromptData(){
   const isOther=subjectMode==="other",subjectName=isOther?"添付画像①の人物":"麗奈（添付画像①）";
   const p=placeById(selectedPlaceId),mir=isPlaceMirror(p),placeShort=getPlaceShortName(p);
@@ -1555,29 +1548,29 @@ function buildPromptData(){
   const savedOuterItem=outerMode==="saved"?getSavedOuters().find(o=>o.id===document.getElementById("savedOuterSel").value):null;
   const useOuterImg=!clOuter&&((outerMode==="saved"&&!!savedOuterItem)||outerMode==="attach");
 
-  const nums=["①","②","③","④","⑤","⑥"],files=[{num:"①",label:isOther?"人物の顔（別人物）":"麗奈の顔"}];
+  const nums=["①","②","③","④","⑤","⑥"],files=[{num:"①",label:isOther?"人物(顔+体型マスター)":"麗奈(顔+体型マスター)"}];
   const roleLines=[isOther
-    ?"・添付画像①（絶対最優先・顔と人物の唯一の基準）：被写体の顔立ち・目鼻立ち・輪郭・年齢感・肌質・髪型・体格は必ず添付画像①のみから100%そっくりに再現する。添付画像①の服装やポーズは継承しない。"
-    :"・添付画像①（絶対最優先・顔と人物の唯一の基準）：麗奈の顔立ち・目鼻立ち・輪郭・肌質・年齢感・体型（165cm・Eカップの美スタイル）は必ず添付画像①のみから100%そっくりに再現する。添付画像①の服装やポーズは継承しない。"
+    ?"・添付画像①（絶対最優先・顔と体型の唯一のマスター基準）：被写体の顔立ち・目鼻立ち・輪郭・肌質・年齢感だけでなく、頭身・肩幅・バストのボリュームと位置・ウエストとの対比・脚の長さのプロポーションすべてを必ず添付画像①から100%忠実に継承する。添付画像①の服装・ポーズ・背景だけは継承せず、指定の衣装へ着替えさせる。"
+    :"・添付画像①（絶対最優先・顔と体型の唯一のマスター基準）：麗奈の顔立ち・目鼻立ち・輪郭・肌質・年齢感だけでなく、165cm・Eカップ・7.5〜8頭身・華奢な肩幅・バストのボリュームと位置・細ウエストとのメリハリ・脚の長さのプロポーションすべてを必ず添付画像①から100%忠実に継承する。添付画像①の服装・ポーズ・背景だけは継承せず、指定の衣装へ着替えさせる。"
   ];
-  let outfitNum=null,topsNum=null,bottomsNum=null;const faceIgnoreNums=[];
+  let outfitNum=null,topsNum=null,bottomsNum=null;const refIgnoreNums=[];
   if(hasCl){
-    outfitNum=nums[files.length];files.push({num:outfitNum,label:"クローゼット商品画像(任意)"});faceIgnoreNums.push(outfitNum);
-    roleLines.push(`・添付画像${outfitNum}（クローゼット衣装専用・顔参照禁止）：選択された所有アイテムの色・デザイン・丈・素材感のみを抽出し、別服へ変更しない。写っている別モデルの顔は完全無視し1%も混ぜない。`);
+    outfitNum=nums[files.length];files.push({num:outfitNum,label:"クローゼット商品画像(任意)"});refIgnoreNums.push(outfitNum);
+    roleLines.push(`・添付画像${outfitNum}（クローゼット衣装専用・顔＆体型コピー禁止）：所有アイテムの色・デザイン・丈・素材感のみを抽出し、添付画像①のプロポーションに合わせてリフィットして着せる。画像内の元モデルの顔や控えめな体型・胸の輪郭は完全無視し1%も混ぜない。`);
     if(clWear){const wn=nums[files.length];files.push({num:wn,label:"着用参考画像(シルエット)"});roleLines.push(`・添付画像${wn}（着用参考画像・商品画像と区別）：着用時の着丈・袖丈・シルエット・フィット感のみ参考にする。`);}
   }else if(useEc1){
-    outfitNum=nums[files.length];files.push({num:outfitNum,label:"ECベース衣装"});faceIgnoreNums.push(outfitNum);
-    roleLines.push(`・添付画像${outfitNum}（ベース衣装専用・顔コピー厳禁）：服のデザイン・色・素材・シルエット・丈のみ抽出。元モデルの顔・目鼻立ち・輪郭・髪型・表情・ポーズ・背景・ECのUI文字は存在しないもの（無人の服単体）として完全無視し顔特徴を1%も混ぜない。`);
+    outfitNum=nums[files.length];files.push({num:outfitNum,label:"ECベース衣装"});refIgnoreNums.push(outfitNum);
+    roleLines.push(`・添付画像${outfitNum}（ベース衣装専用・顔＆体型コピー厳禁）：この画像からは服のデザイン・色・素材・丈・ディテールのみを抽出する。元モデルの顔・髪型・ポーズ・背景・ECのUI文字だけでなく、元モデルの体型や控えめ・平坦な胸の輪郭も一切コピーしない。服だけを①の体型マスター（${isOther?"添付画像①のプロポーション":"165cm・Eカップ・細ウエスト"}）に合わせて立体的にリフィットして着用させる。`);
   }else if(useEc2){
-    topsNum=nums[files.length];files.push({num:topsNum,label:"トップス画像"});faceIgnoreNums.push(topsNum);
-    bottomsNum=nums[files.length];files.push({num:bottomsNum,label:"ボトムス画像"});faceIgnoreNums.push(bottomsNum);
-    roleLines.push(`・添付画像${topsNum}（上半身トップス専用・顔コピー厳禁）：上半身トップスのデザイン・色・素材・襟元・袖丈のみ抽出。元モデルの顔・髪型・ボトムス・背景・UI文字は完全無視。`);
-    roleLines.push(`・添付画像${bottomsNum}（下半身ボトムス専用・顔コピー厳禁）：下半身ボトムスのデザイン・色・素材・丈・シルエットのみ抽出。元モデルの顔・トップス・背景・UI文字は完全無視。`);
+    topsNum=nums[files.length];files.push({num:topsNum,label:"トップス画像"});refIgnoreNums.push(topsNum);
+    bottomsNum=nums[files.length];files.push({num:bottomsNum,label:"ボトムス画像"});refIgnoreNums.push(bottomsNum);
+    roleLines.push(`・添付画像${topsNum}（上半身トップス専用・顔＆体型コピー厳禁）：上半身トップスのデザイン・色・素材・襟元・袖丈のみ抽出。元モデルの顔・髪型・ボトムス・背景・UI文字、および元モデルの平坦な胸の輪郭は完全無視し、①の体型マスター（${isOther?"添付画像①の体格":"Eカップの立体バストと細ウエスト"}）へリフィットして着せる。`);
+    roleLines.push(`・添付画像${bottomsNum}（下半身ボトムス専用・顔＆体型コピー厳禁）：下半身ボトムスのデザイン・色・素材・丈・シルエットのみ抽出。元モデルの顔・トップス・体型・背景・UI文字は完全無視し、①の体型マスターの腰位置・脚の長さに合わせて着せる。`);
   }
   let outerNum=null;
   if(useOuterImg){
-    outerNum=nums[files.length];files.push({num:outerNum,label:outerMode==="saved"?`登録アウター(${savedOuterItem.name})`:"アウター画像(都度)"});faceIgnoreNums.push(outerNum);
-    roleLines.push(`・添付画像${outerNum}（アウター専用・顔コピー厳禁）：アウターのデザイン・色・素材・丈のみ抽出しベース衣装の上へ重ねる。元モデルの顔やインナーは完全無視しベース衣装を変えない。`);
+    outerNum=nums[files.length];files.push({num:outerNum,label:outerMode==="saved"?`登録アウター(${savedOuterItem.name})`:"アウター画像(都度)"});refIgnoreNums.push(outerNum);
+    roleLines.push(`・添付画像${outerNum}（アウター専用・顔＆体型コピー厳禁）：アウターのデザイン・色・素材・丈のみ抽出しベース衣装の上へ重ねる。元モデルの顔や体型・インナーは完全無視しベース衣装を変えない。`);
   }
   let bgRefNum=null;
   if(useGymRef){
@@ -1589,30 +1582,32 @@ function buildPromptData(){
   }
 
   const outfitPri=hasCl?"クローゼット選択コーデ維持":(useEc2?`トップス(${topsNum})＋ボトムス(${bottomsNum})の組み合わせ`:`ベース衣装再現(${outfitNum||"衣装指定"})`);
-  const faceGuard=faceIgnoreNums.length?`【顔ズレ防止の絶対ルール】生成する人物の顔は100%添付画像①と同一人物にすること。${faceIgnoreNums.join("・")}に人の顔が写っていても絶対に参照・ブレンドしない（服だけをマネキンから剥ぎ取って①に着せるイメージ）。`:"";
-  const blockB=["【参照画像の役割と優先順位】",...roleLines,...(faceGuard?[faceGuard]:[]),`優先順位：1.顔・人物の完全一致（①のみ） ➔ 2.${outfitPri} ➔ 3.アウター（${clOuter?"クローゼットアウター":(outerNum||(outerMode==="text"?"テキスト指定":"なし"))}） ➔ 4.空間背景（${bgRefNum||"場所指定"}）。`].join("\n");
+  const identityGuard=refIgnoreNums.length
+    ? `【顔ズレ＆体型ズレ・バスト縮小防止の絶対ルール】生成する人物の「顔」と「プロポーション（${isOther?"添付画像①の体格・バスト・頭身":"165cm・Eカップのバストボリューム・7.5〜8頭身・細ウエスト"}）」は100%添付画像①と同一にすること。${refIgnoreNums.join("・")}に元モデルが写っていても顔や細すぎる・平坦な体型を絶対にコピー・ブレンドしない（服の生地とデザインだけを抜き出し、①の体にリフィットして着せる。服の上から胸が小さく潰れないよう立体的な生地の張りと陰影を保つこと）。`
+    : "";
+  const blockB=["【参照画像の役割と優先順位】",...roleLines,...(identityGuard?[identityGuard]:[]),`優先順位：1.顔・体型プロポーションの完全一致（①マスターのみ） ➔ 2.${outfitPri}（①の体型へリフィット） ➔ 3.アウター（${clOuter?"クローゼットアウター":(outerNum||(outerMode==="text"?"テキスト指定":"なし"))}） ➔ 4.空間背景（${bgRefNum||"場所指定"}）。`].join("\n");
 
   const blockC=[
     "【9:8 横並び2枚撮影の整合性ロック】",
     "1枚の横長画像（9:8）の中に、同じ大きさの縦長写真（9:16）を左右2枚ぴったり並べて出力する（枠線・余白・文字・透かしなし）。",
-    `・左側（1枚目・メイン写真）：基準となる写真。${isOther?"添付画像①の":"麗奈（添付画像①・165cm・Eカップ）の"}顔・人物設定・ボディシルエット・髪型（ヘアアクセ含む）・メイク・衣装・アウター・バッグ・小物・タイツ・${maskOn?"マスク・":""}場所・時間帯・照明・スマホ写真の質感を確定する。`,
+    `・左側（1枚目・メイン写真）：基準となる写真。${isOther?"添付画像①の":"麗奈（添付画像①・165cm・Eカップ・7.5〜8頭身）の"}顔・プロポーション・ボディシルエット・髪型（ヘアアクセ含む）・メイク・衣装・アウター・バッグ・小物・タイツ・${maskOn?"マスク・":""}場所・時間帯・照明・スマホ写真の質感を確定する。`,
     isParts2?"・右側（2枚目・顔なしパーツ専用ルール）：1枚目と同じ場所・同じ衣装・同じ照明を完全継承したまま、画角だけを手元・鎖骨・シルエット等の近距離パーツへ変更する。画角外の顔や新しい小物は描き足さない。"
-      :(facelessAll?"・右側（2枚目・顔なし別アングル）：1枚目と同じ人物・同じ衣装・同じタイツ・同じ場所・照明を完全統一したまま、画角やポーズだけを変えた顔なしファッション写真にする。2枚とも顔は映さない。"
-        :`・右側（2枚目・別ポーズ／別アングル）：1枚目と同じ日の撮影バリエーション。同一人物（添付画像①）・同一ボディシルエット・同一コーデ・同一バッグ・同一小物・${maskOn?"同一マスク・":""}同一髪型（ヘアアクセ含む）・同一メイク・同一場所・同一照明を維持し（上着を脱ぐ等の自然な変化のみ許容）、勝手に別の服へ変更しない。2人目の人物は絶対に出さない。`)
+      :(facelessAll?"・右側（2枚目・顔なし別アングル）：1枚目と同じ人物・同じ体型・同じ衣装・同じタイツ・同じ場所・照明を完全統一したまま、画角やポーズだけを変えた顔なしファッション写真にする。2枚とも顔は映さない。"
+        :`・右側（2枚目・別ポーズ／別アングル）：1枚目と同じ日の撮影バリエーション。同一人物（添付画像①の顔＆体型）・同一ボディシルエット・同一コーデ・同一バッグ・同一小物・${maskOn?"同一マスク・":""}同一髪型（ヘアアクセ含む）・同一メイク・同一場所・同一照明を維持し（上着を脱ぐ等の自然な変化のみ許容）、勝手に別の服へ変更しない。2人目の人物は絶対に出さない。`)
   ].join("\n");
 
   const chipTexts=OUTFIT_CHIPS.filter(c=>activeChips.has(c.id)).map(c=>c.text),texTexts=TEXTURE_CHIPS.filter(c=>activeTextures.has(c.id)).map(c=>c.text),clothParts=[];
   if(hasCl){
-    clothParts.push(`【クローゼット着回しコーデ最優先】以下の所有アイテムを忠実に組み合わせ別服へ改変しないこと：${clItems.map(it=>`${it.category}：${it.color}の「${it.name}${it.brand?"/"+it.brand:""}」${it.memo?"("+it.memo+")":""}${getCachedImg(it.wearImgKey)?"【着用参考シルエット準拠】":""}`).join("、")}`);
+    clothParts.push(`【クローゼット着回しコーデ最優先】以下の所有アイテムを忠実に組み合わせ、①の体型マスターへリフィットして着用させる（別服への改変・バスト縮小禁止）：${clItems.map(it=>`${it.category}：${it.color}の「${it.name}${it.brand?"/"+it.brand:""}」${it.memo?"("+it.memo+")":""}${getCachedImg(it.wearImgKey)?"【着用参考シルエット準拠】":""}`).join("、")}`);
   }else if(useEc2){
-    clothParts.push(`上半身は添付画像${topsNum}のトップス、下半身は添付画像${bottomsNum}のボトムスを${subjectName}に自然に組み合わせて着用させる（ウエストの繋ぎ目を自然にし、両画像の元モデルの顔は一切使わない）`);
+    clothParts.push(`上半身は添付画像${topsNum}のトップス、下半身は添付画像${bottomsNum}のボトムスを${subjectName}の体型マスターへ立体的にリフィットして自然に組み合わせる（ウエストの繋ぎ目を自然にし、両画像の元モデルの顔や平坦な体型は一切使わない）`);
   }else if(useEc1){
-    clothParts.push(`添付画像${outfitNum}のベース衣装のみを${subjectName}に忠実に着用させる（添付画像${outfitNum}の元モデルの顔は絶対コピーしない）`);
+    clothParts.push(`添付画像${outfitNum}のベース衣装のデザインのみを抽出し、${subjectName}の体型マスター（${isOther?"添付画像①の体格":"165cm・Eカップ・細ウエスト"}）へ立体的にリフィットして着用させる（元モデルの顔と体型は絶対コピーしない）`);
   }else if(!outfitMemo){
     clothParts.push(p.isGym?"フィットネス・ピラティス用の動きやすいウェア":(p.home?"リラックス感のある上品な部屋着":(isOther?"季節と場所に合った添付画像①の人物に似合う私服":"季節と場所に合った26歳の上品な私服")));
   }
   if(outfitMemo)clothParts.push(outfitMemo);
-  const fDesc=outerFront==="open"?"前は開けて羽織り、中のベース衣装（インナー・ボトムス）の色や形が綺麗に見えるようにする":"前は自然に閉じてすっきり着こなす（襟元や裾からベース衣装を整合よく見せる）";
+  const fDesc=outerFront==="open"?"前は開けて羽織り、中のベース衣装の色・形とバスト〜ウエストの立体感が綺麗に見えるようにする":"前は自然に閉じてすっきり着こなす（襟元や裾からベース衣装を整合よく見せる）";
   if(!clOuter){
     if(outerNum)clothParts.push(`アウター重ね着：添付画像${outerNum}のアウターをベース衣装の上に自然に重ねる。${fDesc}。ベース衣装を別デザインへ変えない`);
     else if(outerMode==="text")clothParts.push(`アウター重ね着：${outerById(document.getElementById("outerSel").value).prompt}をベース衣装の上に自然に重ねる。${fDesc}`);
@@ -1665,7 +1660,8 @@ function buildPromptData(){
     `時間帯・季節：${t}（${currentSeason==="aw"?"秋冬":"春夏"}）`,
     `場所：${placeShort}（${bgDesc}）`,
     ...(microVar?[`今回の自然な微変化（固定バレ防止）：${microVar}`]:[]),
-    `背景量：${document.getElementById("bgAmount").value}`
+    `背景量：${document.getElementById("bgAmount").value}`,
+    "レンズ・プロポーション固定：35〜50mm相当の標準画角（広角レンズによる頭大・短足歪みなし）。みぞおち〜腰の高さから水平に撮影し、添付画像①の7.5〜8頭身プロポーションと脚長バランスを忠実に維持する。"
   ];
   if(p.isGymRef)envRules.push(bgRefNum?`ジム固定背景維持：添付画像${bgRefNum}のジム姿見空間・照明・壁の広告やポスター・壁掛けハンガーなどの要素をそのまま活かす（他客・個人名なし）。`:`ジム空間ルール：壁の広告やポスター・壁掛けハンガーなどの要素はそのまま維持する（他客・個人名なし）。`);
   else if(p.hasRef)envRules.push(bgRefNum?`自宅背景固定：添付画像${bgRefNum}（${p.refLabel}）の左右配置を維持（${HOME_ANCHORS[p.id]}）`:`自宅空間アンカー：${HOME_ANCHORS[p.id]}`);
@@ -1707,7 +1703,7 @@ function buildPromptData(){
   const sfx2=(maskOn&&!facelessAll&&!isParts2)?"（同じマスク着用のまま目元の表情で変化を出す）":(hideMouth&&!facelessAll&&!isParts2?"（スマホで口元を隠したまま目元や角度で変化を出す）":"");
   const blockF=["【左側（1枚目 9:16・メイン）】",`画角：${f1}`,`${facelessAll?"描写":"表情・ポーズ"}：${expr1}${sfx1}`,"",`【右側（2枚目 9:16・${isParts2||facelessAll?"顔なしフォーカス":"バリエーション"}）】`,`画角：${f2}`,`${isParts2||facelessAll?"描写":"表情・ポーズ"}：${expr2}${sfx2}`].join("\n");
 
-  const blockAHeader=isOther?"【人物固定・写真表現（別人物・添付画像①準拠）】":"【麗奈の人物固定・写真表現】";
+  const blockAHeader=isOther?"【人物固定・写真表現（別人物・①＝顔＋体型マスター）】":"【麗奈の人物固定・写真表現（①＝顔＋体型マスター）】";
   const bustBlock=!isOther?`\n\n${BUST_STYLES[bustStyle].prompt}`:"";
   const blockA=`${blockAHeader}\n${document.getElementById("identityPrompt").value.trim()}${bustBlock}`;
   const fullPrompt=[blockA,blockB,blockC,blockD,blockE,blockF].join("\n\n");
