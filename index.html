@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>麗奈 Studio v3.22</title>
+<title>麗奈 Studio v3.23</title>
 <style>
   :root {
     --bg:#f6f4f1; --card:#fff; --surface:#faf8f6; --text:#2a2826; --sub:#7a746e;
@@ -168,7 +168,7 @@
   .btn-copy { background:var(--accent-btn); color:#fff; }
   .toast { position:fixed; top:68px; left:50%; transform:translateX(-50%); background:rgba(28,24,30,.96); color:#fff; padding:8px 18px; border-radius:99px; font-size:.77rem; opacity:0; pointer-events:none; transition:opacity .2s; z-index:150; max-width:92vw; text-align:center; border:1px solid rgba(244,182,206,.35); }
   .toast.show { opacity:1; }
-/* v3.22 | 小さな画面ではグリッドの最小幅をゼロにして操作部を折り返す */
+  /* v3.22 | 小さな画面ではグリッドの最小幅をゼロにして操作部を折り返す */
   body {--bar-height:88px; padding-bottom:calc(var(--bar-height) + 18px); line-height:1.45;}
   :root {--accent:#96543f;--accent-btn:#a25c49;--sub:#69635f;}
   .container {max-width:640px;}
@@ -234,13 +234,37 @@
     .tab-btn {font-size:.75rem;}
   }
   @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
+  /* v3.23 */
+  .scene-picks {margin:2px 0 12px;}
+  .scene-head {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.73rem;color:var(--sub);margin:0 2px 6px;gap:4px;}
+  .scene-head b {color:var(--text);font-size:.85rem;}
+  .scene-pick {position:relative;overflow:hidden;isolation:isolate;cursor:pointer;text-align:left;padding:15px 10px;border-radius:13px;border:1px solid #e2cbb7;background:linear-gradient(115deg,#fff8ed 45%,#f5ddc0);color:#663f2c;}
+  .scene-pick.night {color:#fff6eb;border-color:#534554;background:radial-gradient(circle at 84% 56%,#885d51,transparent 38%),linear-gradient(120deg,#30293d,#4c4055);}
+  .scene-pick:active {transform:translateY(1px);}
+  .scene-pick svg {position:absolute;width:29%;height:80%;right:3%;top:10%;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;z-index:-1;opacity:.76;}
+  .scene-pick.night svg {color:#ffdda6;}
+  .scene-pick b {font-size:.94rem;letter-spacing:.03em;}
+  .scene-pick small {display:block;font-size:.73rem;margin-top:4px;}
+  @media(max-width:358px){.scene-pick svg {height:46%;right:2%;top:7%} .scene-pick {padding:12px 7px;}}
+  .shot-controls {margin:10px 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;display:grid;}
+  .shot-controls[hidden],.shot-controls [hidden]{display:none;}
+  .shot-controls .field {margin:0;}
+  .shot-controls .field:has(+ [hidden]) {grid-column:1/-1;}
+  .shot-controls select {padding-inline:5px;}
+  #shotNote {margin:5px 0 9px;color:var(--sub);font-size:.76rem;line-height:1.6;}
+  .preview-box {line-height:1.65;overflow-wrap:anywhere;white-space:pre-line;}
+  .preview-box b {margin-bottom:4px;}
+  .preview-box+.preview-box {border-color:var(--ok);}
+  .preview-box+.preview-box b {color:var(--ok);}
+  #shotCard {scroll-margin-top:calc(118px + env(safe-area-inset-top,0px));}
+  @media(max-width:364px){.shot-controls {grid-template-columns:minmax(0,1fr);} #shotCard {scroll-margin-top:calc(150px + env(safe-area-inset-top,0px));}}
 </style>
 </head>
 <body>
 
 <div class="top-bar">
   <div class="header-row">
-    <div class="brand">🎀 麗奈 Studio <small>v3.22</small></div>
+    <div class="brand">🎀 麗奈 Studio <small>v3.23</small></div>
     <div class="header-controls">
       <div class="seg">
         <button type="button" id="modeNormalBtn" class="active" onclick="setAppMode('normal')">通常</button>
@@ -267,6 +291,19 @@
 
   <!-- ================= タブ1：作成 ================= -->
   <div id="view-create" class="panel active">
+    <section class="scene-picks" aria-label="定番の撮影セット">
+      <div class="scene-head"><b>定番の2枚</b><span>今のコーデで撮影設定を反映</span></div>
+      <div class="btn-grid">
+        <button id="mirrorPreset" type="button" class="scene-pick" onclick="applyScenePreset('mirror_home')">
+          <svg viewBox="0 0 54 68" aria-hidden="true"><path d="M11 59V21a13 13 0 0 1 26 0v38zM14 59l-2 5m22-5 2 5M6 64h38M18 33l11-11m-9 17 6-6"/><path d="M41 10q0 8 7 8-7 0-7 8 0-8-7-8 7 0 7-8Z" fill="currentColor" /></svg>
+          <b>昼の姿見</b><small>全身 → 裾を整える</small>
+        </button>
+        <button id="bedPreset" type="button" class="scene-pick night" onclick="applyScenePreset('home_bed')">
+          <svg viewBox="0 0 54 68" aria-hidden="true"><path d="M34 4a11 11 0 1 0 14 14A13 13 0 0 1 34 4Z" fill="currentColor"/><path d="M16 29h19l6 17H10zM25 46v14m-8 0h16M35 46v7M6 64h39M17 12v8m-4-4h8"/></svg>
+          <b>夜の寝室</b><small>腰上 → 髪をかける</small>
+        </button>
+      </div>
+    </section>
     <div class="subject-bar" id="subjectBar">
       <div class="subject-bar-label">
         <span id="subjectBarTitle">👤 ①＝顔＋体型マスター：麗奈（165cm・Eカップ）</span>
@@ -495,7 +532,7 @@
     <!-- STEP 2 -->
     <div class="card">
       <div class="card-title"><span>② どこで撮る？（毎回さりげない微変化を自動付与）</span><span class="tag-pill" id="phoneRuleBadge">📱 鏡越し・顔出し</span></div>
-      <div class="cat-label">🪞 鏡越し・姿見（頭上余白カット＆標準画角＆顔出し／口元隠し）</div>
+      <div class="cat-label">🪞 鏡越し・姿見（標準画角・顔出し／口元隠し）</div>
       <div class="btn-grid" id="gridMirror"></div>
       <div class="cat-label">🏠 自宅の固定部屋（背景最小限・間取り固定）</div>
       <div class="btn-grid" id="gridHome"></div>
@@ -510,7 +547,7 @@
           </div>
           <label class="check-row" style="margin-bottom:0;">
             <input type="checkbox" id="customPlaceMirror" onchange="changeCamera()">
-            <span>🪞 この場所は鏡越しで撮る（スマホあり・美スタイル画角適用）</span>
+            <span>🪞 この場所は鏡越しで撮る（右手にスマホ・自然な目線）</span>
           </label>
         </div>
 
@@ -519,7 +556,7 @@
             <span class="outer-label">🪞 鏡越しの写り方</span>
             <div class="seg-wide">
               <button type="button" id="mFaceShowBtn" class="active" onclick="setMirrorFaceMode('show')">😊 顔出し</button>
-              <button type="button" id="mFaceHideBtn" onclick="setMirrorFaceMode('hide_mouth')">📱 口元隠し(身バレ防止)</button>
+              <button type="button" id="mFaceHideBtn" onclick="setMirrorFaceMode('hide_mouth')">📱 口元隠し(目元を残す)</button>
             </div>
           </div>
           <div class="ec-mode-note" id="mirrorFaceNote">スマホを胸元〜みぞおち付近で構え、顔とスタイルをしっかり映します。</div>
@@ -533,6 +570,7 @@
           </div>
         </div>
 
+        <label class="check-row" id="mirrorRoomWrap" style="display:none;margin-bottom:6px;color:var(--ok);"><input type="checkbox" id="useMirrorRoom" onchange="syncAll()"><span>自宅の姿見の背景写真も添付する</span></label>
         <label class="check-row" id="gymRefWrap" style="display:none;margin-bottom:6px;color:var(--ok);"><input type="checkbox" id="useGymRef" checked onchange="syncAll()"><span>🏋️‍♀️ ジム姿見の固定写真を添付して空間・ポスター・ハンガーを維持</span></label>
         <label class="check-row" id="roomRefWrap" style="display:none;margin-bottom:6px;color:var(--ok);"><input type="checkbox" id="useRoomRef" checked onchange="syncAll()"><span>🏠 自宅の単体背景画像も添付して間取りを固定する</span></label>
         <label class="check-row" id="povWrap" style="display:none;margin-bottom:6px;"><input type="checkbox" id="usePovCheck" onchange="changeCamera()"><span>👀 他撮り・あなた目線（POV／撮影者は画角外）</span></label>
@@ -551,7 +589,7 @@
       <div id="facelessSubWrap" class="sub-opt-box" style="display:none;"><div class="field" style="margin-bottom:0;"><label><span>👠 顔なしフォーカスの主役パーツ</span><button type="button" class="mini-btn" onclick="rollFacelessOnly()">🎲 変更</button></label><select id="facelessSel" onchange="rollExpressionsForCurrentSeq();syncAll();"></select></div></div>
       <div class="sub-opt-box">
         <div class="field" style="margin-bottom:0;">
-          <label><span>📱 左 ➔ 右の2枚構成（表情・ポーズ連動）</span></label>
+          <label><span>📱 左 ➔ 右の2枚構成（視線・しぐさ連動）</span></label>
           <select id="pairRoleSel" onchange="onPairRoleChange();"></select>
           <div class="ec-mode-note" id="pairNote"></div>
         </div>
@@ -559,21 +597,27 @@
     </div>
 
     <!-- プレビュー -->
-    <div class="card">
+    <div class="card" id="shotCard" tabindex="-1">
       <div class="card-title"><span>✨ 2枚のプレビュー（左：メイン ／ 右：変化）</span><button class="mini-btn" onclick="saveFavorite()">★ お気に入り保存</button></div>
       <div id="previewContext"></div>
+      <div class="ref-note" id="shotRefs"></div>
+      <div class="shot-controls" id="shotControls">
+        <div class="field"><label for="gazeSel" id="gazeTitle">視線の流れ</label><select id="gazeSel" onchange="changeDirection()"></select></div>
+        <div class="field" id="actionWrap"><label for="actionSel">右のしぐさ</label><select id="actionSel" onchange="changeDirection()"></select></div>
+      </div>
+      <div id="shotNote"></div>
       <div class="preview-pair"><div class="preview-box" id="prev1"></div><div class="preview-box" id="prev2"></div></div>
       <div class="micro-bar"><span id="microPreview"></span><button type="button" class="mini-btn" style="flex-shrink:0;" onclick="rollMicroOnly()">🎲 微変化</button></div>
       <details style="margin-top:10px;">
-        <summary style="font-size:.76rem;font-weight:700;color:var(--sub);cursor:pointer;">💄 髪型（ヘアアクセ付きあり）・メイク・表情・微変化を調整</summary>
+        <summary style="font-size:.76rem;font-weight:700;color:var(--sub);cursor:pointer;">💄 髪型・メイク・微変化と左右の文章を編集</summary>
         <div style="margin-top:9px;">
           <div class="row-2">
             <div class="field"><label><span>髪型（共通）</span><button type="button" class="mini-btn" style="padding:2px 6px;" onclick="rollHairOnly()">🎲</button></label><select id="hairSel" onchange="syncAll()"></select></div>
             <div class="field"><label>メイク（共通）</label><select id="makeupSel" onchange="syncAll()"></select></div>
           </div>
           <div class="field"><label>今回の微変化（立ち位置・光・角度・小物の揺らぎ）</label><textarea rows="2" id="microVarInput"></textarea></div>
-          <div class="field"><label>1枚目（左）の表情・ポーズ</label><textarea rows="2" id="expr1"></textarea></div>
-          <div class="field"><label>2枚目（右）の表情・ポーズ（パーツ時は描写文）</label><input type="text" id="expr2"></div>
+          <div class="field"><label>1枚目（左）の視線・表情・動作</label><textarea rows="4" id="expr1"></textarea></div>
+          <div class="field"><label>2枚目（右）の視線・表情・動作（パーツ時は描写文）</label><textarea rows="4" id="expr2"></textarea></div>
         </div>
       </details>
     </div>
@@ -628,7 +672,7 @@
     <div class="mode-bar-out" id="modeBarOut"></div>
     <div class="warn-note" role="status" id="warnOut"></div>
     <div class="card">
-      <div class="card-title"><span>📋 Gemini用プロンプト　<small id="charCount"></small></span><button class="mini-btn" onclick="saveFavorite()">★ 保存</button></div>
+      <div class="card-title"><span>📋 Gemini用プロンプト <small id="charCount"></small></span><button class="mini-btn" onclick="saveFavorite()">★ 保存</button></div>
       <div class="attach-guide" id="attachGuideOut" style="margin-bottom:9px;"></div>
       <div class="output-pre" id="promptOutput" tabindex="0" aria-label="プロンプト全文"></div>
     </div>
@@ -692,7 +736,7 @@
 <!-- 下部固定バー -->
 <div class="bottom-bar">
   <button class="action-btn btn-undo" id="btnUndo" onclick="undoState()" disabled>↩️ 戻す</button>
-  <button class="action-btn btn-roll" onclick="rerollExpressionOnly()">🎲 表情・微変化</button>
+  <button class="action-btn btn-roll" onclick="rerollExpressionOnly()">🎲 2枚を再抽選</button>
   <button class="action-btn btn-copy" onclick="copyAllPrompt()"><span id="copyFlag" hidden>⚠ </span>全文コピー</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite">コピーしました！</div>
@@ -974,9 +1018,9 @@ const LUCKY_CHIPS=[
 ];
 
 const BUST_STYLES={
-  korean:{short:"🇰🇷韓国ブラ",sub:"🇰🇷 韓国ブラ　丸みと自然なサイドの立体感",
+  korean:{short:"🇰🇷韓国ブラ",sub:"🇰🇷 韓国ブラ 丸みと自然なサイドの立体感",
     prompt:"丸みのあるカップとサイドにも自然なボリュームを持たせたシルエット。脇にかけて滑らかな曲線が続き、服越しにもウエストとの美しいメリハリが伝わる。",soft:"内側は丸みと自然なサイドの立体感"},
-  japanese:{short:"🇯🇵日本ブラ",sub:"🇯🇵 日本ブラ　脇をすっきり整えた中央寄りの丸み",
+  japanese:{short:"🇯🇵日本ブラ",sub:"🇯🇵 日本ブラ 脇をすっきり整えた中央寄りの丸み",
     prompt:"脇周りをすっきり整え、中央寄りに自然な丸みと高さのあるシルエット。服越しにも上品な柔らかい曲線が伝わる。",soft:"内側は脇をすっきり整え、中央に柔らかな丸み"}
 };
 
@@ -1110,11 +1154,11 @@ const FITTING_ROOMS=[
 
 
 const PLACES=[
-  {id:"mirror_home",cat:"mirror",icon:"🪞",name:"自宅の姿見",sub:"白フレーム全身鏡・美スタイル画角",short:"自宅姿見",mirror:true,home:true,hasRef:false,isGymRef:false,isOuting:false,isWalking:false,indoor:true,allowOuter:true,allowMask:true,defTime:"朝"},
-  {id:"mirror_gym_locker",cat:"mirror",icon:"🏋️‍♀️",name:"ジム姿見（固定背景）",sub:"ポスター・ハンガー維持・美スタイル",short:"ジム姿見",mirror:true,home:false,hasRef:false,isGymRef:true,isOuting:true,isWalking:false,indoor:true,isGym:true,allowOuter:true,allowMask:true,defTime:"夜"},
-  {id:"mirror_ev",cat:"mirror",icon:"🛗",name:"自宅エレベーター鏡",sub:"いつものマンション・美スタイル",short:"自宅エレベーター",mirror:true,home:false,hasRef:false,isGymRef:false,isOuting:false,isWalking:false,indoor:true,allowOuter:true,allowMask:true,defTime:"朝"},
+  {id:"mirror_home",cat:"mirror",icon:"🪞",name:"自宅の姿見",sub:"白い全身鏡・自然な立ち姿",short:"自宅姿見",mirror:true,home:true,hasRef:false,isGymRef:false,isOuting:false,isWalking:false,indoor:true,allowOuter:true,allowMask:true,defTime:"朝"},
+  {id:"mirror_gym_locker",cat:"mirror",icon:"🏋️‍♀️",name:"ジム姿見（固定背景）",sub:"ポスター・ハンガー固定",short:"ジム姿見",mirror:true,home:false,hasRef:false,isGymRef:true,isOuting:true,isWalking:false,indoor:true,isGym:true,allowOuter:true,allowMask:true,defTime:"夜"},
+  {id:"mirror_ev",cat:"mirror",icon:"🛗",name:"自宅エレベーター鏡",sub:"いつものマンション",short:"自宅エレベーター",mirror:true,home:false,hasRef:false,isGymRef:false,isOuting:false,isWalking:false,indoor:true,allowOuter:true,allowMask:true,defTime:"朝"},
   {id:"mirror_fitting",cat:"mirror",icon:"🛍️",name:"お店の試着室",sub:"バッグ＆着ていた服の置き場指定",short:"試着室",mirror:true,home:false,hasRef:false,isGymRef:false,isOuting:true,isWalking:false,indoor:true,isFitting:true,allowOuter:true,allowMask:true,defTime:"昼"},
-  {id:"mirror_pilates",cat:"mirror",icon:"🧘‍♀️",name:"ピラティス大鏡",sub:"白壁・自然光・美スタイル画角",short:"ピラティス",mirror:true,home:false,hasRef:false,isGymRef:false,isOuting:true,isWalking:false,indoor:true,isGym:true,allowOuter:false,allowMask:true,defTime:"昼"},
+  {id:"mirror_pilates",cat:"mirror",icon:"🧘‍♀️",name:"ピラティス大鏡",sub:"白壁・自然光",short:"ピラティス",mirror:true,home:false,hasRef:false,isGymRef:false,isOuting:true,isWalking:false,indoor:true,isGym:true,allowOuter:false,allowMask:true,defTime:"昼"},
   {id:"home_bath",cat:"mirror",icon:"🫧",name:"自宅・脱衣所",sub:"固定部屋・鏡越し",short:"脱衣所",mirror:true,home:true,hasRef:true,isGymRef:false,isOuting:false,isWalking:false,refLabel:"脱衣所",indoor:true,allowOuter:false,allowMask:false,defTime:"夜"},
   {id:"home_living",cat:"home",icon:"🛋️",name:"自宅・リビング",sub:"固定・バッグ不要",short:"リビング",mirror:false,home:true,hasRef:true,isGymRef:false,isOuting:false,isWalking:false,refLabel:"リビング",indoor:true,allowOuter:false,allowMask:false,defTime:"夜"},
   {id:"home_bed",cat:"home",icon:"🛏️",name:"自宅・寝室",sub:"固定・バッグ不要",short:"寝室",mirror:false,home:true,hasRef:true,isGymRef:false,isOuting:false,isWalking:false,refLabel:"寝室",indoor:true,allowOuter:false,allowMask:false,defTime:"夜"},
@@ -1130,20 +1174,23 @@ const PLACES=[
 ];
 
 const BG_AMOUNTS=["背景は極力映さない（寄り）","背景は最小限（場所の雰囲気を残す）"];
+const DAILY_SEQ={id:"daily",name:"日常の2枚",sub:"引き → 少し寄って、しぐさを変える"};
 const NORMAL_SEQS=[
-  {id:"front_back",name:"🪞 前 ➔ 後ろ・横",sub:"正面 ➔ 斜め振り返り(破綻防止)"},
+  DAILY_SEQ,
+  {id:"front_back",name:"🪞 正面 ➔ 斜め",sub:"服の横のラインを確認"},
   {id:"pull_zoom",name:"🔍 引き ➔ 寄り",sub:"全身/胸上 ➔ 顔・デコルテ寄り"},
   {id:"expr_diff",name:"😊 表情ちがい",sub:"すまし微笑み ➔ 照れ笑い"},
-  {id:"gaze_diff",name:"👀 目線ちがい",sub:"カメラ目線 ➔ 視線外し"},
+  {id:"gaze_diff",name:"👀 目線ちがい",sub:"画面・鏡・レンズなど"},
   {id:"gesture",name:"✨ 一連のしぐさ",sub:"通常 ➔ 髪かけ・羽織り直し等"},
   {id:"face_parts",name:"💅 顔あり ➔ パーツ",sub:"2枚目は顔なし手元・鎖骨カット"},
   {id:"faceless_both",name:"👠 顔なしフォーカス",sub:"2枚とも顔なし・コーデ＆脚元主役"}
 ];
 const DARK_SEQS=[
-  {id:"ad_mirror",name:"🪞 鏡越し自撮り",sub:"全身・上半身・横向き・口元隠し"},
+  DAILY_SEQ,
+  {id:"ad_mirror",name:"🪞 鏡越し自撮り",sub:"全身 → 上半身"},
   {id:"ad_faceless",name:"👠 顔なしフォーカス",sub:"スカート＆タイツ・膝下足元・後ろ姿"},
   {id:"ad_sit",name:"🛋️ 座りポーズ",sub:"ソファ・ベッド・椅子・床で自然な姿勢"},
-  {id:"ad_back",name:"✨ 振り返り・後ろ姿",sub:"背面シルエット・横向き・振り返り"},
+  {id:"ad_back",name:"✨ 振り返り・後ろ姿",sub:"斜め後ろから自然に振り向く"},
   {id:"ad_between",name:"💄 撮影の合間",sub:"髪を整える・服を整える・鏡確認"},
   {id:"ad_night",name:"🌙 夜の自撮り",sub:"暖色間接照明・暗めの部屋・ルームウェア"}
 ];
@@ -1157,9 +1204,9 @@ const FACELESS_FOCUS_LIST=[
 const PAIR_ROLES=[
   {id:"auto",label:"✨ おまかせ（上のパターンに連動）"},
   {id:"selfie_expr",label:"📱 自撮り連写：すまし ➔ 照れ笑い・微笑み"},
-  {id:"selfie_gaze",label:"👀 自撮り連写：カメラ目線 ➔ 視線外し・画面見"},
-  {id:"selfie_dist",label:"🔍 自撮り距離変化：引き ➔ 半歩寄り（アップ）"},
-  {id:"selfie_angle",label:"🪞 自撮り角度変化：正面 ➔ 斜め・くびれ見せ"},
+  {id:"selfie_gaze",label:"👀 自撮り連写：撮り方に合わせて目線を移す"},
+  {id:"selfie_dist",label:"🔍 自撮り距離変化：引き ➔ アップ"},
+  {id:"selfie_angle",label:"🪞 自撮り角度変化：正面 ➔ 浅い斜め向き"},
   {id:"selfie_hand",label:"💄 自撮りしぐさ：通常 ➔ 髪・襟元を整える"},
   {id:"selfie_mouth_switch",label:"🫣 鏡越し変化：顔出し ➔ スマホで口元隠し"},
   {id:"selfie_parts",label:"💅 自撮り2枚組：顔あり自撮り ➔ 手元・鎖骨パーツ"},
@@ -1212,7 +1259,7 @@ let activeLuckyChips=new Set();
 let currentSeason="aw";
 let ecImgMode="one";
 let selectedPlaceId="mirror_home";
-let selectedSeqId="front_back";
+let selectedSeqId="daily";
 let outerMode="off";
 let outerFront="open";
 let maskOn=false;
@@ -1259,7 +1306,7 @@ function resolveScene(){
   const lowerOnly=faceMode&&["skirt_tights","shoes_tights","sit_legs"].includes(partId);
   const mask=maskOn&&!faceMode;
   const hideMouth=mir&&!faceMode&&seq!=="mouth"&&mirrorFaceMode==="hide_mouth";
-  const seated=seq==="ad_sit"||p.isCar||p.isShop||(appMode==="dark"&&selectedSeqId==="ad_sit"&&pr!=="auto");
+  const seated=(seq==="daily"&&p.id==="home_bed")||seq==="ad_sit"||p.isCar||p.isShop||(appMode==="dark"&&selectedSeqId==="ad_sit"&&pr!=="auto");
   return {p,mir,usePov,pr,seq,partId,faceMode,parts,lowerOnly,mask,hideMouth,seated,
     method:mir?"鏡越し自撮り":usePov?"他撮りPOV":"手持ちインカメ自撮り",
     who:subjectMode==="other"?"添付画像①の人物":"麗奈",other:subjectMode==="other",
@@ -1318,7 +1365,8 @@ function referencePlan(c){
   }
   if(!c.clOuter&&(c.saved||outerMode==="attach"))
     add("outer",c.saved?"登録アウター「"+c.saved.name+"」":"アウター画像","上着の形・厚み・素材・色・丈のみ参照。");
-  if(c.p.isGymRef&&checked("useGymRef"))add("room","ジム固定背景","鏡と壁のポスター・ハンガーの位置関係と内装のみ参照。");
+  if(c.p.id==="mirror_home"&&checked("useMirrorRoom"))add("room","自宅の姿見背景","鏡枠・床・扉や家具の位置だけを参照。光は今回の時間帯に合わせる。");
+  else if(c.p.isGymRef&&checked("useGymRef"))add("room","ジム固定背景","鏡と壁のポスター・ハンガーの位置関係と内装のみ参照。");
   else if(c.p.hasRef&&checked("useRoomRef"))add("room","自宅・"+c.p.refLabel,"部屋の間取り・家具配置・色のみ参照。照明は今回の時間帯に合わせる。");
   return {files,numbers,optional};
 }
@@ -1329,11 +1377,11 @@ function chooseSilhouette(c){
   const terms=[c.memo,...c.items.filter(x=>["ワンピース","トップス","アウター"].includes(x.category)).map(x=>x.name),
     ...TEXTURE_CHIPS.filter(x=>activeTextures.has(x.id)).map(x=>x.label)].join(" ").normalize("NFKC");
   if(/オーバーサイズ|ゆったり|ゆるめ|ゆるニット|大きめ|ビッグシルエット|ビッグシャツ|厚手|oversiz(?:e|ed)/i.test(terms))return "soft";
-  if(/薄手(?:の)?(?:ニット|トップス|生地|シャツ|$|[ 　、。])|リブ(?:素材|ニット|トップス|編み|ワンピ|$|[ 　、。])|タイト(?:な)?(?:リブ|ニット|トップス|ワンピ)|フィット(?:感|ニット|トップス|ワンピ)|伸縮トップス|ボディラインに沿/i.test(terms))return "strong";
+  if(/薄手(?:の)?(?:ニット|トップス|生地|シャツ|$|[  、。])|リブ(?:素材|ニット|トップス|編み|ワンピ|$|[  、。])|タイト(?:な)?(?:リブ|ニット|トップス|ワンピ)|フィット(?:感|ニット|トップス|ワンピ)|伸縮トップス|ボディラインに沿/i.test(terms))return "strong";
   return "standard";
 }
 function selectedPlacement(c){
-  if(!c.goods.length)return "";
+  if(!c.goods.length&&!c.secretMemo)return "";
   const bath=c.p.id==="home_bath";
   if(secretVisibility==="hidden")return (bath?"右の白棚の隅":"背景の端")+"に控えめに配置し、人物にピントを合わせる。";
   if(secretVisibility==="near")return (bath?"手前の洗面台":"人物のすぐ横、手元に近い台")+"に置き、近距離で輪郭・色・質感が分かるようにする。";
@@ -1347,7 +1395,7 @@ function setPlaceDefaults(){
 function adaptToCamera(){
   const c=resolveScene();
   if(!c.mir&&selectedSeqId==="ad_mirror")selectedSeqId=c.p.home?"ad_sit":"ad_between";
-  else if(!c.mir&&selectedSeqId==="front_back")selectedSeqId="expr_diff";
+  
   renderSeqGrid();updatePlaceSubUI();
 }
 function changeCamera(){
@@ -1388,7 +1436,7 @@ function updateBustStyleUI(){
   document.getElementById("bustJpBtn").classList.toggle("active",bustStyle==="japanese");
   document.getElementById("bustStyleSub").textContent=BUST_STYLES[bustStyle].sub;
 }
-function setMirrorFaceMode(mode){if(mode===mirrorFaceMode)return;mirrorFaceMode=mode;updateMirrorFaceUI();rollExpressionsForCurrentSeq();syncAll();showToast(mode==="hide_mouth"?"📱 スマホで口元を隠すパターンに切替":"😊 顔出しパターンに切替");}
+function setMirrorFaceMode(mode){if(mode===mirrorFaceMode)return;mirrorFaceMode=mode;updateMirrorFaceUI();rollExpressionsForCurrentSeq("control");syncAll();showToast(mode==="hide_mouth"?"📱 スマホで口元を隠すパターンに切替":"😊 顔出しパターンに切替");}
 function updateMirrorFaceUI(){
   const isHide=mirrorFaceMode==="hide_mouth";
   document.getElementById("mFaceShowBtn").classList.toggle("active",!isHide);document.getElementById("mFaceHideBtn").classList.toggle("active",isHide);
@@ -1416,7 +1464,7 @@ function setSubjectMode(mode){
   if(mode===subjectMode)return;subjectMode=mode;
   if(mode==="other"&&document.getElementById("hairSel").value===HAIRS[1])document.getElementById("hairSel").value=HAIRS[0];
   else if(mode==="reina"&&document.getElementById("hairSel").value===HAIRS[0])document.getElementById("hairSel").value=HAIRS[1];
-  applySubjectUI();rollExpressionsForCurrentSeq();syncAll();showToast(mode==="other"?"🎭 別人物ベースへ切替":"👤 麗奈ベースへ戻しました");
+  applySubjectUI();rollExpressionsForCurrentSeq("control");syncAll();showToast(mode==="other"?"🎭 別人物ベースへ切替":"👤 麗奈ベースへ戻しました");
 }
 
 /* バッグ・小物 */
@@ -1578,6 +1626,7 @@ function rollMicroOnly(){rollMicroForPlace(placeById(selectedPlaceId));syncAll()
 function snapshotState(){
   return {
     subjectMode,bustStyle,mirrorFaceMode,appMode,darkStyle,secretIntensity,secretVisibility,
+    direction:{...direction},useMirrorRoom:checked("useMirrorRoom"),
     identities:{reina:getIdentityByMode("reina"),other:getIdentityByMode("other")},
     ignored:[...attachmentIgnored],ecSearchSite,proposalIdx:{...proposalIdx},
     activeSecretGoods:[...activeSecretGoods],activeLuckyChips:[...activeLuckyChips],
@@ -1635,27 +1684,28 @@ function undoState(){
     for(const mode of ["reina","other"]){
       if(st.identities[mode]!==getIdentityByMode(mode))writeIdentity(mode,st.identities[mode]);
     }
+    direction={...st.direction};$("useMirrorRoom").checked=st.useMirrorRoom;
     ecSearchSite=st.ecSearchSite;
     attachmentIgnored=new Set(st.ignored);
     proposalIdx={...st.proposalIdx};
     const activeSite=ecSearchSite;
     setEcSearchSite(activeSite);
     /* 各項目を復元してから描画する。乱数による表情・髪型の再選択は禁止。 */
-      subjectMode=st.subjectMode||"reina";bustStyle=st.bustStyle||"korean";mirrorFaceMode=st.mirrorFaceMode||"show";
-  appMode=st.appMode;darkStyle=st.darkStyle;secretIntensity=st.secretIntensity||"direct";secretVisibility=st.secretVisibility||"clear";
-  activeSecretGoods=new Set(st.activeSecretGoods||[]);activeLuckyChips=new Set(st.activeLuckyChips||[]);
-  document.getElementById("secretMemo").value=st.secretMemo||"";
-  currentSeason=st.currentSeason;ecImgMode=st.ecImgMode||"one";
-  selectedPlaceId=st.selectedPlaceId;selectedSeqId=st.selectedSeqId;outerMode=st.outerMode;outerFront=st.outerFront;
-  accState={...st.accState};activeClosetCoord=st.activeClosetCoord?{...st.activeClosetCoord}:null;
-  maskOn=st.maskOn;activeChips=new Set(st.activeChips);activeTextures=new Set(st.activeTextures);
-  document.getElementById("customPlaceInput").value=st.customPlaceInput||"";
-  document.getElementById("customPlaceMirror").checked=!!st.customPlaceMirror;
-  applySubjectUI();applyModeVisuals();updateSecretUI();renderSecretChips();updateEcImgModeUI();updateAccessoryUI();updateMirrorFaceUI();
-  document.getElementById("btnAW").classList.toggle("active",currentSeason==="aw");document.getElementById("btnSS").classList.toggle("active",currentSeason==="ss");
-  ["bagSel","fittingBagPlace","fittingWornCloth","savedOuterSel","outerSel","maskSel","outfitMemo","fittingType","timeSel","bgAmount","facelessSel","pairRoleSel","hairSel","makeupSel","microVarInput","expr1","expr2"].forEach(k=>document.getElementById(k).value=st[k]);
-  document.getElementById("useGymRef").checked=st.useGymRef;document.getElementById("useRoomRef").checked=st.useRoomRef;document.getElementById("usePovCheck").checked=st.usePovCheck;
-  updateOuterUI();updateMaskUI();renderEcKeywords();renderChips();renderTextureChips();renderPlaces();renderSeqGrid();updatePlaceSubUI();renderProposal();
+    subjectMode=st.subjectMode||"reina";bustStyle=st.bustStyle||"korean";mirrorFaceMode=st.mirrorFaceMode||"show";
+    appMode=st.appMode;darkStyle=st.darkStyle;secretIntensity=st.secretIntensity||"direct";secretVisibility=st.secretVisibility||"clear";
+    activeSecretGoods=new Set(st.activeSecretGoods||[]);activeLuckyChips=new Set(st.activeLuckyChips||[]);
+    document.getElementById("secretMemo").value=st.secretMemo||"";
+    currentSeason=st.currentSeason;ecImgMode=st.ecImgMode||"one";
+    selectedPlaceId=st.selectedPlaceId;selectedSeqId=st.selectedSeqId;outerMode=st.outerMode;outerFront=st.outerFront;
+    accState={...st.accState};activeClosetCoord=st.activeClosetCoord?{...st.activeClosetCoord}:null;
+    maskOn=st.maskOn;activeChips=new Set(st.activeChips);activeTextures=new Set(st.activeTextures);
+    document.getElementById("customPlaceInput").value=st.customPlaceInput||"";
+    document.getElementById("customPlaceMirror").checked=!!st.customPlaceMirror;
+    applySubjectUI();applyModeVisuals();updateSecretUI();renderSecretChips();updateEcImgModeUI();updateAccessoryUI();updateMirrorFaceUI();
+    document.getElementById("btnAW").classList.toggle("active",currentSeason==="aw");document.getElementById("btnSS").classList.toggle("active",currentSeason==="ss");
+    ["bagSel","fittingBagPlace","fittingWornCloth","savedOuterSel","outerSel","maskSel","outfitMemo","fittingType","timeSel","bgAmount","facelessSel","pairRoleSel","hairSel","makeupSel","microVarInput","expr1","expr2"].forEach(k=>document.getElementById(k).value=st[k]);
+    document.getElementById("useGymRef").checked=st.useGymRef;document.getElementById("useRoomRef").checked=st.useRoomRef;document.getElementById("usePovCheck").checked=st.usePovCheck;
+    updateOuterUI();updateMaskUI();renderEcKeywords();renderChips();renderTextureChips();renderPlaces();renderSeqGrid();updatePlaceSubUI();renderProposal();
     renderSavedOuterPreview();
     activeClosetCoord=validCoord(activeClosetCoord,true);
     if(!$("bagSel").value)$("bagSel").value="bag_none";
@@ -1678,7 +1728,7 @@ function applyModeVisuals(){
 function setAppMode(m){
   if(m===appMode)return;appMode=m;
   if(m==="dark"){selectedSeqId=isPlaceMirror(placeById(selectedPlaceId))?"ad_mirror":(placeById(selectedPlaceId).home?"ad_sit":"ad_between");document.getElementById("timeSel").value="夜";maskOn=false;updateMaskUI();setEcSearchSite(darkStyle==="gap"?"darich":"usagi");}
-  else{selectedSeqId=isPlaceMirror(placeById(selectedPlaceId))?"front_back":"expr_diff";setEcSearchSite("usagi");}
+  else{selectedSeqId="daily";setEcSearchSite("usagi");}
   document.getElementById("pairRoleSel").value="auto";applyModeVisuals();renderEcKeywords();renderSeqGrid();updatePlaceSubUI();autoMakeupByContext();rollMicroForPlace(placeById(selectedPlaceId));rollExpressionsForCurrentSeq();renderProposal();syncAll();
 }
 function setDarkStyle(st){if(st===darkStyle)return;darkStyle=st;setEcSearchSite(st==="gap"?"darich":"usagi");applyModeVisuals();renderEcKeywords();autoMakeupByContext();rollExpressionsForCurrentSeq();renderProposal();syncAll();}
@@ -1697,6 +1747,7 @@ function hideProposal(){document.getElementById("proposalCard").style.display="n
 function showProposal(){document.getElementById("proposalCard").style.display="block";document.getElementById("proposalReopen").style.display="none";}
 function adoptProposal(){
   const b=getProposalBucket(),it=PROPOSALS[b][proposalIdx[b]%PROPOSALS[b].length];
+  activeClosetCoord=null;attachmentIgnored.clear();$("usePovCheck").checked=false;
   selectedPlaceId=it.placeId;selectedSeqId=it.seqId;document.getElementById("timeSel").value=it.time;
   document.getElementById("pairRoleSel").value=it.pairRole||"auto";if(it.facelessId)document.getElementById("facelessSel").value=it.facelessId;
   document.getElementById("outfitMemo").value=it.memo||"";if(it.bagId)$("bagSel").value=it.bagId;else applyDefaultBagForPlace(placeById(selectedPlaceId));
@@ -1736,7 +1787,7 @@ function updateOuterUI(){
 function rollOuterTextOnly(){const cur=document.getElementById("outerSel").value;document.getElementById("outerSel").value=pick(OUTER_LIST.filter(o=>o.id!==cur)).id;syncAll();showToast("アウターを変更しました");}
 
 /* マスク・チップ・場所・パターン */
-function setMaskMode(f){if(f===maskOn)return;maskOn=f;updateMaskUI();rollExpressionsForCurrentSeq();syncAll();}
+function setMaskMode(f){if(f===maskOn)return;maskOn=f;updateMaskUI();rollExpressionsForCurrentSeq("control");syncAll();}
 function updateMaskUI(){document.getElementById("maskLabel").textContent=currentSeason==="aw"?"😷 マスク（秋冬・予防）":"😷 マスク（春・花粉症対策）";document.getElementById("maskOff").classList.toggle("active",!maskOn);document.getElementById("maskOn").classList.toggle("active",maskOn);document.getElementById("maskSelectWrap").style.display=maskOn?"block":"none";}
 function rollMaskOnly(){const cur=document.getElementById("maskSel").value;document.getElementById("maskSel").value=pick(MASK_LIST.filter(m=>m.id!==cur)).id;syncAll();showToast("マスクを変更しました");}
 function renderChips(){document.getElementById("modChips").innerHTML=OUTFIT_CHIPS.map(c=>`<button type="button" class="chip ${activeChips.has(c.id)?"active":""}" onclick="toggleChip('${c.id}')">${c.label}</button>`).join("");}
@@ -1745,7 +1796,7 @@ function renderTextureChips(){document.getElementById("texCount").textContent=ac
 function toggleTexture(id){activeTextures.has(id)?activeTextures.delete(id):activeTextures.add(id);renderTextureChips();syncAll();}
 function clearOutfit(){
   document.getElementById("outfitMemo").value="";activeClosetCoord=null;outerMode="off";outerFront="open";maskOn=false;
-  updateOuterUI();updateMaskUI();activeChips.clear();activeTextures.clear();renderChips();renderTextureChips();rollExpressionsForCurrentSeq();syncAll();
+  updateOuterUI();updateMaskUI();activeChips.clear();activeTextures.clear();renderChips();renderTextureChips();rollExpressionsForCurrentSeq("control");syncAll();
   showToast("メモ・コーデ・アウター・マスクをクリア（服装添付設定・小物は維持）");
 }
 function renderPlaces(){const mk=cat=>PLACES.filter(p=>p.cat===cat).map(p=>`<button type="button" class="choice-btn ${p.id===selectedPlaceId?"selected":""} ${p.isCustom?"span-2":""}" onclick="selectPlace('${p.id}')">${p.icon} ${p.name}<span>${p.sub}</span></button>`).join("");document.getElementById("gridMirror").innerHTML=mk("mirror");document.getElementById("gridHome").innerHTML=mk("home");document.getElementById("gridOut").innerHTML=mk("out");}
@@ -1763,6 +1814,7 @@ function updatePlaceSubUI(){
   document.getElementById("customPlaceWrap").style.display=p.isCustom?"block":"none";
   document.getElementById("mirrorFaceWrap").style.display=mir?"block":"none";
   document.getElementById("fittingSubWrap").style.display=p.isFitting?"block":"none";
+  $("mirrorRoomWrap").style.display=p.id==="mirror_home"?"flex":"none";
   document.getElementById("gymRefWrap").style.display=p.isGymRef?"flex":"none";
   document.getElementById("roomRefWrap").style.display=p.hasRef?"flex":"none";
   document.getElementById("povWrap").style.display=!mir?"flex":"none";
@@ -1824,10 +1876,10 @@ function lighting(c){
 }
 function getMicroPool(p){
   const c=resolveScene();
-  const base=["中心からわずかに位置をずらしたラフな構図","光が片側に柔らかく回り込む","少しだけ近い距離から、画角の端に生活の気配"];
-  if(c.mir)base.push("鏡の中央より少し右に位置する","鏡から半歩だけ離れ、枠の端がわずかに入る");
+  const base=["中央からわずかにずれた自然な構図","光が片側に柔らかく回り込む","布に小さなシワと自然な陰影が残る"];
+  if(c.mir)base.push("鏡の中央より少し右に位置する","鏡の枠が画角の端にわずかに入る");
   else if(c.usePov)base.push("向かい側から少しだけ斜めに構える");
-  else base.push("腕を少しだけ伸ばし、画角をわずかに傾ける");
+  else base.push("手持ちらしいごく軽い画角の傾き");
   const extra={out_commute:"弱い風で髪先がわずかに動く",mirror_fitting:"カーテンの折り目が画面の端に入る",
     mirror_ev:"手すり寄りの位置で撮る",mirror_pilates:"床のマットが端に少し見える",mirror_gym_locker:"ポスターの端がわずかに入る",
     out_cafe:"カップの縁に光が反射する",home_living:"ソファの布に浅いシワが寄っている",
@@ -1835,14 +1887,32 @@ function getMicroPool(p){
   if(extra[p.id]&&!c.faceMode)base.push(extra[p.id]);
   return base;
 }
+/* 画角はプレビューと出力で共有。右のしぐさが画角に収まるようにする。 */
 function frames(c){
   if(c.faceMode)return PART_SHOTS[c.partId].slice(0,2);
-  const main=c.seated?"座った姿の上半身":c.mir?"頭頂から足元までの全身（上下に少し余白）":c.usePov?"自然な距離からの上半身":"頭頂から胸元まで";
+  const mirror=c.mir, pov=c.usePov, bed=c.p.id==="home_bed";
+  const main=mirror?(c.seated?"座った姿の腰から上":c.p.id==="home_bath"?"鏡に映る腰から上":"頭頂から足先までの全身、上下に少し余白"):
+    pov?"自然な距離から腰より上":c.p.isCar||c.p.isShop?"胸から上、正面寄り":"腕を自然に伸ばし、広めに腰から上";
   if(c.parts)return [main,partDescription(c)[0]];
-  if(["pull_zoom","ad_mirror"].includes(c.seq))return [main,c.mir?"鏡に一歩近づいた上半身":"顔から襟元までの寄り"];
-  if(c.seq==="ad_sit")return [main,"同じ座り位置から少し寄った上半身"];
-  if(c.seq==="angle"||c.seq==="front_back")return [main+"、正面寄り",main+"、斜め向き"];
-  return [main,main];
+  const close=["pull_zoom","ad_mirror"].includes(c.seq);
+  const angle=["front_back","angle","ad_back"].includes(c.seq);
+  const needWaist=["hem","pocket"].includes(direction.action);
+  const tilt=direction.take%2?"少し横から、":"やや上から斜めに、";
+  if(mirror){
+    const upper=c.seated||c.p.id==="home_bath";
+    const start=upper||angle||c.seq==="mouth"?"": "鏡に半歩近づき、";
+    const end=angle?main+"、斜め向き":needWaist?"太ももから上、腰まわりを含める":
+      close||upper?"胸から上の寄り":c.seq==="mouth"?"顔を含む上半身":"太ももから上、やや斜め";
+    return [main+"、正面寄り",start+end];
+  }
+  const seat=bed&&c.seated?"ベッドの端に腰掛けたまま、":c.seq==="ad_sit"?"腰掛けたまま、":"";
+  if(angle){
+    const right=c.seq==="ad_back"&&pov&&!c.seated?"斜め後ろから肩と横顔を写す":pov?"横に少し移動して斜めから上半身を写す":"端末を顔の横へ少しずらし、斜めから胸より上を写す";
+    return [seat+main,right];
+  }
+  const move=pov?"撮影者が少し近づき、":"右肘を少し曲げてスマホを顔に近づけ、";
+  const crop=close||c.seq==="daily"||c.seq==="ad_night"?"顔から襟元までの寄り":"胸から上の寄り";
+  return [seat+main,move+tilt+crop];
 }
 function partDescription(c){
   const face="襟元と片手のクローズアップ";
@@ -1861,107 +1931,228 @@ function partDescription(c){
     default:return c.mir?["鏡に映る手元と服の一部","端末を持つ手と服のデザインを切り取る"]:[face,"片手の指先を服にそっと添える"];
   }
 }
-function expressionChoices(c){
+/* v3.23 | 自動生成は撮影操作の時だけ。コピー、衣装の編集、再描画では抽選しない。 */
+const ACTIONS={
+  check:"写りの確認",weight:"重心を移す",hem:"裾を整える",hair:"髪を耳に",turn:"横を確認",
+  pocket:"ポケット",smile:"軽く微笑む",collar:"襟元を整える",cheek:"頬に触れる",relax:"肩をゆるめる"
+};
+let direction={actionPref:"auto",gazePref:"auto",take:0,action:"hem",originalL:"",originalR:""};
+function actionPool(c){
+  if(c.parts||c.faceMode||c.seq==="mouth")return [];
+  if(["front_back","angle","ad_back"].includes(c.seq))return [["turn",1]];
+  if(["gesture","ad_between"].includes(c.seq))return c.mir&&!c.seated&&c.p.id!=="home_bath"?
+    [["hem",3],["hair",4],["collar",3]]:[["hair",5],["collar",3],["cheek",2]];
+  if(c.mir){
+    if(c.seated||c.p.id==="home_bath"||["pull_zoom","ad_mirror"].includes(c.seq))
+      return [["check",3],["hair",2],["collar",2],["relax",2],["smile",1]];
+    return [["check",30],["weight",20],["hem",15],["hair",10],["turn",10],["pocket",10],["smile",5]];
+  }
+  return [["hair",35],["collar",20],["cheek",15],["relax",20],["smile",10]];
+}
+function gazeChoices(c){
+  const auto=["auto","おまかせ"];
+  if(c.mir)return [auto,["direct","画面 → 鏡"],["reverse","鏡 → 画面"],["stay","画面のまま"],["reflect","鏡のまま"]];
+  if(c.usePov)return [auto,["direct","手元 → 撮影者"],["reverse","撮影者 → 横"],["stay","撮影者のまま"]];
+  return [auto,["direct","画面 → レンズ"],["reverse","レンズ → 画面"],["stay","画面のまま"],["reflect","レンズのまま"]];
+}
+function availableGazes(c){
+  const list=gazeChoices(c);
+  if(c.parts)return [list[0],[list[1][0],list[1][1].split(" → ")[0]],[list[2][0],list[2][1].split(" → ")[0]]];
+  return c.seq==="gaze_diff"?list.slice(0,3):list;
+}
+function setDirectionOptions(id,items,val){
+  const el=$(id),key=JSON.stringify(items);
+  if(el.dataset.key!==key){
+    el.replaceChildren(...items.map(([v,name])=>new Option(name,v)));
+    el.dataset.key=key;
+  }
+  el.value=val;
+}
+function renderDirection(c){
+  const pool=actionPool(c);
+  $("shotRefs").textContent="添付順　"+attachmentSummary(c);
+  $("shotControls").hidden=c.faceMode;
+  $("actionWrap").hidden=pool.length<2;
+  $("gazeTitle").textContent=c.parts?"左の視線":"視線の流れ";
+  setDirectionOptions("gazeSel",availableGazes(c),direction.gazePref);
+  setDirectionOptions("actionSel",[["auto","おまかせ"],...pool.map(([id])=>[id,ACTIONS[id]])],direction.actionPref);
+  const edited=valueOf("expr1")!==direction.originalL||valueOf("expr2")!==direction.originalR;
+  $("shotNote").textContent=edited?"手入力の文章を優先中。視線・しぐさの変更や再抽選で左右の文章を作り直します。":
+    c.faceMode?"顔と視線の指定を省き、画角と動作を変えます。":
+    c.parts?"右は顔を写さず、同じ場所で手元や服に寄ります。":
+    c.seq==="mouth"?(c.mask?"マスクの上から右の写真だけ口元を覆います。":"右の写真だけ口元を隠します。"):pool.length===1?"正面から身体の向きを自然に変えます。":
+    "右は「"+ACTIONS[direction.action]+"」。選んだ視線・しぐさは再抽選しても維持します。";
+}
+function weightedAction(pool){
+  let n=Math.random()*pool.reduce((s,x)=>s+x[1],0);
+  for(const [id,w] of pool){n-=w;if(n<0)return id;}
+  return pool[0][0];
+}
+function gazePair(c){
+  const a=c.mir?(c.hideMouth?"顔の前のスマホ画面を見る":"手元のスマホ画面に自然に目を伏せる"):c.usePov?"手元に少し目を落とす":"スマホの画面中央を見る";
+  const b=c.mir?"鏡の中の自分の写りを確かめる":c.usePov?"撮影者に目を向ける":"スマホのレンズを見る";
+  const rev=c.usePov?"すぐ横へ視線を外す":c.seq==="mouth"&&c.mir?"持ち上げたスマホ画面を見る":a;
+  let mode=direction.gazePref;
+  if(mode==="auto"){
+    const startWithLens=c.seq==="gaze_diff"&&!c.mir;
+    mode=startWithLens!==(direction.take===2)?"reverse":"direct";
+  }
+  if(mode==="reverse")return [b,rev];
+  if(mode==="reflect")return [b,c.mir?"そのまま鏡の中の自分を見る":"そのままレンズを見る"];
+  if(mode==="stay")return c.usePov?[b,"視線は撮影者に向けたまま"]:[a,"引き続きスマホ画面を見る"];
+  return [a,b];
+}
+function gestureFor(c){
+  const hand=c.usePov?"片手":"左手";
+  const turn=c.seated?"座ったまま肩の向きを少し変える":c.mir?"服の横のラインを確かめるため、足先から身体ごと少しだけ斜めを向く":
+    c.usePov?"話しながら片方の肩を少し引き、身体ごと斜めを向く":"肩を少し斜めに向けて顔の角度を変える";
+  if(c.seq==="ad_back"&&!c.seated){
+    if(c.usePov)return "身体を斜めに向けたところで、肩と顔を一緒に少しだけ撮影者側へ戻す";
+    return c.mir?"足ごと斜めに向き、服の背面が少し見える角度から肩と顔を一緒に鏡へ戻しかける":"片方の肩を引いて顔を横に向け、スマホに向き直る途中";
+  }
+  if(c.seq==="mouth")return c.mir?"右手のスマホを鼻の下まで上げて口元を隠す":hand+"の甲を口元にそっと添える";
+  const alt=direction.take%2;
+  switch(direction.action){
+    case "check":return "写りを確かめて肩をゆるめ、左手の指先を服の脇に軽く沿わせる";
+    case "weight":return "楽な方の脚にそっと重心を移し、反対の膝をゆるめる";
+    case "hem":return alt?"左手で腰の横の生地を軽くなでて整える":"左手の指先で着ている服の裾を軽くつまんで整える。腰に裾がなければ脇の生地をそっとならす";
+    case "hair":return hand+(alt?"で耳の横の髪をそっと整える":"で髪を耳にかける途中");
+    case "turn":return turn;
+    case "pocket":return "服にポケットがあれば左手の指先を浅く入れ、なければ服の脇に沿わせる";
+    case "smile":return "ふっと息を吐き、片方の肩を少し下げる";
+    case "collar":return hand+"の指先で首元に近い服の生地を整える";
+    case "cheek":return hand+"の指先で頬の横にそっと触れる";
+    default:return "息を吐きながら肩の力が抜け、少しだけ身体を傾ける";
+  }
+}
+function sceneExpressions(c){
+  const take=direction.take;
   if(c.faceMode){
-    const pair=PART_SHOTS[c.partId].slice(2);
-    return [pair,[pair[0]+"。少し斜めから捉える",pair[1]+"。布の質感を丁寧に写す"]];
+    const [l,r]=PART_SHOTS[c.partId].slice(2);
+    return [l+["","。やや斜めから写す","。画角の中心を少しずらす"][take],r+["","。素材の細部に寄る","。角度を少し下げる"][take]];
   }
   const eyes=c.mask||c.hideMouth;
-  const gaze=c.mir?"鏡":c.usePov?"撮影者":"レンズ";
-  const a=eyes?"目尻を柔らかくゆるめる":"口角を少し上げて上品に微笑む";
-  const b=eyes?"目を細めた照れ笑い":"頬がふっと上がる照れ笑い";
-  const mood=c.dark&&darkStyle==="mature"?"穏やかで大人っぽい視線":"親しみのある優しい視線";
-  const tilt="顔をほんの少し傾ける";
-  const hand=c.usePov?"片手":"空いた左手";
-  const rightLook=c.mir?"手元の画面へ視線を下げる":"横へ少し視線を外す";
-  const stance=c.seated?"肩の力を抜き、少し体を横へ向ける":c.mir?"片足を軽く前へ出して背筋を伸ばす":"肩の力を抜いて正面を向く";
-  const opts=[[gaze+"を見て"+a,tilt+"。"+b],[mood+"で"+gaze+"を見る",b+"。"+rightLook]];
-  switch(c.seq){
-    case "face_parts":return [[a,partDescription(c)[1]],[mood,partDescription(c)[1]+"。やや斜めから写す"]];
-    case "front_back":case "ad_back":return [[stance+"。"+a,"上体を斜め後ろへひねり、肩越しに"+gaze+"へ視線を戻す"],[mood+"。"+stance,"片方の肩を少し引いて振り返り、"+b]];
-    case "gaze_diff":return [[gaze+"をまっすぐ見る",rightLook],[gaze+"を見て"+a,"まぶたを軽く伏せ、手元を見る"]];
-    case "gesture":case "ad_between":return [[a,hand+"で髪を耳にかけながら、"+b],[mood,hand+"で襟元を整え、目線を少し下げる"],[tilt+"。"+a,hand+"で髪を整え、"+gaze+"を見る"]];
-    case "mouth":{
-      const move=c.mir?"端末を口元〜鼻下に上げる":hand+"の甲で口元をそっと隠す";
-      return [[c.mask?"マスク姿で目線を合わせる":"顔全体を見せて自然に微笑む",move+"。目元で笑う"],[mood+"で正面を向く",move+"。"+tilt]];
-    }
-    case "angle":return [[stance+"。"+a,"肩と腰を少し斜めに向け、"+gaze+"を見る"],["正面で"+mood,"片方の肩を引き、横顔を少し見せる"]];
-    case "ad_sit":return [["腰を下ろし、肩の力を抜く。"+a,"そのまま少し斜めを向き、"+b],["腰掛けて静かに"+gaze+"を見る",hand+"で髪を整え、"+a]];
-    case "pull_zoom":case "ad_mirror":return [[stance+"。"+a,"視線を上げ、"+b],[mood+"。"+stance,tilt+"。"+a]];
-    case "ad_night":return [[mood+"。"+a,"視線を落としてリラックスした表情"],[a,"静かに"+gaze+"を見つめる"]];
-    default:return opts;
-  }
+  const [gl,gr]=gazePair(c);
+  const start=c.mir?(c.seated?"座って肩をゆるめる":c.p.id==="home_bath"?"肩の力を抜く":"両足を楽な幅に置いて立ち、肩をゆるめる")+
+    (c.seated?"。左手は膝に軽く置く":"。左手は身体の横で指先が軽く丸まる"):
+    c.usePov?"会話の合間に肩の力を抜く":"肩の力を抜き、ほぼ正面を向く";
+  const calm=eyes?["穏やかな目元","目尻をわずかにゆるめる","力の抜けたまなざし"]:
+    ["落ち着いた微笑み","口元の力を抜いたすまし顔","口角をほんの少し上げる"];
+  const smile=eyes||c.seq==="mouth"?["目元で小さく笑う","目尻がふっと下がる","頬が上がり目が少し細くなる"]:
+    c.mir?["口元がふっと緩む","少し照れたように笑う","頬がゆるむ自然な笑顔"]:["少し照れたように笑う","口角がふっと上がる","目を細めて柔らかく笑う"];
+  const left=[start,gl,calm[c.seq==="expr_diff"&&take===0?1:take]].join("。")+"。";
+  if(c.parts)return [left,partDescription(c)[1]+["","。少し上から寄る","。手持ちでわずかに斜めから写す"][take]+"。"];
+  const tilt=["首をほんの少し傾ける","顎をわずかに引く","顔を少し横に傾ける"][take];
+  return [left,[gestureFor(c),direction.action==="turn"?"":tilt,gr,smile[take]].filter(Boolean).join("。")+"。"];
 }
-function rollExpressionsForCurrentSeq(){
-  const all=expressionChoices(resolveScene());
-  const pool=all.filter(([l,r])=>l!==valueOf("expr1")||r!==valueOf("expr2"));
-  const [l,r]=pick(pool.length?pool:all);
-  $("expr1").value=l;$("expr2").value=r;
+function rollExpressionsForCurrentSeq(reason="scene"){
+  const c=resolveScene(),pool=actionPool(c);
+  if(reason==="scene"){
+    direction.actionPref="auto";direction.gazePref="auto";direction.take=0;
+  }
+  if(reason==="roll")direction.take=(direction.take+1)%3;
+  if(!availableGazes(c).some(([id])=>id===direction.gazePref))direction.gazePref="auto";
+  if(!pool.some(([id])=>id===direction.actionPref))direction.actionPref="auto";
+  const baseAction=c.mir&&c.p.id!=="home_bath"&&!c.seated?"hem":"hair";
+  const preferred=({
+    expr_diff:"smile",gaze_diff:c.mir?"check":"relax",gesture:"hair",ad_between:"collar",
+    ad_sit:"relax",ad_night:"hair",pull_zoom:c.mir?"check":"relax",ad_mirror:"hair"
+  })[c.seq]||baseAction;
+  if(!pool.length)direction.action="";
+  else if(direction.actionPref!=="auto")direction.action=direction.actionPref;
+  else if(reason==="roll")direction.action=weightedAction(pool);
+  else if(reason!=="control"||!pool.some(([id])=>id===direction.action)){
+    direction.action=pool.some(([id])=>id===preferred)?preferred:pool[0][0];
+  }
+  const [l,r]=sceneExpressions(c);
+  $("expr1").value=direction.originalL=l;$("expr2").value=direction.originalR=r;
+}
+function changeDirection(){
+  direction.gazePref=valueOf("gazeSel");direction.actionPref=valueOf("actionSel");
+  rollExpressionsForCurrentSeq("control");syncAll();
 }
 function rerollExpressionOnly(){
-  rollExpressionsForCurrentSeq();rollMicroForPlace(placeById(selectedPlaceId));
-  syncAll();showToast("撮影パターンを保ったまま表情・微変化を更新しました");
+  rollExpressionsForCurrentSeq("roll");rollMicroForPlace(placeById(selectedPlaceId));
+  syncAll();showToast("2枚のしぐさ・表情・微変化を更新しました");
+}
+function applyScenePreset(id){
+  const p=placeById(id),mir=p.mirror;
+  selectedPlaceId=p.id;selectedSeqId="daily";$("pairRoleSel").value="auto";
+  $("usePovCheck").checked=false;mirrorFaceMode="show";maskOn=false;
+  setPlaceDefaults();$("timeSel").value=mir?"昼":"夜";
+  applyDefaultBagForPlace(p);applyDefaultAccessoriesForPlace(p);
+  updateMirrorFaceUI();updateMaskUI();renderPlaces();renderSeqGrid();updatePlaceSubUI();autoMakeupByContext();
+  $("microVarInput").value=mir?"白い鏡枠が画角の端にわずかに入る":"白いシーツには座った跡の浅いシワ。寄ると右奥のランプは画面の端に寄るか、自然に見切れる";
+  rollExpressionsForCurrentSeq();syncAll();
+  $("shotCard").focus({preventScroll:true});$("shotCard").scrollIntoView({block:"start"});
+  showToast((mir?"昼の姿見":"夜の寝室")+"を反映しました");
 }
 
 /* 共通の参照一覧・画角から6ブロックを組み立てる。 */
 function makeBlockA(c){
   const id=valueOf("identityPrompt").trim()||identityDefault(subjectMode);
-  return ["【A　人物と写真表現】",id].join("\n");
+  return ["【A 人物と写真表現】",id].join("\n");
 }
 function makeBlockB(c){
-  const roles=c.refs.files.map(f=>f.num+" "+f.label+"　"+f.role);
+  const roles=c.refs.files.map(f=>f.num+" "+f.label+" "+f.role);
   if(c.refs.files.some(f=>!["person","room"].includes(f.id))){
     roles.push("服は①の人物に合わせて立体的に着用させ、本人の身体の比率とボリュームを保つ。衣装写真のモデルの顔や体格は参照しない。");
   }
-  return ["【B　添付画像の役割】",...roles].join("\n");
+  return ["【B 添付画像の役割】",...roles].join("\n");
 }
 function makeBlockC(c){
   const face=c.faceMode?"両コマとも顔を画角外にして、指定した部位のみを写す。":
     c.parts?"左は顔を含める。右は顔を画角外にして、同じ人物の指定部位だけを写す。":"左右とも同じ人の顔が指定された範囲で見える。";
-  return ["【C　横長9:8の画像を1枚】",
-    "同じ大きさの縦長9:16写真を左右に1枚ずつ、幅50%ずつで隙間なく配置する。各コマが単独で完成した独立写真。画面中央で撮影範囲と背景を完全に切り替え、床・家具・身体を左右につなげない。枠線・境界線・余白・文字・透かしなし。",
+  return ["【C 横長9:8の画像を1枚】",
+    "同じ大きさの縦長9:16写真を左右に1枚ずつ、幅50%ずつで隙間なく配置する。各コマが単独で完成した独立写真。中央で写真を切り替え、床・家具・身体を左右にまたがらせない。枠線・境界線・余白・文字・透かしなし。",
     "各コマの被写体は"+c.who+"だけ。"+face,
-    "同じ場所で数秒間隔に撮影。髪型・メイク・衣装・選択した持ち物と装着位置・光源・色温度を共通にし、個別指定した表情・姿勢・距離・角度だけを変える。画角外の要素は描き足さない。"
+    "同じ場所で数秒間隔に撮影。髪型・メイク・服装・持ち物と装着位置・光源・色温度は共通。左右は別々の瞬間。家具の配置は固定し、カメラの距離と角度に応じて背景の見える範囲や位置も自然に変わる。画角外の要素は描き足さない。"
   ].join("\n");
 }
 function cameraRules(c){
   if(c.mir){
-    const phone="鏡像だけを写す。白〜クリーム色のiPhoneに無色透明のケース。背面の角の正方形ユニットに黒いレンズ2つが対角配置。同じ端末1台を本人の右手で縦に持ち、反射・指・レンズの関係を保つ。";
+    const phone="鏡像のみ。本人の右手で同じiPhoneを縦持ち。背面は明瞭なパステルブルー。青い縦長の台座に、黒いレンズ2つが同じ縦軸に一直線に並ぶ縦2眼。横に小さなフラッシュ。透明ケースに白いMagSafeリングと下の短い縦棒。";
     const position=c.faceMode?"指定の範囲に寄り、端末が画角外になる場合は写さない。":
       c.seq==="mouth"?"左は端末を胸下に置き、右だけ口元まで上げる。":
       c.hideMouth?"顔を含むコマでは口元から鼻下に構え、目元を残す。":
       "顔を含むコマでは胸下〜みぞおちの高さで、顔に重ねず鏡とほぼ平行に構える。";
-    return phone+position+(c.seated||c.faceMode?"":"全身は十分に離れて上下の余白を狭く取り、遠近による歪みを抑える。");
+    if(c.faceMode&&c.lowerOnly)return "鏡に映る指定部位だけ。顔も撮影端末も画角外。";
+    return phone+position+(c.faceMode?"":"左手は脱力し、手首を折らず指をゆるめる。向きを変えるときは腰と肩が一緒に動き、首だけをひねらない。");
   }
   if(c.usePov)return "親しい人がすぐ隣か向かいから撮る自然な距離。撮影者の目線に近い高さから、寄りでは指定部位に合わせてカメラを向ける。撮影者と端末は画角外。";
-  return "本人が右手で端末を持ち、自然に腕を伸ばす。"+(c.faceMode?"指定部位にカメラを向ける。":"顔を写すコマは目線付近から少し上。")+
+  return "本人が右手に持った端末で撮る。"+(c.faceMode?"指定部位にカメラを向ける。":"顔を写すコマでは目の高さか少し上に構える。")+
     "スマートフォン本体は画角外。仕草に使えるのは空いた左手だけ。";
 }
 function makeBlockD(c){
   const p=c.p;
   let place=DESCRIPTIONS[p.id]||"";
-  if(p.isCustom)place=valueOf("customPlaceInput").trim()||"指定した自然な空間";
+  if(p.isCustom){
+    const raw=valueOf("customPlaceInput").trim()||"指定した自然な空間";
+    place=/[。．.！!？?]$/.test(raw)?raw:raw+"。";
+  }
   if(p.isFitting){
     const room=FITTING_ROOMS.find(x=>x.id===valueOf("fittingType"));
     const old=FITTING_WORN_CLOTHS.find(x=>x.id===valueOf("fittingWornCloth"));
     place=room.prompt+"。"+old.prompt+"。";
   }
   const heading=p.isCustom?"自由指定":p.isCar?"ドライブ車内":p.id==="out_bistro"?"ビストロ":c.placeShort;
-  const r=["【D　場所・光・撮影方法】",
+  const r=["【D 場所・光・撮影方法】",
     [c.aw?"秋冬":"春夏",c.t,heading,c.method].join(" ／ "),
-    place+lighting(c),"他人の顔・個人情報・読める看板やロゴを入れない。",cameraRules(c)];
+    place+lighting(c),"肌・髪・衣服・背景は同じ環境光と露出で撮る。顔だけを明るく補正せず、暗部の粒状感もそろえる。","他人の顔・個人情報・読める看板やロゴを入れない。",cameraRules(c)];
+  if(c.mir&&c.refs.files.length>=4&&!c.lowerOnly)r.push("添付例の端末に置き換えず、写る端末は両コマともパステルブルー・縦2眼で統一する。");
   if(c.refs.numbers.room)r.push("参照写真と家具・設備の左右配置をそろえ、各コマの画角に入る範囲だけを写す。");
   const amount=$("bgAmount").selectedIndex===0?"背景をできるだけ狭く切り取る。":"場所が伝わる範囲で背景を最小限に収める。";
-  if(c.goods.length){
-    r.push(c.goods.map(g=>g[secretIntensity]).join("。")+"。");
+  const hasSecretProp=c.goods.length>0||!!c.secretMemo;
+  if(hasSecretProp){
+    if(c.goods.length)r.push(c.goods.map(g=>g[secretIntensity]).join("。")+"。");
+    if(c.secretMemo)r.push("今回の追加指定 "+c.secretMemo+(/[。．.！!？?]$/.test(c.secretMemo)?"":"。"));
     r.push(selectedPlacement(c)+(secretVisibility==="hidden"?amount:"小物を含めた範囲に収め、さらに奥だけを柔らかくぼかす。"));
   }else r.push(amount+(c.refs.numbers.room?"内装の配置が分かる程度の自然な奥行き。":"被写体にピントを合わせ、遠景は軽く柔らかくする。"));
-  if(c.secretMemo)r.push("今回の追加指定　"+c.secretMemo);
   if(c.dark){
-    r.push(darkStyle==="gap"?"GAP STYLE　清楚で親しみやすい印象に、リラックスした仕草と少し大人っぽい雰囲気を添える。":
-      "MATURE STYLE　洗練された大人の着こなし。生地の質感と柔らかな陰影で落ち着きを表現する。");
+    r.push(darkStyle==="gap"?"GAP STYLE 清楚で親しみやすい印象に、リラックスした仕草と少し大人っぽい雰囲気を添える。":
+      "MATURE STYLE 洗練された大人の着こなし。生地の質感と柔らかな陰影で落ち着きを表現する。");
   }
-  if(valueOf("microVarInput").trim())r.push("微変化　"+valueOf("microVarInput").trim());
+  if(valueOf("microVarInput").trim())r.push("微変化 "+valueOf("microVarInput").trim());
   return r.join("\n");
 }
 function styleText(c){
@@ -2010,17 +2201,17 @@ function textureLines(c){
   return lines;
 }
 function makeBlockE(c){
-  const n=c.refs.numbers, lines=["【E　衣装とスタイリング】"];
+  const n=c.refs.numbers, lines=["【E 衣装とスタイリング】"];
   if(c.hasCl){
-    lines.push("クローゼットの組み合わせ　"+c.items.map(it=>it.category+"「"+it.name+"」"+[it.brand,it.color,it.memo].filter(Boolean).join("・")).join(" ／ "));
+    lines.push("クローゼットの組み合わせ "+c.items.map(it=>it.category+"「"+it.name+"」"+[it.brand,it.color,it.memo].filter(Boolean).join("・")).join(" ／ "));
   }else if(c.ec==="two")lines.push("画像"+n.top+"のトップスと画像"+n.bottom+"のボトムスを自然に組み合わせる。");
   else if(c.ec==="one")lines.push("画像"+n.outfit+"の"+(activeChips.has("tops_only")?"トップス":"ベース衣装")+"を着用する。");
   else if(!c.memo)lines.push(c.p.isGym?"動きやすいフィットネスウェア。":c.p.home?"リラックス感のある上品な部屋着。":"季節と場所に合った上品な私服。");
-  if(c.memo)lines.push("衣装の補足　"+c.memo);
+  if(c.memo)lines.push("衣装の補足 "+c.memo);
   if(!c.hasOuter)lines.push("指定したベースの服装だけで撮る。");
   else lines.push(outerText(c));
   const textures=textureLines(c);
-  if(textures.length)lines.push("着こなしと素材　"+textures.join(" ／ "));
+  if(textures.length)lines.push("着こなしと素材 "+textures.join(" ／ "));
   lines.push("姿勢と重力に応じた自然なシワやドレープ。"+styleText(c));
   const acc=[bagText(c)];
   if(accState.watch)acc.push("Apple Watchは本人の左手首に1つ。長袖の内側に隠れてよく、手首が見える範囲だけ写す。");
@@ -2028,21 +2219,21 @@ function makeBlockE(c){
   if(accState.airpods)acc.push("耳が映る場合のみ白いAirPodsを両耳に装着。");
   if(c.mask)acc.push(maskById(valueOf("maskSel")).prompt+"を鼻から顎まで着用し、目元で表情を伝える。");
   if(acc.some(Boolean))lines.push(acc.join(""));
-  if(!c.lowerOnly)lines.push("髪型　"+(c.keepHair?"添付画像①の髪型をそのまま維持":c.hair.replace(/^[^一-鿿ぁ-んァ-ヶa-zA-Z0-9]+/u,"")));
-  if(!c.faceMode)lines.push("メイク　"+valueOf("makeupSel"));
-  if(c.lucky.length)lines.push("選択した仕草　"+c.lucky.map(x=>x.text).join("。")+"。");
+  if(!c.lowerOnly)lines.push("髪型 "+(c.keepHair?"添付画像①の髪型をそのまま維持":c.hair.replace(/^[^一-鿿ぁ-んァ-ヶa-zA-Z0-9]+/u,"")));
+  if(!c.faceMode)lines.push("メイク "+valueOf("makeupSel"));
+  if(c.lucky.length)lines.push("選択した仕草 "+c.lucky.map(x=>x.text).join("。")+"。");
   return lines.join("\n");
 }
 function makeBlockF(c){
   const angles=frames(c);
-  return ["【F　左右の個別指定】","左｜"+angles[0],valueOf("expr1").trim(),"右｜"+angles[1],valueOf("expr2").trim()].filter(Boolean).join("\n");
+  return ["【F 左右の個別指定】","左｜"+angles[0],valueOf("expr1").trim(),"右｜"+angles[1],valueOf("expr2").trim()].filter(Boolean).join("\n");
 }
 function attachmentSummary(c){
   return c.refs.files.map(f=>f.num+" "+f.label).join(" → ");
 }
 function guideFor(c){
   const list=c.refs.files;
-  return `<div class="attach-head"><span>Geminiへの添付順　計${list.length}枚</span><span>${c.method}</span></div><div class="attach-badges">${list.map(f=>'<span class="a-badge">'+f.num+" "+esc(f.label)+'</span>').join('<span class="a-arrow">→</span>')}</div>`;
+  return `<div class="attach-head"><span>Geminiへの添付順 計${list.length}枚</span><span>${c.method}</span></div><div class="attach-badges">${list.map(f=>'<span class="a-badge">'+f.num+" "+esc(f.label)+'</span>').join('<span class="a-arrow">→</span>')}</div>`;
 }
 function buildPromptData(){
   const c=resolveShoot();
@@ -2054,7 +2245,7 @@ function buildPromptData(){
 function copyConsultPrompt(){
   const c=resolveShoot();
   const lines=["麗奈、今度のコーデについて相談したいです。",c.placeShort+" ／ "+(c.aw?"秋冬":"春夏")+" ／ "+c.t+" ／ "+c.method+" ／ "+(c.dark?darkStyle.toUpperCase():"通常"),
-    "添付順　"+attachmentSummary(c),c.ec==="none"?"衣装はテキスト指定です。":"",makeBlockE({...c,lucky:[]}),
+    "添付順 "+attachmentSummary(c),c.ec==="none"?"衣装はテキスト指定です。":"",makeBlockE({...c,lucky:[]}),
     "この組み合わせの正直な感想と、似合う髪型・小物・着こなしのアレンジを教えて！"];
   copyText(lines.filter(Boolean).join("\n"),"麗奈への相談文をコピーしました");
 }
@@ -2089,7 +2280,8 @@ function checkConsistency(c){
   if(!c.mir&&selectedSeqId==="ad_mirror"&&c.pr==="auto")notes.push("鏡のない場所では引きと寄りに切り替えています。");
   if(c.lucky.length>1)notes.push("同時に選んだ仕草が同じ姿勢で成立するか確認してください。");
   if(c.lucky.length&&c.closed)notes.push("上着の前を閉じているため、選んだ演出が隠れることがあります。");
-  if(!c.expr1||!c.expr2)notes.push("左右のどちらかに表情・ポーズが未入力です。");
+  if(!c.faceMode&&!c.parts&&c.expr1&&c.expr1===c.expr2)notes.push("左右の動作が同じです。再抽選するか、片方の文章を調整できます。");
+  if(!c.expr1||!c.expr2)notes.push("左右のどちらかに視線・表情・動作が未入力です。");
   const attention=c.goods.length?"成人向け玩具の描写はGeminiのガイドラインで禁止されています。選択内容はコピー文に含まれます。":
     c.lucky.length||c.secretMemo?"選択した演出やメモはコピー文に含まれます。性的な内容によってはGeminiで生成できません。":"";
   showNotice("secretWarning",[attention]);
@@ -2118,21 +2310,21 @@ function renderAttachments(d){
 }
 function syncAll(editor=null,record=true){
   const d=buildPromptData();
-  checkConsistency(d);renderAttachments(d);
+  checkConsistency(d);renderAttachments(d);renderDirection(d);
   $("activeCoordBox").style.display=d.hasCl?"block":"none";
-  $("activeCoordList").textContent=d.items.map(i=>i.category+"　"+i.name+"（"+i.color+(i.brand?"・"+i.brand:"")+"）"+(getCachedImg(i.wearImgKey)?"　着用参考あり":"")).join("\n");
+  $("activeCoordList").textContent=d.items.map(i=>i.category+" "+i.name+"（"+i.color+(i.brand?"・"+i.brand:"")+"）"+(getCachedImg(i.wearImgKey)?" 着用参考あり":"")).join("\n");
   $("promptOutput").textContent=d.fullPrompt;
   $("charCount").textContent=[...d.fullPrompt].length.toLocaleString("ja-JP")+"字";
   const subject=d.other?"別人物":"麗奈 "+BUST_STYLES[bustStyle].short;
-  $("modeBarOut").textContent=subject+"　／　"+(d.dark?"AFTER DARK "+darkStyle.toUpperCase():"通常")+"　／　9:8";
-  const tags=[d.hasSecretGoods?SECRET_VISIBILITY[secretVisibility].short:"",d.hasLucky?"演出あり":"",d.secretMemo?"メモあり":"",
+  $("modeBarOut").textContent=subject+" ／ "+(d.dark?"AFTER DARK "+darkStyle.toUpperCase():"通常")+" ／ 9:8";
+  const tags=[d.hasSecretGoods||d.secretMemo?SECRET_VISIBILITY[secretVisibility].short:"",d.hasLucky?"演出あり":"",d.secretMemo?"メモあり":"",
     d.hasBag?"バッグ":"",accState.glasses&&!d.faceMode?"メガネ":"",accState.watch?"Watch":"",accState.airpods?"AirPods":"",d.mask?"マスク":""].filter(Boolean);
   const angles=frames(d);
   [["prev1","左",d.expr1],["prev2","右",d.expr2]].forEach(([id,side,desc],i)=>{
-    $(id).innerHTML=`<b>${side}　${esc(angles[i])}</b>${esc(desc)}`;
+    $(id).innerHTML=`<b>${side} ${esc(angles[i])}</b>${esc(desc)}`;
   });
   $("previewContext").textContent=[d.placeShort,d.t,d.method,...tags].join(" ・ ");
-  $("microPreview").textContent="微変化　"+(d.microVar||"なし");
+  $("microPreview").textContent="微変化 "+(d.microVar||"なし");
   $("phoneRuleBadge").textContent=d.method+(d.faceMode?"・顔なし":d.seq==="mouth"?"・口元変化":d.hideMouth?"・口元隠し":"");
   $("mirrorFaceWrap").style.display=d.mir&&!d.faceMode&&d.seq!=="mouth"?"block":"none";
   $("fittingBagPlace").disabled=!d.hasBag;
@@ -2140,7 +2332,7 @@ function syncAll(editor=null,record=true){
   $("pairNote").textContent=d.pr==="auto"?"撮影パターンに連動します。":"左右の構成はこの選択を優先します。上のパターンを押すと連動に戻ります。";
   $("pairRoleSel").querySelectorAll("option").forEach((o,i)=>{
     let label=PAIR_ROLES[i].label;
-    if(o.value==="selfie_mouth_switch"&&!d.mir)label="口元変化　顔出し → 手の甲で口元隠し";
+    if(o.value==="selfie_mouth_switch"&&!d.mir)label="口元変化 顔出し → 手の甲で口元隠し";
     if(d.usePov)label=label.replace(/自撮り/g,"他撮り").replace("画面見","伏し目");
     if(o.textContent!==label)o.textContent=label;
   });
