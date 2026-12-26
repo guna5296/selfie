@@ -1157,8 +1157,8 @@ body.noMotion4 .flakes4,body.noMotion4 #air4 i,body.noMotion4 .enter4:before,bod
         </div>
         <p id="designStatus" class="tuning-note" aria-live="polite"></p>
       </div>
-      <details class="ec-box">
-        <summary class="ec-summary"><span>ECサイト・ルームウェアを探す（全9枠）</span><span style="font-size:.66rem;color:var(--sub);">開く ▾</span></summary>
+     <details class="ec-box">
+        <summary class="ec-summary"><span>ECサイト・ルームウェアを探す（全11枠）</span><span style="font-size:.66rem;color:var(--sub);">開く ▾</span></summary>
         <div class="ec-links">
           <a class="ec-link-btn primary-ec" href="https://www.grail.bz/" target="_blank" rel="noopener noreferrer">GRL<small>韓国・トレンド</small></a>
           <a class="ec-link-btn primary-ec" href="https://usagi-online.com/" target="_blank" rel="noopener noreferrer">USAGI<small>上品フェミニン</small></a>
@@ -1166,19 +1166,23 @@ body.noMotion4 .flakes4,body.noMotion4 #air4 i,body.noMotion4 .enter4:before,bod
           <a class="ec-link-btn primary-ec" href="https://www.darich.shop/" target="_blank" rel="noopener noreferrer">Darich<small>甘め・大人フェミ</small></a>
           <a class="ec-link-btn primary-ec" href="https://mebore.com/" target="_blank" rel="noopener noreferrer">mebore<small>メポレ・部屋着</small></a>
           <a class="ec-link-btn primary-ec" href="https://d-rw.com/product/list/roomwear?sort=07" target="_blank" rel="noopener noreferrer">DRAW<small>ルームウェア</small></a>
+          <a class="ec-link-btn primary-ec" href="https://wear.jp/item/?brand_id=37097" target="_blank" rel="noopener noreferrer">リルフル<small>WEARで見る</small></a>
+          <a class="ec-link-btn primary-ec" href="https://wear.jp/item/?brand_id=33227" target="_blank" rel="noopener noreferrer">ミームセレクト<small>WEARで見る</small></a>
           <a class="ec-link-btn" href="https://usagi-online.com/brand/snidel/" target="_blank" rel="noopener noreferrer">SNIDEL<small>王道きれいめ</small></a>
           <a class="ec-link-btn" href="https://usagi-online.com/brand/frayid/" target="_blank" rel="noopener noreferrer">FRAY I.D<small>大人モード</small></a>
           <a class="ec-link-btn" href="https://usagi-online.com/brand/celford/" target="_blank" rel="noopener noreferrer">CELFORD<small>清楚・上品</small></a>
         </div>
         <div class="ec-search-area">
           <div class="outer-head"><span class="outer-label" style="font-size:.7rem;" id="ecSearchTitle">今のモード向け検索</span></div>
-          <div class="ec-site-grid">
+        <div class="ec-site-grid">
             <button type="button" id="ecSiteUsagi" class="active" onclick="setEcSearchSite('usagi');commitState()">USAGI系</button>
             <button type="button" id="ecSiteAnuans" onclick="setEcSearchSite('anuans');commitState()">anuans</button>
             <button type="button" id="ecSiteGrl" onclick="setEcSearchSite('grl');commitState()">GRL</button>
             <button type="button" id="ecSiteDarich" onclick="setEcSearchSite('darich');commitState()">Darich</button>
             <button type="button" id="ecSiteMebore" onclick="setEcSearchSite('mebore');commitState()">mebore(部屋着)</button>
             <button type="button" id="ecSiteDraw" onclick="setEcSearchSite('draw');commitState()">DRAW(部屋着)</button>
+            <button type="button" id="ecSiteLilful" onclick="setEcSearchSite('lilful');commitState()">リルフル</button>
+            <button type="button" id="ecSiteMeme" onclick="setEcSearchSite('meme');commitState()">ミームセレクト</button>
           </div>
           <div class="chips" id="ecKeywordChips" style="margin-top:7px;"></div>
           <div class="ec-search-row">
@@ -1443,13 +1447,15 @@ body.noMotion4 .flakes4,body.noMotion4 #air4 i,body.noMotion4 .enter4:before,bod
     <div id="sub-wishlist" class="sub-panel">
       <div class="card">
         <div class="card-title"><span>購入候補リスト（未所有・撮影対象外）</span><button type="button" class="mini-btn" onclick="openWishlistModal()">＋ 候補を追加</button></div>
-        <div class="ec-links" style="margin-top:0;margin-bottom:9px;">
+       <div class="ec-links" style="margin-top:0;margin-bottom:9px;">
           <a class="ec-link-btn primary-ec" href="https://www.grail.bz/" target="_blank" rel="noopener noreferrer">GRL<small>探す ↗</small></a>
           <a class="ec-link-btn primary-ec" href="https://usagi-online.com/" target="_blank" rel="noopener noreferrer">USAGI<small>探す ↗</small></a>
           <a class="ec-link-btn primary-ec" href="https://anuans.com/" target="_blank" rel="noopener noreferrer">anuans<small>探す ↗</small></a>
           <a class="ec-link-btn primary-ec" href="https://www.darich.shop/" target="_blank" rel="noopener noreferrer">Darich<small>探す ↗</small></a>
           <a class="ec-link-btn primary-ec" href="https://mebore.com/" target="_blank" rel="noopener noreferrer">mebore<small>メポレ ↗</small></a>
           <a class="ec-link-btn primary-ec" href="https://d-rw.com/product/list/roomwear?sort=07" target="_blank" rel="noopener noreferrer">DRAW<small>部屋着 ↗</small></a>
+          <a class="ec-link-btn primary-ec" href="https://wear.jp/item/?brand_id=37097" target="_blank" rel="noopener noreferrer">リルフル<small>WEAR ↗</small></a>
+          <a class="ec-link-btn primary-ec" href="https://wear.jp/item/?brand_id=33227" target="_blank" rel="noopener noreferrer">ミームセレクト<small>WEAR ↗</small></a>
         </div>
         <div id="wishlistGrid" class="item-grid"></div>
       </div>
@@ -3286,14 +3292,22 @@ function clearClosetCoord(){activeClosetCoord=null;syncAll();showToast("クロ�
 function getActiveClosetItems(){if(!activeClosetCoord)return [];const cl=getCloset();return COORD_SLOTS.map(s=>cl.find(x=>x.id===activeClosetCoord[s.key])).filter(Boolean);}
 
 /* EC検索・微変化・Undo・モード */
-function setEcSearchSite(site){ecSearchSite=site;[["usagi","ecSiteUsagi"],["anuans","ecSiteAnuans"],["grl","ecSiteGrl"],["darich","ecSiteDarich"],["mebore","ecSiteMebore"],["draw","ecSiteDraw"]].forEach(([k,id])=>document.getElementById(id).classList.toggle("active",site===k));renderEcKeywords();}
-function renderEcKeywords(){
+function setEcSearchSite(site){ecSearchSite=site;[["usagi","ecSiteUsagi"],["anuans","ecSiteAnuans"],["grl","ecSiteGrl"],["darich","ecSiteDarich"],["mebore","ecSiteMebore"],["draw","ecSiteDraw"],["lilful","ecSiteLilful"],["meme","ecSiteMeme"]].forEach(([k,id])=>document.getElementById(id).classList.toggle("active",site===k));renderEcKeywords();}
   const isRm=ecSearchSite==="mebore"||ecSearchSite==="draw",b=isRm?"room":(appMode==="normal"?"normal":darkStyle);
   const list=EC_KEYWORDS[`${b}_${currentSeason}`]||EC_KEYWORDS.normal_aw,lm={normal:"通常",gap:"GAP",mature:"MATURE",room:"ルームウェア"};
   document.getElementById("ecSearchTitle").textContent=`🔍 ${lm[b]}×${currentSeason==="aw"?"秋冬":"春夏"}のおすすめ検索`;
   document.getElementById("ecKeywordChips").innerHTML=list.map(kw=>`<button type="button" class="ec-kw-chip" onclick="openEcSearch('${esc(kw)}')">${esc(kw)} ↗</button>`).join("");
 }
-function openEcSearch(kw){const q=String(kw||"").trim();if(!q)return;const dm={grl:"grail.bz",anuans:"anuans.com",darich:"darich.shop",mebore:"mebore.com",draw:"d-rw.com",usagi:"usagi-online.com"};window.open(`https://www.google.com/search?q=${encodeURIComponent(`site:${dm[ecSearchSite]||"usagi-online.com"} ${q}`)}`,"_blank","noopener,noreferrer");}
+function openEcSearch(kw){
+  const q=String(kw||"").trim();if(!q)return;
+  if(ecSearchSite==="lilful"||ecSearchSite==="meme"){
+    const brand=ecSearchSite==="lilful"?"リルフル":"ミームセレクト";
+    window.open(`https://www.google.com/search?q=${encodeURIComponent(`site:wear.jp ${brand} ${q}`)}`,"_blank","noopener,noreferrer");
+    return;
+  }
+  const dm={grl:"grail.bz",anuans:"anuans.com",darich:"darich.shop",mebore:"mebore.com",draw:"d-rw.com",usagi:"usagi-online.com"};
+  window.open(`https://www.google.com/search?q=${encodeURIComponent(`site:${dm[ecSearchSite]||"usagi-online.com"} ${q}`)}`,"_blank","noopener,noreferrer");
+}
 function searchEcCustom(){const q=document.getElementById("ecCustomKw").value.trim();if(!q){showToast("キーワードを入力してください");return;}openEcSearch(q);}
 
 function rollMicroForPlace(p){const pool=getMicroPool(p),cur=document.getElementById("microVarInput").value,fl=pool.filter(x=>x!==cur);document.getElementById("microVarInput").value=pick(fl.length?fl:pool);}
