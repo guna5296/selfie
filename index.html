@@ -3293,6 +3293,7 @@ function getActiveClosetItems(){if(!activeClosetCoord)return [];const cl=getClos
 
 /* EC検索・微変化・Undo・モード */
 function setEcSearchSite(site){ecSearchSite=site;[["usagi","ecSiteUsagi"],["anuans","ecSiteAnuans"],["grl","ecSiteGrl"],["darich","ecSiteDarich"],["mebore","ecSiteMebore"],["draw","ecSiteDraw"],["lilful","ecSiteLilful"],["meme","ecSiteMeme"]].forEach(([k,id])=>document.getElementById(id).classList.toggle("active",site===k));renderEcKeywords();}
+function renderEcKeywords(){
   const isRm=ecSearchSite==="mebore"||ecSearchSite==="draw",b=isRm?"room":(appMode==="normal"?"normal":darkStyle);
   const list=EC_KEYWORDS[`${b}_${currentSeason}`]||EC_KEYWORDS.normal_aw,lm={normal:"通常",gap:"GAP",mature:"MATURE",room:"ルームウェア"};
   document.getElementById("ecSearchTitle").textContent=`🔍 ${lm[b]}×${currentSeason==="aw"?"秋冬":"春夏"}のおすすめ検索`;
